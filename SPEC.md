@@ -53,7 +53,7 @@ Until filled, the section renders without the missing item; placeholders never s
 ```json
 {
   "meta":     { "title": "", "description": "", "url": "https://nickietran.github.io" },
-  "hero":     { "name": "", "tagline": "", "roles": ["", ""], "cta": [{ "label": "", "href": "" }] },
+  "hero":     { "name": "", "tagline": "", "roles": ["Product Owner"], "cta": [{ "label": "", "href": "" }] },
   "about":    { "paragraphs": [""] },
   "projects": [{ "id": "", "title": "", "summary": "", "problem": "", "built": [""], "decisions": [{ "title": "", "body": "" }],
                  "stats": [{ "value": 0, "prefix": "", "suffix": "", "decimals": 0, "label": "" }],
@@ -69,21 +69,23 @@ Until filled, the section renders without the missing item; placeholders never s
 
 v1.5 additions: top-level `independent` (`[{title, meta, summary}]`) and `contact.location`. `hero.status` (the "Open to Product Owner roles" line). Section order: Hero, About, Experience (reverse chronological, current role first), Featured project, Independent projects, Product lens, Skills, Education, Goals, Contact (replaces §3's order).
 
-v1.4 additions (all optional except `ui`): top-level `ui` (every label the page shows: nav, eyebrows, titles, six step names, flow node names, output line, hints); per project `views` (`[{label, tools}]`, the VBA/Python toggle), `compare` (`{before:{label,items}, after:{label,items}}`, the slider), and `stats[].tray: true` on the stat that drives the flagged-card tray (value = number of cards).
+v1.4 additions: top-level `ui` (every label the page shows: nav, eyebrows, titles, project block labels, hints). Since 2026-11-28 the project has no `views`, `compare` or `tray` keys and `ui` has no step, flow or compare labels; `hero.roles` holds one role.
 
 Rules: empty string or empty array = section/item hidden. Adding a project = append one object to `projects`; the page and its animations pick it up with no code change.
 
 ## 3. Sections (order)
 
-1. **Hero** — name, tagline, rotating role line, CTAs (View project, LinkedIn).
-2. **About** — 2–3 short paragraphs.
-3. **Featured project: Timecard Automation** — pinned scroll story: Problem → Built where the team works (VBA) → Rebuilt to be tested (Python) → Decisions → Results (stats) → What's next.
-4. **Product lens** — table/cards mapping PO skills to evidence from the project.
-5. **Skills** — grouped chips (Payroll & operations, Data & automation, Product).
-6. **Background** — experience and education (renders only what exists).
-7. **Goals** — why product and graduate study (renders only if filled).
-8. **Contact** — email, LinkedIn, GitHub.
-9. **Footer** — © year Nickie Tran. No "built with AI" credit.
+1. **Hero** — name, tagline, one static role line (Product Owner), "open to" status, CTAs (View project, LinkedIn).
+2. **About** — short paragraphs.
+3. **Experience** — reverse chronological, current role first.
+4. **Featured project: Timecard Automation** — one stacked block: summary, the problem, what I built (VBA first, Python with tests), decisions, one stats row, sample-data note, GitHub link.
+5. **Independent projects** — small cards, no links.
+6. **Product lens** — PO skills mapped to evidence from the work above.
+7. **Skills** — grouped chips.
+8. **Education** — renders only what exists.
+9. **Goals** — renders only if filled.
+10. **Contact** — email, LinkedIn, GitHub, location.
+11. **Footer** — © year Nickie Tran. No "built with AI" credit.
 
 ## 4. Tech stack
 
@@ -107,44 +109,28 @@ README.md               How to edit content, preview locally, and deploy
 SPEC.md                 This file
 ```
 
-## 6. Motion spec (GSAP, all plugins, each with a job)
+## 6. Motion spec (GSAP, calm, few plugins)
 
 Every plugin is registered once in `motion.js`. Each effect is bound to a `data-anim="..."` attribute, never to text or nth-child, so editing content cannot break motion. Every effect checks that its targets exist before running.
 
 | Plugin | Where | What it does |
 |---|---|---|
-| ScrollSmoother | Whole page | Smooth scrolling (desktop only; off on touch and reduced-motion) |
-| ScrollTrigger | All sections | Reveals, the pinned project story, progress bar |
+| ScrollSmoother | Whole page | Smooth scrolling (desktop with hover only; off on touch, mobile and reduced motion). On load with a `#hash` it scrolls to that section after layout |
+| ScrollTrigger | All sections | Reveals, stat counters, progress bar, nav state |
 | ScrollTo | Nav links | Smooth jump to sections |
 | Observer | Nav | Hide nav on scroll down, show on scroll up |
-| SplitText | Hero name, section titles | Line/char reveal (with `aria` preserved) |
-| ScrambleText | Hero role line | Cycles roles (e.g. Payroll Coordinator → Product thinker) |
-| TextPlugin | Project results | Types the tool's output line ("Processed 18 shifts for 3 clients.") |
-| DrawSVG | Project story | Draws the flow: timecards → pivot → client files → meal check |
-| MotionPath | Project story | A "timecard" token travels along that flow path |
-| MorphSVG | Project story | Step icon morphs: spreadsheet → code → check mark |
-| Flip | Project story | Switch between "VBA view" and "Python view" of the same workflow |
-| Draggable + Inertia | Project | Before/after slider: manual Excel work vs automated |
-| Physics2D / PhysicsProps | Results | 7 "flagged shift" cards drop into a review tray |
-| CustomEase / CustomBounce / CustomWiggle / EasePack | Global | One brand ease; wiggle on flagged cards |
-| core tween + snap | Results | Counters for 18, 3, $6,495.96, 7, 27 |
-| gsap.matchMedia | Global | Separate desktop / mobile / reduced-motion setups |
-| gsap.context | Global | Clean up on re-render |
+| SplitText | Hero name, section titles | Char and line-mask reveal (`aria` preserved) |
+| CustomEase | Global | One brand ease, "calm" = `0.22,1,0.36,1` |
+| core tween + snap | Timecard stats | Counters for $6,495.96, 18, 3, 7, 27 |
+| gsap.matchMedia | Global | Separate setups for motion, smoother and reduced motion |
 
-Tuning (v1.4): one calm ease for everything, `CustomEase "calm" = 0.22,1,0.36,1`, durations 1.4-2.4 s, no bounce. Softened or omitted:
-- CustomBounce: not loaded; a bounce is off-brand for a calm page.
-- CustomWiggle: kept as a barely-there settle (3 small wiggles, about 4 degrees) on the flagged cards after they land.
-- EasePack: SlowMo ease so the timecard token rests at each node.
-- Physics2D / PhysicsProps: gentle gravity (250 px/s2), fall distance computed so each card lands exactly in place; tiny rotation drift.
-- ScrollSmoother: desktop with hover only (smooth 1.2); off on touch, mobile and reduced motion. Nav and progress bar sit outside the smooth wrapper so they stay fixed.
-- Pinning needs width >= 768 and height >= 640; otherwise the story is stacked steps.
-- Default state is plain visible content; the token and all start states are set by JS. Without GSAP the VBA/Python toggle still switches and the slider falls back to two stacked panes.
+Simplified on 2026-11-28 (owner request): the Timecard Automation section is one plain stacked block (summary, what I built, decisions, one stats row, sample-data note, GitHub link) with gentle reveals. The pinned scroll story, flow diagram with token, icon morph, VBA/Python toggle, before/after slider, falling cards and typed line were removed, along with their plugins (ScrambleText, TextPlugin, DrawSVG, MotionPath, MorphSVG, Flip, Draggable, Inertia, Physics2D, PhysicsProps, CustomWiggle, EasePack). The hero role line is a single static line.
 
-Not used: PixiPlugin, EaselPlugin (no canvas library). GSDevTools and MotionPathHelper only in local dev, never shipped.
+Tuning: one calm ease for everything, durations 1.4-2.4 s, no bounce. Nav and progress bar sit outside the smooth wrapper so they stay fixed. Default state is plain visible content; start states are set by JS.
 
 Motion rules:
-- `prefers-reduced-motion: reduce` → no smoother, no pinning, no physics; content shows at final state with simple fades at most.
-- Mobile (< 768px) → no pinning; the project story becomes stacked steps with light reveals.
+- `prefers-reduced-motion: reduce` → no smoother and no reveals; content shows at its final state.
+- Mobile (< 768px) → no smoother; light reveals only.
 - Nothing important is hidden behind an animation: if JS or GSAP fails, all content is visible (start states are set by JS, not CSS).
 - Interaction must not be blocked by motion (no scroll-jacking beyond ScrollSmoother).
 
@@ -152,9 +138,9 @@ Motion rules:
 
 - Process: three directions (hero + one project block each) were proposed; the owner picked one, then the full page was built.
 - Owner direction: **pastel pink + white**, feel inspired by **Aritzia** (quiet-luxury fashion retail: white space, editorial layout, wide-tracked uppercase micro labels, elegant serif + clean sans, thin rules, calm slow motion). Inspired by only: no Aritzia logo, name, fonts, photos or copied layouts. Text colors must pass WCAG AA on pink and white.
-- **Chosen (v1.4): Direction C "Soft Gradient"**: Playfair Display (500, 600, italic 500; changed from Bodoni Moda in v1.7 because its hairlines looked faint) + Figtree (body 400, labels 600 at 13px), pink #F7D9DF / #F0C4CE on white, ink #2C2428, muted #65505A. Owner asked for smaller type than the first demo; these sizes are the ceiling and nothing goes bigger: h1 clamp(56px,11vw,160px), h2 clamp(44px,6.5vw,100px), stats clamp(44px,5.2vw,84px). Avatar `assets/img/avatar.jpg` (400 px file) is a circle, shown at most 200 CSS px, with a 10 px translucent white ring.
+- **Chosen (v1.4): Direction C "Soft Gradient"**: Bodoni Moda (variable, opsz fixed at 24, weight 500, set once in the `--serif-axes` token; owner: original Bodoni too thin, Playfair not elegant enough) + Figtree (body 400, labels 600 at 13px), pink #F7D9DF / #F0C4CE on white, ink #2C2428, muted #65505A. Owner asked for smaller type than the first demo; these sizes are the ceiling and nothing goes bigger: h1 clamp(56px,11vw,160px), h2 clamp(44px,6.5vw,100px), stats clamp(44px,5.2vw,84px). Avatar `assets/img/avatar.jpg` (400 px file) is a circle, shown at most 200 CSS px, with a 10 px translucent white ring.
 - Tokens: colors, type scale, spacing and the brand ease live as CSS custom properties at the top of `style.css`; no magic numbers elsewhere.
-- Accessibility: WCAG 2.2 AA contrast, visible focus, semantic landmarks and headings, alt text, keyboard-usable slider.
+- Accessibility: WCAG 2.2 AA contrast, visible focus, semantic landmarks and headings, alt text, keyboard-usable links and buttons.
 
 ## 8. Quality bar (checked before every publish)
 
@@ -183,3 +169,5 @@ Motion rules:
 - 2026-11-28 v1.5: CV arrived; new positioning (product professional, 7+ years, Be Group); experience, independent projects, education, skills and product lens rewritten from the CV; hero roles Product Owner / Growth & funnels / Platform integrations; sections reordered; current-role title and company are placeholders pending the owner.
 - 2026-11-28 v1.6: owner answers: Accounting Associate at Slingshot Connections, San Jose CA, looking for Product Owner roles; experience in reverse chronological order; independent projects section rendered; headings never render empty; tool-name mention removed from section 7.
 - 2026-11-28 v1.7: display font Bodoni Moda replaced by Playfair Display (owner: hairlines too faint); micro labels 13px/600; paragraphs in ink; headings tracking about -0.015em; size ceilings unchanged.
+- 2026-11-28 v1.8: owner simplified the site: hero role is one static "Product Owner" line; Timecard Automation is one stacked block (pinned story, flow SVG, morph, toggle, slider, physics and typing removed, plus their plugin scripts); only gsap, ScrollTrigger, ScrollSmoother, ScrollTo, Observer, SplitText and CustomEase remain; /#hash load lands on the right section; the h1 reads "Nickie Tran" with a space; section 3 and section 6 rewritten.
+- 2026-11-28 v1.9: display font Bodoni Moda at opsz 24, weight 500 (owner: original Bodoni too thin, Playfair not elegant enough); h1/h2 tracking -0.02em.

@@ -1,11 +1,12 @@
 /* Tokens: change look here. Type sizes below are the ceiling (owner asked for smaller type). */
 :root{
   --white:#FFFFFF;--pink:#F7D9DF;--pink-2:#F0C4CE;--ink:#2C2428;--muted:#65505A;
-  --serif:"Playfair Display",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;
+  --serif:"Bodoni Moda",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;
   --pad:clamp(20px,4vw,56px);--max:1280px;--nav:64px;
   --fs-h1:clamp(56px,11vw,160px);--fs-h2:clamp(44px,6.5vw,100px);--fs-stat:clamp(44px,5.2vw,84px);
   --fs-h3:clamp(26px,3vw,44px);--fs-lead:clamp(20px,1.8vw,28px);--fs-role:clamp(24px,2.5vw,38px);
   --fs-body:clamp(16px,1.15vw,18px);--fs-micro:13px;
+  --serif-axes:"opsz" 24; /* Bodoni at a small optical size keeps hairlines sturdy */
   --track:.2em;--sec:clamp(72px,12vh,150px);
   --ease:cubic-bezier(.22,1,.36,1); /* same curve as "calm" in motion.js */
 }
@@ -32,7 +33,7 @@ nav .links-nav a{margin-left:28px}
 /* hero */
 .hero{background:radial-gradient(ellipse 80% 70% at 85% 10%,var(--pink-2) 0%,transparent 60%),linear-gradient(180deg,var(--pink) 0%,var(--white) 100%);min-height:100vh;padding:var(--nav) var(--pad) clamp(40px,8vh,96px);display:flex;flex-direction:column}
 .hero .main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,56px);width:100%;max-width:var(--max);margin:0 auto}
-h1{font:500 var(--fs-h1)/.95 var(--serif);letter-spacing:-.015em}
+h1{font:500 var(--fs-h1)/.95 var(--serif);letter-spacing:-.02em}
 h1 span{display:block}
 .row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
 .role{font:italic 500 var(--fs-role)/1.1 var(--serif);min-height:1.15em;margin-bottom:12px}
@@ -47,7 +48,7 @@ h1 span{display:block}
 
 /* sections */
 .sec{padding:var(--sec) var(--pad)}
-h2{font:500 var(--fs-h2)/1.02 var(--serif);letter-spacing:-.015em;margin:18px 0 clamp(36px,5vw,64px)}
+h2{font:500 var(--fs-h2)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 clamp(36px,5vw,64px)}
 h3{font:500 var(--fs-h3)/1.15 var(--serif);letter-spacing:0}
 .cols{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px)}
 .cols h2{margin-bottom:0}
@@ -57,72 +58,25 @@ h3{font:500 var(--fs-h3)/1.15 var(--serif);letter-spacing:0}
 .tools,.chips{display:flex;flex-wrap:wrap;gap:8px}
 .tools li,.chips li{padding:6px 14px;border:1px solid var(--pink-2);border-radius:999px;font-size:14px;background:rgba(255,255,255,.7)}
 .tools{margin:0 0 20px}
-.tools[hidden]{display:none}
 .more{font:600 var(--fs-micro)/1.4 var(--sans);letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
 .list li{padding:6px 0;border-top:1px solid var(--pink-2)}
 .about{background:var(--white)}
 
 /* project */
 .proj{background:linear-gradient(180deg,var(--white) 0%,var(--pink) 100%);padding-bottom:var(--sec)}
-.proj-head{max-width:var(--max);margin:0 auto clamp(24px,4vw,48px)}
-.proj-head .lead{max-width:36ch}
-.story{max-width:var(--max);margin:0 auto}
-.story-in{position:relative}
-.steps{display:grid;gap:clamp(32px,5vw,56px)}
-.step{max-width:46ch}
-.step h3{margin:6px 0 14px}
-.step p,.step dl{margin-bottom:14px}
-.step dt{font-weight:600}
-.step dd{margin:0 0 10px}
-.type{font:500 15px var(--sans);min-height:1.6em}
-.stage{display:grid;gap:clamp(24px,4vw,48px);margin-top:clamp(32px,5vw,56px)}
-.flow-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
-.icon{width:56px;height:56px;flex:none;padding:8px;border-radius:50%;background:var(--white)}
-.icon path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.views{display:inline-flex;border:1px solid var(--ink);border-radius:999px;position:relative}
-.views button{position:relative;border:0;background:none;font:600 var(--fs-micro)/1.4 var(--sans);letter-spacing:var(--track);text-transform:uppercase;padding:12px 22px;border-radius:999px;cursor:pointer;color:var(--ink)}
-.views button[aria-pressed=true]{color:var(--white)}
-.views button span:not(.pill){position:relative;z-index:1}
-.pill{position:absolute;inset:0;background:var(--ink);border-radius:999px}
-.flow{width:100%;height:auto;display:block;overflow:visible}
-.flow path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.flow .node{fill:var(--white);stroke:var(--ink);stroke-width:2}
-.flow text{font:500 20px var(--sans);fill:var(--ink)}
-.flow #token{opacity:0} /* decorative token: motion.js shows it only while it travels */
-.flow #token circle{fill:var(--pink-2);stroke:var(--ink);stroke-width:2}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.stat:first-child{grid-column:span 3}
+.proj-lead{max-width:36ch}
+.proj-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);margin-top:clamp(32px,5vw,56px)}
+.proj-cols h3{margin:0 0 14px;font-size:clamp(22px,2.2vw,32px)}
+.proj-cols>div>div{margin-bottom:clamp(24px,3vw,40px)}
+.proj-cols p{max-width:46ch;margin-bottom:14px}
+.proj-cols dt{font-weight:600}
+.proj-cols dd{margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:clamp(20px,3vw,40px) clamp(16px,2vw,32px);margin-top:clamp(40px,6vw,80px);padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--ink)}
+.stat{max-width:200px}
+.stat:first-child{max-width:none}
 .stat b{display:block;font:500 var(--fs-stat)/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
-.tray{margin-top:clamp(24px,3vw,40px);background:var(--white);padding:clamp(16px,2vw,28px)}
-.tray .micro{color:var(--ink);margin-bottom:12px}
-.cards{display:flex;gap:8px;overflow:hidden;padding:6px 4px}
-.cards i{flex:1;max-width:64px;aspect-ratio:3/4;background:var(--pink);display:block;position:relative}
-.cards i::before{content:"";position:absolute;left:18%;right:18%;top:22%;height:2px;background:var(--muted);box-shadow:0 8px 0 var(--muted),0 16px 0 var(--muted);opacity:.4}
-
-/* pinned story: only when motion.js adds .pinned (desktop, tall enough, motion allowed) */
-.story.pinned .story-in{height:100vh;padding-top:var(--nav);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
-.story.pinned .steps,.story.pinned .stage{display:grid;margin:0;gap:0}
-.story.pinned .step,.story.pinned .layer{grid-area:1/1}
-.story.pinned .prog{position:absolute;left:0;right:0;top:var(--nav);height:2px;background:var(--pink-2);transform-origin:0 50%}
-
-/* before / after */
-.cmpwrap{max-width:var(--max);margin:clamp(56px,9vw,120px) auto 0}
-.cmpwrap h3{margin-bottom:20px}
-.cmp{display:grid;gap:16px}
-.pane{background:var(--white);padding:clamp(20px,3vw,40px)}
-.pane.after{background:var(--pink-2)}
-.pane .micro{color:var(--ink);margin-bottom:12px}
-.pane ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
-.cmpwrap>.micro{margin-top:12px}
-.cmp.on{display:grid;position:relative;gap:0;overflow:hidden;--x:50%}
-.cmp.on .pane{grid-area:1/1}
-.cmp.on .pane.after{clip-path:inset(0 0 0 var(--x))}
-.handle{display:none;position:absolute;top:0;bottom:0;left:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:pan-y}
-.cmp.on .handle{display:block}
-.handle:focus-visible{outline:none}
-.handle:focus-visible::after{outline:2px solid var(--ink);outline-offset:4px}
-.handle::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--ink)}
-.handle::after{content:"\2194";position:absolute;left:2px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--white);display:grid;place-items:center;font-size:18px}
+.note{margin-top:20px}
+.proj-link{margin-top:24px}
 
 /* lens, skills, background, goals, contact */
 .exp{border-top:1px solid var(--ink)}
@@ -163,12 +117,14 @@ footer .micro{color:var(--ink)}
   .side{align-items:flex-start}
   nav .links-nav a{margin-left:16px}
   nav .links-nav a:not(.k){display:none}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:first-child{grid-column:span 2}
-  .pane ul{grid-template-columns:minmax(0,1fr)}
-  .flow text{font-size:25px}
+  .proj-cols{grid-template-columns:minmax(0,1fr)}
+  .stat{flex:1 1 40%;max-width:none}
+  .stat:first-child{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* SplitText line masks: room for descenders (p, g, y) without changing line spacing */
 [data-anim=title] > div{padding-bottom:.18em;margin-bottom:-.18em}
+
+/* Display serif: fixed optical size, weight 500. Must stay after every rule that uses the font shorthand (it resets these). */
+:is(h1,h2,h3:not(.micro),h4,.role,.lead,.stat b){font-weight:500;font-optical-sizing:none;font-variation-settings:var(--serif-axes)}
