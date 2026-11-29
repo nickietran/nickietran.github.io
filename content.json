@@ -6,18 +6,30 @@
   },
   "hero": {
     "name": "Nickie Tran",
-    "tagline": "Product professional · consumer growth, funnel optimization & platform integrations",
-    "status": "Open to Product Owner roles · San Jose, CA",
-    "roles": ["Product Owner"],
-    "cta": [
-      { "label": "View project", "href": "#project" },
-      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/quyentran1511/" }
+    "roles": [
+      "Product Owner"
+    ],
+    "avatar": "assets/img/avatar-notion.png",
+    "statement": [
+      "Product professional with 7+ years in consumer growth, funnel optimization and platform integrations at Be Group, Vietnam's #2 ride-hailing super-app.",
+      "Now in San Jose, looking for Product Owner roles."
+    ],
+    "now": "Accounting Associate at Slingshot Connections. Open to Product Owner roles.",
+    "where": [
+      {
+        "place": "San Jose, CA",
+        "note": "now"
+      },
+      {
+        "place": "Ho Chi Minh City",
+        "note": ""
+      }
     ]
   },
   "about": {
     "paragraphs": [
-      "I am a product professional with 7+ years in consumer growth, funnel optimization and platform integrations. At Be Group, Vietnam's #2 ride-hailing super-app with 2M+ MAU, I worked across analytics, growth, product ownership and product management on the Customer App.",
-      "I am based in San Jose, CA, and work as an Accounting Associate at Slingshot Connections. I still build tools that fix real operations problems; Timecard Automation is the hands-on proof. I am looking for Product Owner roles."
+      "At Be Group I worked across analytics, growth, product ownership and product management on the Customer App, for a ride-hailing super-app with 2M+ monthly active users.",
+      "I am based in San Jose, CA, and work as an Accounting Associate at Slingshot Connections. I still build tools that fix real operations problems; Timecard Automation is one example."
     ]
   },
   "projects": [
@@ -31,95 +43,261 @@
         "The same workflow rebuilt in Python with pandas, openpyxl and pytest. 27 unit tests make each rule repeatable to check."
       ],
       "decisions": [
-        { "title": "VBA first", "body": "No new install or workflow for the team." },
-        { "title": "Python second", "body": "Repeatable tests." },
-        { "title": "Flag, do not decide pay", "body": "A person reviews every flagged case." },
-        { "title": "Simplified rules on purpose", "body": "Waivers, overtime, rest breaks and multiple shifts per day are out of scope." }
+        {
+          "title": "VBA first",
+          "body": "No new install or workflow for the team."
+        },
+        {
+          "title": "Python second",
+          "body": "Repeatable tests."
+        },
+        {
+          "title": "Flag, do not decide pay",
+          "body": "A person reviews every flagged case."
+        },
+        {
+          "title": "Simplified rules on purpose",
+          "body": "Waivers, overtime, rest breaks and multiple shifts per day are out of scope."
+        }
       ],
-      "stats": [
-        { "value": 6495.96, "prefix": "$", "suffix": "", "decimals": 2, "label": "Total billing, sample data" },
-        { "value": 18, "prefix": "", "suffix": "", "decimals": 0, "label": "Shifts" },
-        { "value": 3, "prefix": "", "suffix": "", "decimals": 0, "label": "Clients" },
-        { "value": 7, "prefix": "", "suffix": "", "decimals": 0, "label": "Meal-period cases flagged for review" },
-        { "value": 27, "prefix": "", "suffix": "", "decimals": 0, "label": "Unit tests" }
-      ],
+      "stats": [],
       "learned": "Testability matters more than the first working version.",
-      "next": ["Overtime rules", "Waiver handling", "Multiple shifts per day", "CI on every push"],
-      "stack": ["Excel VBA", "Python", "pandas", "openpyxl", "pytest"],
-      "links": [{ "label": "View on GitHub", "href": "https://github.com/nickietran/timecard-automation" }]
+      "next": [
+        "Overtime rules",
+        "Waiver handling",
+        "Multiple shifts per day",
+        "CI on every push"
+      ],
+      "stack": [
+        "Excel VBA",
+        "Python",
+        "pandas",
+        "openpyxl",
+        "pytest"
+      ],
+      "links": [
+        {
+          "label": "View on GitHub",
+          "href": "https://github.com/nickietran/timecard-automation"
+        }
+      ],
+      "meta": "On GitHub"
     }
   ],
   "independent": [
     {
       "title": "Nail salon internal app",
-      "meta": "2026, US",
-      "summary": "An internal app for a nail salon where I worked as a receptionist. The salon still uses it. It covers customer profiles and spending, tickets and staff, daily revenue, loyalty and online booking, plus analytics on profitable services and underbooked staff."
+      "meta": "2026 · US",
+      "summary": "An internal app for a nail salon where I worked as a receptionist. The salon still uses it.",
+      "tags": [
+        "Customer profiles and spending",
+        "Tickets and staff",
+        "Daily revenue",
+        "Loyalty",
+        "Online booking",
+        "Analytics on profitable services and underbooked staff"
+      ]
     },
     {
       "title": "Operations system for a Vietnamese bánh mì chain",
-      "meta": "2026, US, paid",
-      "summary": "Ingredient and inventory tracking, plus inter-store transfers so one store can cover another's shortage."
+      "meta": "2026 · US · paid",
+      "summary": "Ingredient and inventory tracking, plus inter-store transfers so one store can cover another's shortage.",
+      "tags": [
+        "Inventory",
+        "Inter-store transfers"
+      ]
     }
   ],
   "productLens": [
-    { "skill": "Discovery", "evidence": "At Be Group, ran user discovery (interviews, behavioral data) across the signup-to-checkout funnel. For Timecard Automation, started from how the payroll team actually does the three tasks." },
-    { "skill": "Experimentation", "evidence": "Led homepage and personalization A/B tests that lifted multi-service engagement 9.5%, with Data Science, on shared experimentation infrastructure adopted across the product org." },
-    { "skill": "Outcomes", "evidence": "Improved booking completion rate 12%, contributing to GMV growth. Integrated 5+ payment platforms (VNPay, Viettel Money, VPBank) into checkout, raising payment success rate across 2M+ users." },
-    { "skill": "Roadmap and prioritization", "evidence": "Owned the roadmap and prioritization against marketplace-efficiency and growth OKRs. In Timecard Automation, simplified the rules on purpose: waivers, overtime, rest breaks and multiple shifts per day are out of scope." },
-    { "skill": "Partners and platforms", "evidence": "Led partner integrations (Zalo, MoMo, VNPay) and aggregated third-party fleet supply (GSM, VinFast EV, EMDDI) into the dispatch layer." },
-    { "skill": "MVP where users already work", "evidence": "Timecard Automation started as an Excel VBA macro: no new install or workflow, and the whole payroll team uses it in live work. The Python rebuild came second." },
-    { "skill": "Acceptance criteria and human review", "evidence": "27 unit tests in the Python version. The meal-period check flags shifts for review before payroll runs; a person reviews every flagged case." }
+    {
+      "skill": "Discovery",
+      "evidence": "At Be Group, ran user discovery (interviews, behavioral data) across the signup-to-checkout funnel. For Timecard Automation, started from how the payroll team actually does the three tasks."
+    },
+    {
+      "skill": "Experimentation",
+      "evidence": "Led homepage and personalization A/B tests that lifted multi-service engagement 9.5%, with Data Science, on shared experimentation infrastructure adopted across the product org."
+    },
+    {
+      "skill": "Outcomes",
+      "evidence": "Improved booking completion rate 12%, contributing to GMV growth. Integrated 5+ payment platforms (VNPay, Viettel Money, VPBank) into checkout, raising payment success rate across 2M+ users."
+    },
+    {
+      "skill": "Roadmap and prioritization",
+      "evidence": "Owned the roadmap and prioritization against marketplace-efficiency and growth OKRs. In Timecard Automation, simplified the rules on purpose: waivers, overtime, rest breaks and multiple shifts per day are out of scope."
+    },
+    {
+      "skill": "Partners and platforms",
+      "evidence": "Led partner integrations (Zalo, MoMo, VNPay) and aggregated third-party fleet supply (GSM, VinFast EV, EMDDI) into the dispatch layer."
+    },
+    {
+      "skill": "MVP where users already work",
+      "evidence": "Timecard Automation started as an Excel VBA macro: no new install or workflow, and the whole payroll team uses it in live work. The Python rebuild came second."
+    },
+    {
+      "skill": "Acceptance criteria and human review",
+      "evidence": "27 unit tests in the Python version. The meal-period check flags shifts for review before payroll runs; a person reviews every flagged case."
+    }
   ],
   "skills": [
-    { "group": "Growth and funnel", "items": ["Funnel optimization", "A/B testing", "Growth experimentation", "User research and discovery", "Segmentation", "Retention"] },
-    { "group": "Product and delivery", "items": ["End-to-end ownership", "PRDs", "Roadmapping", "Prioritization", "Agile/Scrum", "Jira", "Confluence", "Figma"] },
-    { "group": "Data and analytics", "items": ["SQL", "Google BigQuery", "Dashboards", "Google Analytics", "Firebase", "Power BI"] },
-    { "group": "Platform and integrations", "items": ["Payment-gateway and e-wallet integrations", "Third-party supply and API integrations"] },
-    { "group": "Automation and systems", "items": ["VBA (AI-assisted)", "Python", "pandas", "pytest", "TempWorks Enterprise", "Magnit (VMS)", "PrismHR"] },
-    { "group": "AI tooling", "items": ["Research synthesis", "PRD drafting", "Workflow automation"] }
+    {
+      "group": "Growth and funnel",
+      "items": [
+        "Funnel optimization",
+        "A/B testing",
+        "Growth experimentation",
+        "User research and discovery",
+        "Segmentation",
+        "Retention"
+      ]
+    },
+    {
+      "group": "Product and delivery",
+      "items": [
+        "End-to-end ownership",
+        "PRDs",
+        "Roadmapping",
+        "Prioritization",
+        "Agile/Scrum",
+        "Jira",
+        "Confluence",
+        "Figma"
+      ]
+    },
+    {
+      "group": "Data and analytics",
+      "items": [
+        "SQL",
+        "Google BigQuery",
+        "Dashboards",
+        "Google Analytics",
+        "Firebase",
+        "Power BI"
+      ]
+    },
+    {
+      "group": "Platform and integrations",
+      "items": [
+        "Payment-gateway and e-wallet integrations",
+        "Third-party supply and API integrations"
+      ]
+    },
+    {
+      "group": "Automation and systems",
+      "items": [
+        "VBA (AI-assisted)",
+        "Python",
+        "pandas",
+        "pytest",
+        "TempWorks Enterprise",
+        "Magnit (VMS)",
+        "PrismHR"
+      ]
+    },
+    {
+      "group": "AI tooling",
+      "items": [
+        "Research synthesis",
+        "PRD drafting",
+        "Workflow automation"
+      ]
+    }
   ],
   "experience": [
     {
-      "title": "Accounting Associate", "org": "Slingshot Connections (staffing agency)", "start": "Sep 2026", "end": "Present",
+      "title": "Accounting Associate",
+      "org": "Slingshot Connections (staffing agency)",
+      "start": "Sep 2026",
+      "end": "Present",
       "points": [
         "Verify weekly timecards against approved hours and system records, applying California meal-break and overtime rules and flagging mismatches for correction before payroll submission.",
         "Built VBA tools (AI-assisted coding) to replace manual timecard pivoting and lunch-penalty checks: split weekly hours into per-house files, summarize regular, overtime and double-time hours by Order ID, batch-flag meal-break penalty cases.",
         "Track and clear open payment items for client accounts: match invoice and credit memo lines against payments, flag unmatched lines, follow up on unpaid invoices."
+      ],
+      "summary": "Verify weekly timecards and clear open payment items; built VBA tools to replace manual timecard pivoting.",
+      "tags": [
+        "Excel VBA",
+        "California meal-break rules",
+        "Timecards",
+        "Invoices"
       ]
     },
     {
-      "title": "Associate Product Manager, Customer App", "org": "Be Group, Ho Chi Minh City", "start": "Jul 2024", "end": "Feb 2026",
+      "title": "Associate Product Manager, Customer App",
+      "org": "Be Group, Ho Chi Minh City",
+      "start": "Jul 2024",
+      "end": "Feb 2026",
       "points": [
         "Ran user discovery (interviews, behavioral data) across the signup-to-checkout funnel; improved booking completion rate 12%, contributing to GMV growth.",
         "Led homepage and personalization A/B tests that lifted multi-service engagement 9.5%, with Data Science, on shared experimentation infrastructure adopted across the product org.",
         "Integrated 5+ payment platforms (VNPay, Viettel Money, VPBank) into checkout, raising payment success rate across 2M+ users.",
         "Launched a new \"Rental with Driver\" service line with dynamic pricing and new supply."
+      ],
+      "summary": "Customer App: booking completion up 12%, multi-service engagement up 9.5%, 5+ payment platforms integrated.",
+      "tags": [
+        "Funnel optimization",
+        "A/B testing",
+        "Payments",
+        "User research"
       ]
     },
     {
-      "title": "Senior Product Owner, Customer App", "org": "Be Group, Ho Chi Minh City", "start": "Apr 2022", "end": "Jul 2024",
+      "title": "Senior Product Owner, Customer App",
+      "org": "Be Group, Ho Chi Minh City",
+      "start": "Apr 2022",
+      "end": "Jul 2024",
       "points": [
         "Redesigned the matching and cancellation flow with Engineering, cutting failed trips and increasing completed trips.",
         "Aggregated third-party fleet supply (GSM, VinFast EV, EMDDI) into the dispatch layer.",
         "Owned roadmap and prioritization against marketplace-efficiency and growth OKRs.",
         "Led partner integrations (Zalo, MoMo, VNPay): embedded booking and mini-app channels."
+      ],
+      "summary": "Redesigned matching and cancellation, aggregated third-party fleet supply and led partner integrations.",
+      "tags": [
+        "Roadmap",
+        "OKRs",
+        "Partner integrations",
+        "Dispatch"
       ]
     },
     {
-      "title": "Assistant Manager, Marketplace & Payment Growth", "org": "Be Group, Ho Chi Minh City", "start": "Nov 2021", "end": "Apr 2022",
+      "title": "Assistant Manager, Marketplace & Payment Growth",
+      "org": "Be Group, Ho Chi Minh City",
+      "start": "Nov 2021",
+      "end": "Apr 2022",
       "points": [
         "Designed and ran growth campaigns and promotions to improve retention and cross-sell; optimized pricing and promotions for conversion and marketing ROI."
+      ],
+      "summary": "Growth campaigns and promotions to improve retention and cross-sell.",
+      "tags": [
+        "Growth campaigns",
+        "Pricing",
+        "Promotions",
+        "Retention"
       ]
     },
     {
-      "title": "Senior Business Analyst, Marketplace & Customer Engagement", "org": "Be Group, Ho Chi Minh City", "start": "Sep 2019", "end": "Nov 2021",
+      "title": "Senior Business Analyst, Marketplace & Customer Engagement",
+      "org": "Be Group, Ho Chi Minh City",
+      "start": "Sep 2019",
+      "end": "Nov 2021",
       "points": [
         "Analyzed revenue drivers, unit economics and segmentation; led funnel optimization and churn-reduction through structured experimentation; built dashboards and predictive analyses (SQL/BigQuery)."
+      ],
+      "summary": "Revenue drivers, unit economics, segmentation, funnel and churn experiments.",
+      "tags": [
+        "SQL",
+        "BigQuery",
+        "Dashboards",
+        "Segmentation"
       ]
     }
   ],
   "education": [
-    { "degree": "Bachelor's Degree in International Business", "school": "University of Economics Ho Chi Minh City (UEH)", "year": "Graduated 2017" }
+    {
+      "degree": "Bachelor's Degree in International Business",
+      "school": "University of Economics Ho Chi Minh City (UEH)",
+      "year": "Graduated 2017"
+    }
   ],
   "goals": {
     "paragraphs": [
@@ -134,41 +312,27 @@
   },
   "ui": {
     "skip": "Skip to content",
-    "nav": [
-      { "id": "about", "label": "About" },
-      { "id": "experience", "label": "Experience" },
-      { "id": "project", "label": "Project" },
-      { "id": "skills", "label": "Skills" },
-      { "id": "contact", "label": "Contact" }
-    ],
-    "eyebrow": {
-      "about": "Who I am",
-      "experience": "Where I have worked",
-      "project": "Featured project",
-      "independent": "Independent work",
-      "lens": "For product teams",
-      "skills": "What I use",
-      "education": "Where I studied",
-      "goals": "What is next",
-      "contact": "Contact"
-    },
-    "title": {
-      "about": "About me",
+    "outline": "On this page",
+    "where": "Where",
+    "now": "Now:",
+    "reach": "Reach",
+    "sections": {
+      "about": "About",
       "experience": "Experience",
-      "independent": "Independent projects",
+      "work": "Selected work",
       "lens": "Product lens",
       "skills": "Skills",
       "education": "Education",
       "goals": "Goals",
-      "contact": "Let's talk."
+      "reach": "Reach"
     },
     "problemLabel": "The problem",
     "builtLabel": "What I built",
     "decisionsLabel": "Decisions",
     "nextLabel": "What is next",
-    "sampleNote": "Sample data is fictional.",
+    "moreLabel": "How it was built",
     "learnedLabel": "What I learned",
-    "lensSkill": "Product skill",
+    "lensSkill": "Skill",
     "lensEvidence": "Evidence",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",

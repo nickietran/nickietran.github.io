@@ -11,22 +11,21 @@ OK_LINK = re.compile(r"^(https://\S+|mailto:\S+@\S+|#\S*)$")
 STR, INT = str, (int, float)
 SHAPE = {
     "meta": {"title": STR, "description": STR, "url": STR},
-    "hero": {"name": STR, "tagline": STR, "status": STR, "roles": [STR], "cta": [{"label": STR, "href": STR}]},
+    "hero": {"name": STR, "roles": [STR], "avatar": STR, "statement": [STR], "now": STR, "where": [{"place": STR, "note": STR}]},
     "about": {"paragraphs": [STR]},
     "projects": [{
-        "id": STR, "title": STR, "summary": STR, "problem": STR, "built": [STR],
+        "id": STR, "title": STR, "meta": STR, "summary": STR, "problem": STR, "built": [STR],
         "decisions": [{"title": STR, "body": STR}],
-        "stats": [{"value": INT, "prefix": STR, "suffix": STR, "decimals": int, "label": STR}],
         "learned": STR, "next": [STR], "stack": [STR], "links": [{"label": STR, "href": STR}],
     }],
-    "independent": [{"title": STR, "meta": STR, "summary": STR}],
+    "independent": [{"title": STR, "meta": STR, "summary": STR, "tags": [STR]}],
     "productLens": [{"skill": STR, "evidence": STR}],
     "skills": [{"group": STR, "items": [STR]}],
-    "experience": [{"title": STR, "org": STR, "start": STR, "end": STR, "points": [STR]}],
+    "experience": [{"title": STR, "org": STR, "start": STR, "end": STR, "summary": STR, "tags": [STR], "points": [STR]}],
     "education": [{"degree": STR, "school": STR, "year": STR}],
     "goals": {"paragraphs": [STR]},
     "contact": {"email": STR, "linkedin": STR, "github": STR, "location": STR},
-    "ui": dict,
+    "ui": {"sections": dict},
 }
 
 
@@ -71,6 +70,9 @@ def check(data):
     email = data.get("contact", {}).get("email", "") if isinstance(data, dict) else ""
     if isinstance(email, str) and email and not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
         errs.append("$.contact.email: not an email address")
+    avatar = data.get("hero", {}).get("avatar", "") if isinstance(data, dict) else ""
+    if isinstance(avatar, str) and avatar and not (Path(__file__).resolve().parent.parent / avatar).is_file():
+        errs.append(f"$.hero.avatar: file not found ({avatar})")
     return errs
 
 

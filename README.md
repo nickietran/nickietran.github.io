@@ -9,8 +9,10 @@ On github.com: open `content.json`, click the pencil, change the text, then comm
 Locally: edit `content.json` in any editor.
 
 - Leave a value empty (`""` or `[]`) and that item or section disappears from the page. No placeholders ever show.
-- To add a project, copy the object inside `projects` and fill it in.
-- To add a job, fill in the `experience` list (title, org, start, end, points).
+- To add a project, copy the object inside `projects` (or `independent` for a small one) and fill it in.
+- To add a job, copy an entry in `experience` (title, org, start, end, a one-line summary, tags, and the bullets that open when you click the row).
+- The two big sentences at the top are `hero.statement`; the "Now" note is `hero.now`.
+- To change the small picture, put the new file in `assets/img/` and change `hero.avatar` to its path.
 
 ## Preview
 

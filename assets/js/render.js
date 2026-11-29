@@ -4,80 +4,88 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const arr = a => (Array.isArray(a) ? a.filter(x => x && (typeof x !== "string" || x.trim())) : []);
   const ok = u => /^(https:|mailto:|#)/.test(u || "");
-  // Shared with motion.js so counters end on exactly the text that is in the page.
-  window.fmt = (n, d = 0, p = "", s = "") => p + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + s;
+  const dot = a => arr(a).map(esc).join(" · ");
+  const tags = a => (arr(a).length ? `<span class="tags">${dot(a)}</span>` : "");
+  const paras = a => arr(a).map(t => `<p>${esc(t)}</p>`).join("");
+  const yr = s => (String(s || "").match(/\d{4}/) || [""])[0];
 
-  const head = (ui, key, title) => {
-    const e = ui.eyebrow[key], t = title || ui.title[key];
-    return (e ? `<p class="micro">${esc(e)}</p>` : "") + (t ? `<h2 data-anim="title">${esc(t)}</h2>` : "");
-  };
-  const paras = (a, cls = "") => arr(a).map((t, i) => `<p${i === 0 && cls ? ` class="${cls}"` : ""}>${esc(t)}</p>`).join("");
-  const link = l => (l && l.label && ok(l.href) ? `<a href="${esc(l.href)}"${l.href[0] === "#" ? "" : ' rel="noopener"'}>${esc(l.label)}</a>` : "");
-  const chips = a => arr(a).map(t => `<li>${esc(t)}</li>`).join("");
-  const sub = (label, html) => (html ? `<div data-anim="reveal">${label ? `<h3>${esc(label)}</h3>` : ""}${html}</div>` : "");
+  // "Be Group · 2024–2026": organisation name (before the first comma or bracket) and the years
+  function meta(e) {
+    const org = String(e.org || "").split(/[,(]/)[0].trim();
+    const a = yr(e.start), b = yr(e.end) || String(e.end || "").trim();
+    return [org, a && (b ? a + "–" + b : a)].filter(Boolean).join(" · ");
+  }
+  const ln = (href, label, cls = "") => (ok(href) && label ? `<a class="ln mono ${cls}" href="${esc(href)}"${href[0] === "#" ? "" : ' rel="noopener"'}>${esc(label)}</a>` : "");
+  const sh = (ui, k) => (ui.sections[k] ? `<h2 class="sh"><i class="sq" aria-hidden="true"></i>${esc(ui.sections[k])}</h2>` : "");
 
-  function project(p, ui) {
-    const built = arr(p.built), dec = arr(p.decisions), next = arr(p.next), stats = arr(p.stats);
-    const left = sub(ui.problemLabel, p.problem ? `<p>${esc(p.problem)}</p>` : "")
-      + sub(ui.builtLabel, built.map(t => `<p>${esc(t)}</p>`).join(""));
-    const right = sub(ui.decisionsLabel, dec.length ? `<dl>${dec.map(d => `<div><dt>${esc(d.title)}</dt><dd>${esc(d.body)}</dd></div>`).join("")}</dl>` : "")
-      + sub("", p.learned ? `<p class="lead"><span class="micro">${esc(ui.learnedLabel || "")}</span><br>${esc(p.learned)}</p>` : "")
-      + sub(ui.nextLabel, next.length ? `<ul class="tools">${chips(next)}</ul>` : "");
-    const nums = stats.length ? `<div class="stats">${stats.map(s => `<div class="stat" data-anim="reveal"><b data-count data-v="${s.value}" data-d="${s.decimals || 0}" data-p="${esc(s.prefix || "")}" data-s="${esc(s.suffix || "")}">${window.fmt(+s.value, s.decimals || 0, s.prefix || "", s.suffix || "")}</b><span class="micro">${esc(s.label)}</span></div>`).join("")}</div>
-      ${ui.sampleNote ? `<p class="micro note" data-anim="reveal">${esc(ui.sampleNote)}</p>` : ""}` : "";
-    return `${head(ui, "project", p.title)}
-      ${p.summary ? `<p class="lead proj-lead" data-anim="reveal">${esc(p.summary)}</p>` : ""}
-      ${arr(p.stack).length ? `<ul class="tools" data-anim="reveal">${chips(p.stack)}</ul>` : ""}
-      ${left || right ? `<div class="proj-cols"><div>${left}</div><div>${right}</div></div>` : ""}
-      ${nums}
-      ${arr(p.links).map(link).filter(Boolean).map(l => `<p class="proj-link" data-anim="reveal">${l.replace("<a ", '<a class="more" ')}</p>`).join("")}`;
+  // one list row; with bullets it becomes a toggle (<details>), so the page stays short and works without JS
+  function expRow(e) {
+    const top = `<span class="rt"><span class="t serif">${esc(e.title)}</span><span class="m">${esc(meta(e))}</span></span>${e.summary ? `<span class="d">${esc(e.summary)}</span>` : ""}${tags(e.tags)}`;
+    const pts = arr(e.points);
+    return pts.length
+      ? `<details class="row" data-anim="reveal"><summary>${top}</summary><ul class="pts">${pts.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>`
+      : `<div class="row" data-anim="reveal"><div class="rt-wrap">${top}</div></div>`;
+  }
+
+  function projectRow(p, ui) {
+    const link = arr(p.links).find(l => ok(l.href));
+    const title = link ? `<a class="t serif ext" href="${esc(link.href)}" rel="noopener">${esc(p.title)}</a>` : `<span class="t serif">${esc(p.title)}</span>`;
+    const dec = arr(p.decisions), next = arr(p.next), built = arr(p.built);
+    const lab = t => (t ? `<h3 class="lab">${esc(t)}</h3>` : "");
+    const body = (p.problem ? lab(ui.problemLabel) + `<p>${esc(p.problem)}</p>` : "")
+      + (built.length ? lab(ui.builtLabel) + paras(built) : "")
+      + (dec.length ? lab(ui.decisionsLabel) + `<dl>${dec.map(d => `<div><dt>${esc(d.title)}</dt><dd>${esc(d.body)}</dd></div>`).join("")}</dl>` : "")
+      + (p.learned ? lab(ui.learnedLabel) + `<p>${esc(p.learned)}</p>` : "")
+      + (next.length ? lab(ui.nextLabel) + `<p class="tags">${dot(next)}</p>` : "");
+    return `<div class="row" data-anim="reveal"><div class="rt">${title}${p.meta ? `<span class="m">${esc(p.meta)}</span>` : ""}</div>
+      ${p.summary ? `<p class="d">${esc(p.summary)}</p>` : ""}${arr(p.stack).length ? `<p class="tags">${dot(p.stack)}</p>` : ""}
+      ${body ? `<details class="more"><summary>${esc(ui.moreLabel || "")}</summary><div class="more-body">${body}</div></details>` : ""}</div>`;
   }
 
   function build(c) {
     const ui = c.ui || {};
-    ui.eyebrow = ui.eyebrow || {};
-    ui.title = ui.title || {};
-    const proj = arr(c.projects)[0];
+    ui.sections = ui.sections || {};
     const h = c.hero || {}, ct = c.contact || {};
-    const exp = arr(c.experience).filter(e => e.title), edu = arr(c.education).filter(e => e.degree || e.school);
-    const sk = arr(c.skills).filter(g => g.group && arr(g.items).length);
+    const exp = arr(c.experience).filter(e => e.title);
+    const proj = arr(c.projects).filter(p => p.title), ind = arr(c.independent).filter(x => x.title && x.summary);
     const lens = arr(c.productLens).filter(r => r.skill && r.evidence);
-    const dates = e => [e.start, e.end].filter(Boolean).join(" – ");
+    const sk = arr(c.skills).filter(g => g.group && arr(g.items).length);
+    const edu = arr(c.education).filter(e => e.degree || e.school);
     const s = {};
 
-    const names = (h.name || "").split(/\s+/);
-    // spans are joined with a real space so the name reads "Nickie Tran" in text, search and screen readers
-    s.hero = h.name ? `<div class="main"><h1 data-anim="name" aria-label="${esc(h.name)}">${names.map(n => `<span>${esc(n)}</span>`).join(" ")}</h1>
-      <div class="row hero-in"><div><p class="role">${esc(arr(h.roles).join(" · "))}</p>${h.tagline ? `<p class="tag">${esc(h.tagline)}</p>` : ""}${h.status ? `<p class="micro status">${esc(h.status)}</p>` : ""}</div>
-      <div class="side"><img class="avatar" src="assets/img/avatar.jpg" alt="Portrait of ${esc(h.name)}" width="200" height="200" fetchpriority="high">
-      <div class="links">${arr(h.cta).map(link).join("")}</div></div></div></div>` : "";
-    s.about = arr(c.about && c.about.paragraphs).length ? `<div class="cols"><div>${head(ui, "about")}</div><div class="copy" data-anim="reveal">${paras(c.about.paragraphs, "lead")}</div></div>` : "";
-    s.project = proj ? project(proj, ui) : "";
-    s.lens = lens.length ? `${head(ui, "lens")}<div class="lens"><div class="lens-h micro" aria-hidden="true"><span>${esc(ui.lensSkill || "")}</span><span>${esc(ui.lensEvidence || "")}</span></div>${lens.map(r => `<div class="lens-r" data-anim="reveal"><h3>${esc(r.skill)}</h3><p>${esc(r.evidence)}</p></div>`).join("")}</div>` : "";
-    s.skills = sk.length ? `${head(ui, "skills")}<div class="groups">${sk.map(g => `<div data-anim="reveal"><h3 class="micro">${esc(g.group)}</h3><ul class="chips">${chips(g.items)}</ul></div>`).join("")}</div>` : "";
-    s.experience = exp.length ? `${head(ui, "experience")}<div class="exp">${exp.map(e => `<div class="exp-r" data-anim="reveal"><div><h3>${esc(e.title)}</h3>${e.org ? `<p class="org">${esc(e.org)}</p>` : ""}${dates(e) ? `<p class="micro">${esc(dates(e))}</p>` : ""}</div>${arr(e.points).length ? `<ul class="pts">${chips(e.points)}</ul>` : "<div></div>"}</div>`).join("")}</div>` : "";
-    const ind = arr(c.independent).filter(x => x.title && x.summary);
-    s.independent = ind.length ? `${head(ui, "independent")}<div class="indep-g">${ind.map(x => `<article class="card" data-anim="reveal">${x.meta ? `<p class="micro">${esc(x.meta)}</p>` : ""}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></article>`).join("")}</div>` : "";
-    s.education = edu.length ? `${head(ui, "education")}<div class="edu-g">${edu.map(e => `<div class="item" data-anim="reveal"><h3>${esc(e.degree)}</h3><p>${esc([e.school, e.year].filter(Boolean).join(", "))}</p></div>`).join("")}</div>` : "";
-    s.goals = arr(c.goals && c.goals.paragraphs).length ? `<div class="cols"><div>${head(ui, "goals")}</div><div class="copy" data-anim="reveal">${paras(c.goals.paragraphs, "lead")}</div></div>` : "";
-    const links = [[ct.email && "mailto:" + ct.email, ui.emailLabel], [ct.linkedin, ui.linkedinLabel], [ct.github, ui.githubLabel]].filter(l => l[0] && l[1]);
-    s.contact = links.length ? `${head(ui, "contact")}<div class="links" data-anim="reveal">${links.map(l => link({ href: l[0], label: l[1] })).join("")}</div>${ct.email ? `<p class="mail" data-anim="reveal">${esc(ct.email)}</p>` : ""}${ct.location ? `<p class="micro" data-anim="reveal">${esc(ct.location)}</p>` : ""}` : "";
-    s.footer = h.name ? `<p class="micro">&copy; ${new Date().getFullYear()} ${esc(h.name)}</p>` : "";
+    s.statement = arr(h.statement).length ? `<div data-anim="statement">${arr(h.statement).map(t => `<p class="serif">${esc(t)}</p>`).join("")}</div>` : "";
+    s.about = arr(c.about && c.about.paragraphs).length ? `${sh(ui, "about")}<div class="prose" data-anim="reveal">${paras(c.about.paragraphs)}</div>` : "";
+    s.experience = exp.length ? `${sh(ui, "experience")}${exp.map(expRow).join("")}` : "";
+    s.work = proj.length || ind.length ? `${sh(ui, "work")}${proj.map(p => projectRow(p, ui)).join("")}${ind.map(x => `<div class="row" data-anim="reveal"><div class="rt"><span class="t serif">${esc(x.title)}</span>${x.meta ? `<span class="m">${esc(x.meta)}</span>` : ""}</div><p class="d">${esc(x.summary)}</p>${arr(x.tags).length ? `<p class="tags">${dot(x.tags)}</p>` : ""}</div>`).join("")}` : "";
+    s.lens = lens.length ? `${sh(ui, "lens")}<table class="lens" data-anim="reveal"><thead><tr><th scope="col">${esc(ui.lensSkill || "")}</th><th scope="col">${esc(ui.lensEvidence || "")}</th></tr></thead><tbody>${lens.map(r => `<tr><th scope="row" class="serif">${esc(r.skill)}</th><td>${esc(r.evidence)}</td></tr>`).join("")}</tbody></table>` : "";
+    s.skills = sk.length ? `${sh(ui, "skills")}<dl class="sk" data-anim="reveal">${sk.map(g => `<div><dt class="lab">${esc(g.group)}</dt><dd class="mono">${dot(g.items)}</dd></div>`).join("")}</dl>` : "";
+    s.education = edu.length ? `${sh(ui, "education")}${edu.map(e => `<div class="row" data-anim="reveal"><div class="rt"><span class="t serif">${esc(e.degree)}</span><span class="m">${esc(e.year || "")}</span></div>${e.school ? `<p class="d">${esc(e.school)}</p>` : ""}</div>`).join("")}` : "";
+    s.goals = arr(c.goals && c.goals.paragraphs).length ? `${sh(ui, "goals")}<div class="prose" data-anim="reveal">${paras(c.goals.paragraphs)}</div>` : "";
+    const links = [ln(ct.email && "mailto:" + ct.email, ui.emailLabel), ln(ct.linkedin, ui.linkedinLabel), ln(ct.github, ui.githubLabel)].filter(Boolean);
+    s.reach = links.length ? `${sh(ui, "reach")}<p class="reach" data-anim="reveal">${links.join("")}</p>${ct.email ? `<p class="mono small">${esc(ct.email)}</p>` : ""}` : "";
+    s.footer = h.name ? `<p class="mono small">&copy; ${new Date().getFullYear()} ${esc(h.name)}</p>` : "";
+
+    // sidebar: who, where, outline of the sections that exist, now note, contact links
+    const secKeys = ["about", "experience", "work", "lens", "skills", "education", "goals", "reach"].filter(k => s[k] && ui.sections[k]);
+    const where = arr(h.where).filter(w => w.place);
+    s.side = h.name ? `<div class="who"><img class="av" src="${esc(h.avatar || "assets/img/avatar-notion.png")}" alt="" width="56" height="56"><div><h1 class="name serif">${esc(h.name)}</h1>${arr(h.roles)[0] ? `<p class="role lab">${esc(arr(h.roles)[0])}</p>` : ""}</div></div>
+      ${where.length ? `<div class="blk"><p class="lab">${esc(ui.where || "")}</p><ul class="where">${where.map((w, i) => `<li${i ? "" : ' class="here"'}>${esc(w.place)}${w.note ? ` <span>· ${esc(w.note)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+      ${secKeys.length ? `<nav class="outline blk" aria-label="${esc(ui.outline || "")}"><p class="lab">${esc(ui.outline || "")}</p><ul>${secKeys.map(k => `<li><a href="#${k}" data-sec="${k}">${esc(ui.sections[k])}</a></li>`).join("")}</ul></nav>` : ""}
+      ${h.now ? `<hr class="rule"><p class="now mono"><b>${esc(ui.now || "")}</b> ${esc(h.now)}</p>` : ""}
+      ${links.length ? `<p class="sidelinks">${links.join("")}</p>` : ""}` : "";
 
     document.querySelectorAll("[data-section]").forEach(el => {
-      const k = el.dataset.section, html = s[k];
+      const html = s[el.dataset.section];
       if (!html) return el.remove();
-      el.innerHTML = k === "hero" || k === "footer" ? html : `<div class="wrap">${html}</div>`;
+      el.innerHTML = html;
     });
-    const navItems = arr(ui.nav).filter(n => $("#" + n.id));
-    $("#nav").innerHTML = `<a class="micro brand" href="#top">${esc(h.name || "")}</a><span class="micro links-nav">${navItems.map(n => `<a href="#${esc(n.id)}"${/^(project|contact)$/.test(n.id) ? ' class="k"' : ""}>${esc(n.label)}</a>`).join("")}</span>`;
     $(".skip").textContent = ui.skip || "";
     if (c.meta) {
       document.title = c.meta.title || document.title;
       const d = $('meta[name="description"]');
       if (d && c.meta.description) d.content = c.meta.description;
     }
-    // The browser's own hash jump ran before this content existed; redo it now (motion.js redoes it again for ScrollSmoother).
+    // The browser's own hash jump ran before this content existed; redo it now (motion.js redoes it once fonts have loaded).
     const t = location.hash && document.getElementById(location.hash.slice(1));
     if (t) t.scrollIntoView();
   }

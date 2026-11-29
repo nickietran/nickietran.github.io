@@ -10,92 +10,103 @@ window.initMotion = () => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => g.utils.toArray(s, r);
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const once = t => ({ trigger: t, start: "top 85%", once: true });
+  const once = t => ({ trigger: t, start: "top 90%", once: true });
 
-  g.registerPlugin(...["ScrollTrigger", "ScrollSmoother", "ScrollToPlugin", "Observer", "SplitText", "CustomEase"].filter(have).map(n => window[n]));
+  g.registerPlugin(...["ScrollTrigger", "ScrollToPlugin", "SplitText", "CustomEase"].filter(have).map(n => window[n]));
 
   // One brand ease for everything: slow, no bounce.
-  const calm = have("CustomEase") ? CustomEase.create("calm", "0.22,1,0.36,1") : "power3.out";
-  g.defaults({ ease: calm, duration: 1.6 });
+  g.defaults({ ease: have("CustomEase") ? CustomEase.create("calm", "0.22,1,0.36,1") : "power3.out", duration: 1.4 });
 
-  // Nav links: smooth jump (ScrollTo). Works in reduced motion too, with duration 0.
-  function navLinks() {
+  /* ---------- always on: navigation state, not decoration ---------- */
+
+  // Anchor links (sidebar outline etc.): smooth jump with ScrollTo, instant in reduced motion.
+  function jumps() {
     if (!have("ScrollToPlugin")) return;
     $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
       const t = a.hash && document.getElementById(a.hash.slice(1));
       if (!t) return;
       e.preventDefault();
-      g.to(window, { duration: reduced() ? 0 : 1.6, scrollTo: { y: t, offsetY: a.hash === "#top" ? 0 : 56 } });
+      g.to(window, { duration: reduced() ? 0 : 1.2, scrollTo: { y: t, offsetY: 24 } });
+      history.replaceState(null, "", a.hash);
     }));
   }
 
-  function hero() {
-    if ($("[data-anim=name]") && have("SplitText")) {
-      const s = SplitText.create("[data-anim=name] span", { type: "chars" });
-      g.from(s.chars, { opacity: 0, y: 40, duration: 2, stagger: .07 });
+  // Sidebar outline: the section in view is highlighted (ScrollTrigger).
+  function outline() {
+    const links = $$(".outline a");
+    if (!links.length) return;
+    const set = a => links.forEach(l => { const on = l === a; l.classList.toggle("on", on); on ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"); });
+    // active = last section whose top is above 35% of the viewport; at the very bottom, the last one
+    const update = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      let cur = null;
+      links.forEach(a => { const s = document.getElementById(a.dataset.sec); if (s && s.getBoundingClientRect().top < innerHeight * .35) cur = a; });
+      set(atEnd ? links[links.length - 1] : cur);
+    };
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    ScrollTrigger.addEventListener("refresh", update);
+    update();
+  }
+
+  /* ---------- motion effects (skipped for reduced motion) ---------- */
+
+  function intro() {
+    const st = $$("[data-anim=statement] p");
+    if (st.length && have("SplitText")) {
+      const s = SplitText.create(st, { type: "lines", mask: "lines" });
+      g.from(s.lines, { yPercent: 105, duration: 1.6, stagger: .12, delay: .2 });
     }
-    g.from(".hero-in > *, #nav", { opacity: 0, y: 14, duration: 1.4, stagger: .15, delay: 1 });
+    g.from(".side > *", { opacity: 0, y: 12, duration: 1.2, stagger: .1 });
   }
 
   function reveals() {
-    $$("[data-anim=title]").forEach(el => {
-      if (!have("SplitText")) return g.from(el, { y: 24, opacity: 0, scrollTrigger: once(el) });
-      const s = SplitText.create(el, { type: "lines", mask: "lines" });
-      g.from(s.lines, { yPercent: 110, duration: 1.8, stagger: .12, scrollTrigger: once(el) });
-    });
-    $$("[data-anim=reveal]").forEach(el => {
-      const i = [...el.parentNode.children].indexOf(el);
-      g.from(el, { y: 24, opacity: 0, delay: Math.min(i, 4) * .1, scrollTrigger: once(el) });
-    });
+    $$("[data-anim=reveal], .sh").forEach(el => g.from(el, { y: 20, opacity: 0, scrollTrigger: once(el) }));
   }
 
-  // Stat counters: core tween with snap, each counts up once when it scrolls into view.
-  function counters() {
-    const fmt = window.fmt, els = $$("[data-count]");
-    const final = els.map(el => el.textContent);
-    els.forEach(el => {
-      const v = +el.dataset.v, d = +el.dataset.d, o = { n: 0 };
-      el.textContent = fmt(0, d, el.dataset.p, el.dataset.s);
-      ScrollTrigger.create({
-        trigger: el, start: "top 90%", once: true,
-        onEnter: () => g.to(o, { n: v, duration: 2.4, snap: { n: 1 / 10 ** d }, onUpdate: () => (el.textContent = fmt(o.n, d, el.dataset.p, el.dataset.s)) })
-      });
+  // <details> keeps working natively (keyboard, no JS). With motion on, open and close animate the height.
+  function toggles() {
+    const undo = [];
+    $$("details").forEach(d => {
+      const s = d.querySelector(":scope > summary");
+      if (!s) return;
+      const on = e => {
+        e.preventDefault();
+        const cur = d.offsetHeight, opening = !d.open || d._closing;
+        if (d._tw) { d._tw.kill(); d.style.height = ""; }
+        let to;
+        if (opening) {
+          d._closing = false;
+          const closed = d.open ? (d.open = false, d.offsetHeight) : cur;
+          d.open = true;
+          to = d.offsetHeight;
+          d._tw = g.fromTo(d, { height: d.open && cur > closed ? cur : closed }, { height: to, onComplete: end });
+        } else {
+          d._closing = true;
+          d.open = false; to = d.offsetHeight; d.open = true;
+          d._tw = g.fromTo(d, { height: cur }, { height: to, onComplete: () => { d.open = false; end(); } });
+        }
+        d.style.overflow = "hidden";
+      };
+      const end = () => { d._closing = false; d.style.height = d.style.overflow = ""; ScrollTrigger.refresh(); };
+      s.addEventListener("click", on);
+      undo.push(() => { s.removeEventListener("click", on); d.style.height = d.style.overflow = ""; });
     });
-    return () => els.forEach((el, i) => (el.textContent = final[i]));
+    return () => undo.forEach(f => f());
   }
 
-  // Nav: solid after the hero, hides on scroll down and returns on scroll up (Observer); progress bar.
-  function nav() {
-    ScrollTrigger.create({ start: 60, end: "max", toggleClass: { targets: "#nav", className: "solid" } });
-    g.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .3 } });
-    if (!have("Observer")) return;
-    const nv = $("#nav"), vis = on => g.to(nv, { yPercent: on ? 0 : -100, duration: .8, overwrite: "auto" });
-    Observer.create({
-      type: "wheel,touch,scroll", tolerance: 12,
-      onDown: () => scrollY > 200 && vis(false), // Observer's "down" = page scrolling down (checked in browser)
-      onUp: () => vis(true)
-    });
-    nv.addEventListener("focusin", () => vis(true));
-  }
-
-  navLinks();
+  jumps();
+  outline();
 
   document.fonts.ready.then(() => {
-    g.matchMedia().add({
-      motion: "(prefers-reduced-motion: no-preference)",
-      smooth: "(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)"
-    }, ctx => {
-      const { motion, smooth } = ctx.conditions;
-      if (!motion) return; // reduced motion: no smoother, everything stays at its final state
-      const sm = smooth && have("ScrollSmoother") ? ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.2 }) : null;
-      hero();
+    g.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      intro();
       reveals();
-      nav();
-      const undo = counters();
-      // Landing on /#section: after layout settles, put the smoother (or the page) on that section.
-      const t = location.hash && document.getElementById(location.hash.slice(1));
-      if (t) { ScrollTrigger.refresh(); sm ? sm.scrollTo(t, false, "top top") : t.scrollIntoView(); }
+      const undo = toggles();
       return undo;
     });
+    // Landing on /#section: put the page on that section once fonts and masks have settled.
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) { ScrollTrigger.refresh(); t.scrollIntoView(); }
   });
 };

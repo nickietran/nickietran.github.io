@@ -38,7 +38,7 @@ All visible text lives in `content.json`. Nothing visible is hard-coded in HTML 
 - Contact: email khaquyen1511@gmail.com, LinkedIn https://www.linkedin.com/in/quyentran1511/, GitHub https://github.com/nickietran.
 - Education: Bachelor's Degree in International Business, University of Economics Ho Chi Minh City (UEH), graduated 2017.
 - Goals wording (default until the owner says otherwise): "pursuing graduate study in product and software management" — do not name the schools publicly.
-- Hero visual: avatar photo (`assets/img/avatar.jpg`).
+- Hero visual: Notion-style line-drawing avatar (`assets/img/avatar-notion.png`), also the favicon.
 
 ### Pending from the owner
 
@@ -53,39 +53,39 @@ Until filled, the section renders without the missing item; placeholders never s
 ```json
 {
   "meta":     { "title": "", "description": "", "url": "https://nickietran.github.io" },
-  "hero":     { "name": "", "tagline": "", "roles": ["Product Owner"], "cta": [{ "label": "", "href": "" }] },
+  "hero":     { "name": "", "roles": ["Product Owner"], "avatar": "", "statement": [""], "now": "", "where": [{ "place": "", "note": "" }] },
   "about":    { "paragraphs": [""] },
-  "projects": [{ "id": "", "title": "", "summary": "", "problem": "", "built": [""], "decisions": [{ "title": "", "body": "" }],
-                 "stats": [{ "value": 0, "prefix": "", "suffix": "", "decimals": 0, "label": "" }],
+  "projects": [{ "id": "", "title": "", "meta": "", "summary": "", "problem": "", "built": [""], "decisions": [{ "title": "", "body": "" }],
                  "learned": "", "next": [""], "stack": [""], "links": [{ "label": "", "href": "" }] }],
   "productLens": [{ "skill": "", "evidence": "" }],
   "skills":   [{ "group": "", "items": [""] }],
-  "experience": [{ "title": "", "org": "", "start": "", "end": "", "points": [""] }],
+  "experience": [{ "title": "", "org": "", "start": "", "end": "", "summary": "", "tags": [""], "points": [""] }],
   "education":  [{ "degree": "", "school": "", "year": "" }],
   "goals":    { "paragraphs": [""] },
   "contact":  { "email": "", "linkedin": "", "github": "https://github.com/nickietran" }
 }
 ```
 
-v1.5 additions: top-level `independent` (`[{title, meta, summary}]`) and `contact.location`. `hero.status` (the "Open to Product Owner roles" line). Section order: Hero, About, Experience (reverse chronological, current role first), Featured project, Independent projects, Product lens, Skills, Education, Goals, Contact (replaces §3's order).
+v2.0 shape changes: `hero` is `{name, roles, avatar, statement[], now, where[{place, note}]}` (no tagline, status or cta); the project has `meta` and no `stats`; `independent` items and `experience` items take `tags[]` (and experience a one-line `summary`); `ui.sections` holds the section labels. Experience rows show the organisation and years from `org`, `start` and `end`.
 
-v1.4 additions: top-level `ui` (every label the page shows: nav, eyebrows, titles, project block labels, hints). Since 2026-11-28 the project has no `views`, `compare` or `tray` keys and `ui` has no step, flow or compare labels; `hero.roles` holds one role.
+Earlier notes still apply: `independent` (`[{title, meta, summary}]`), `contact.location`, and a top-level `ui` with every label the page shows.
 
-Rules: empty string or empty array = section/item hidden. Adding a project = append one object to `projects`; the page and its animations pick it up with no code change.
+Rules: empty string or empty array = section/item hidden. Adding a project = append one object to `projects`; the page picks it up with no code change.
 
 ## 3. Sections (order)
 
-1. **Hero** — name, tagline, one static role line (Product Owner), "open to" status, CTAs (View project, LinkedIn).
+Sidebar (desktop sticky, mobile on top): avatar, name, role, Where, outline, Now note, contact links. Then the right column:
+
+1. **Statement** — two large serif sentences from the About facts.
 2. **About** — short paragraphs.
-3. **Experience** — reverse chronological, current role first.
-4. **Featured project: Timecard Automation** — one stacked block: summary, the problem, what I built (VBA first, Python with tests), decisions, one stats row, sample-data note, GitHub link.
-5. **Independent projects** — small cards, no links.
-6. **Product lens** — PO skills mapped to evidence from the work above.
-7. **Skills** — grouped chips.
-8. **Education** — renders only what exists.
-9. **Goals** — renders only if filled.
-10. **Contact** — email, LinkedIn, GitHub, location.
-11. **Footer** — © year Nickie Tran. No "built with AI" credit.
+3. **Experience** — reverse chronological list rows; bullets in a toggle per role.
+4. **Selected work** — Timecard Automation (links to GitHub; what I built and decisions in a toggle), then the two independent projects. No links on the independent ones.
+5. **Product lens** — table: skill | evidence.
+6. **Skills** — mono tag line per group.
+7. **Education** — one row.
+8. **Goals** — short paragraph.
+9. **Reach** — email, LinkedIn, GitHub.
+10. **Footer** — © year Nickie Tran. No "built with" credit.
 
 ## 4. Tech stack
 
@@ -111,36 +111,37 @@ SPEC.md                 This file
 
 ## 6. Motion spec (GSAP, calm, few plugins)
 
-Every plugin is registered once in `motion.js`. Each effect is bound to a `data-anim="..."` attribute, never to text or nth-child, so editing content cannot break motion. Every effect checks that its targets exist before running.
+Every plugin is registered once in `motion.js`. Effects bind to `data-anim` attributes or stable classes, never to text or nth-child, so editing content cannot break motion. Every effect checks that its targets exist before running. Native scroll only (ScrollSmoother was dropped in v2.0 because it breaks `position: sticky`).
 
 | Plugin | Where | What it does |
 |---|---|---|
-| ScrollSmoother | Whole page | Smooth scrolling (desktop with hover only; off on touch, mobile and reduced motion). On load with a `#hash` it scrolls to that section after layout |
-| ScrollTrigger | All sections | Reveals, stat counters, progress bar, nav state |
-| ScrollTo | Nav links | Smooth jump to sections |
-| Observer | Nav | Hide nav on scroll down, show on scroll up |
-| SplitText | Hero name, section titles | Char and line-mask reveal (`aria` preserved) |
+| ScrollTrigger | Whole page | Fade-up reveals for rows and section headers; keeps the sidebar outline's current section in sync |
+| ScrollTo | Anchor links | Smooth jump to a section (instant in reduced motion) |
+| SplitText | Opening statement | Line-mask reveal (`aria` preserved) |
 | CustomEase | Global | One brand ease, "calm" = `0.22,1,0.36,1` |
-| core tween + snap | Timecard stats | Counters for $6,495.96, 18, 3, 7, 27 |
-| gsap.matchMedia | Global | Separate setups for motion, smoother and reduced motion |
+| gsap.matchMedia | Global | Decorative motion only when reduced motion is off; navigation state always works |
+| core tween | `<details>` toggles | Smooth height animation on open and close |
 
-Simplified on 2026-11-28 (owner request): the Timecard Automation section is one plain stacked block (summary, what I built, decisions, one stats row, sample-data note, GitHub link) with gentle reveals. The pinned scroll story, flow diagram with token, icon morph, VBA/Python toggle, before/after slider, falling cards and typed line were removed, along with their plugins (ScrambleText, TextPlugin, DrawSVG, MotionPath, MorphSVG, Flip, Draggable, Inertia, Physics2D, PhysicsProps, CustomWiggle, EasePack). The hero role line is a single static line.
+History: on 2026-11-28 the owner simplified the Timecard section (pinned story, flow diagram, morph, toggle, slider, physics and typing removed). In v2.0 ScrollSmoother and Observer (hide-on-scroll nav) were removed too. Link underline hover is plain CSS.
 
-Tuning: one calm ease for everything, durations 1.4-2.4 s, no bounce. Nav and progress bar sit outside the smooth wrapper so they stay fixed. Default state is plain visible content; start states are set by JS.
+Tuning: one calm ease for everything, durations 1.2-1.6 s, no bounce. Default state is plain visible content; start states are set by JS.
 
 Motion rules:
-- `prefers-reduced-motion: reduce` → no smoother and no reveals; content shows at its final state.
-- Mobile (< 768px) → no smoother; light reveals only.
+- `prefers-reduced-motion: reduce` → no reveals, no toggle animation, instant anchor jumps; content shows at its final state. The outline highlight still works.
+- `<details>` always works natively (mouse, keyboard, no JS); GSAP only animates the height.
 - Nothing important is hidden behind an animation: if JS or GSAP fails, all content is visible (start states are set by JS, not CSS).
-- Interaction must not be blocked by motion (no scroll-jacking beyond ScrollSmoother).
+- Interaction must not be blocked by motion (no scroll-jacking).
 
 ## 7. Design
 
-- Process: three directions (hero + one project block each) were proposed; the owner picked one, then the full page was built.
-- Owner direction: **pastel pink + white**, feel inspired by **Aritzia** (quiet-luxury fashion retail: white space, editorial layout, wide-tracked uppercase micro labels, elegant serif + clean sans, thin rules, calm slow motion). Inspired by only: no Aritzia logo, name, fonts, photos or copied layouts. Text colors must pass WCAG AA on pink and white.
-- **Chosen (v1.4): Direction C "Soft Gradient"**: Bodoni Moda (variable, opsz fixed at 24, weight 500, set once in the `--serif-axes` token; owner: original Bodoni too thin, Playfair not elegant enough) + Figtree (body 400, labels 600 at 13px), pink #F7D9DF / #F0C4CE on white, ink #2C2428, muted #65505A. Owner asked for smaller type than the first demo; these sizes are the ceiling and nothing goes bigger: h1 clamp(56px,11vw,160px), h2 clamp(44px,6.5vw,100px), stats clamp(44px,5.2vw,84px). Avatar `assets/img/avatar.jpg` (400 px file) is a circle, shown at most 200 CSS px, with a 10 px translucent white ring.
-- Tokens: colors, type scale, spacing and the brand ease live as CSS custom properties at the top of `style.css`; no magic numbers elsewhere.
-- Accessibility: WCAG 2.2 AA contrast, visible focus, semantic landmarks and headings, alt text, keyboard-usable links and buttons.
+- **v2.0 (2026-11-28): Notion-style doc layout** after the structure of a reference portfolio the owner likes (structure and feel only; none of its content, doodles, avatar or text). The pink and white background is kept.
+- Layout: desktop = sticky left sidebar (260 px: small round avatar, name, role, WHERE, an outline of the page with the current section highlighted, a "Now:" note, contact links) and a right column with a 720 px measure. Mobile = the sidebar stacks on top (no outline, no contact links), then the sections.
+- Right column: two large serif statement sentences, then sections. Each section header is a small filled square in the accent color, an uppercase mono label and a hairline rule (no display h2 titles). Experience and Selected work are list rows (serif title with an arrow, mono meta on the right, one-line description, mono tag line); Experience bullets and the Timecard decisions sit in `<details>` toggles. Product lens is a plain two-column table.
+- Type: display = Outfit 400 (one `--display` token; owner wanted an Aritzia-like geometric sans after Bodoni read hard to see); body = Figtree 16-17 px/1.7 in ink; labels, meta and tags = IBM Plex Mono 400/500. Type is smaller than the old layout and never larger than the earlier ceilings.
+- Color: pink #F7D9DF / #F0C4CE and white background gradients, ink #2C2428, muted #65505A, accent rose #A02D52 (5.3:1 on the pink, 7:1 on white) for section squares, links and arrows. Links are underlined in the accent with an underline that thickens on hover.
+- Avatar: `hero.avatar` in `content.json` (`assets/img/avatar-notion.png`, transparent line drawing, shown 56 px, no round crop). Swap it by changing that one path.
+- Tokens: colors, fonts and the brand ease live as CSS custom properties at the top of `style.css`.
+- Accessibility: WCAG 2.2 AA contrast, visible focus, semantic landmarks and headings, keyboard-usable toggles and links, `aria-current` on the active outline link.
 
 ## 8. Quality bar (checked before every publish)
 
@@ -171,3 +172,5 @@ Motion rules:
 - 2026-11-28 v1.7: display font Bodoni Moda replaced by Playfair Display (owner: hairlines too faint); micro labels 13px/600; paragraphs in ink; headings tracking about -0.015em; size ceilings unchanged.
 - 2026-11-28 v1.8: owner simplified the site: hero role is one static "Product Owner" line; Timecard Automation is one stacked block (pinned story, flow SVG, morph, toggle, slider, physics and typing removed, plus their plugin scripts); only gsap, ScrollTrigger, ScrollSmoother, ScrollTo, Observer, SplitText and CustomEase remain; /#hash load lands on the right section; the h1 reads "Nickie Tran" with a space; section 3 and section 6 rewritten.
 - 2026-11-28 v1.9: display font Bodoni Moda at opsz 24, weight 500 (owner: original Bodoni too thin, Playfair not elegant enough); h1/h2 tracking -0.02em.
+- 2026-11-28 v2.0: Notion-style doc layout (sticky sidebar with outline, statement, mono labels, list rows with toggles, lens table), reference site structure, pink background kept; ScrollSmoother, Observer and stats removed; IBM Plex Mono added; accent rose #A02D52.
+- 2026-11-28 v2.1: display font Outfit (Aritzia-like geometric sans, owner choice; Aritzia's own font is proprietary); Notion line-drawing avatar is the avatar and favicon; outline scroll-spy uses a native scroll listener.
