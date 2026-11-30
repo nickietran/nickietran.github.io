@@ -41,9 +41,16 @@
 .dock button[aria-expanded=true],.dock button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--white)}
 .cnt{font:500 12px/1 var(--label);color:var(--muted);white-space:nowrap;padding:0 4px}
 .cnt:empty{display:none}
+::highlight(find){background:rgba(160,45,82,.2)}
+::highlight(find-cur){background:#A02D52;color:#fff}
 .sheet{z-index:29;bottom:calc(82px + env(safe-area-inset-bottom));max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 16px;border-radius:24px;
   background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.62))}
-.sheet .gh{margin:16px 0 2px}
+.sheet .gh{margin:14px 0 0;font-size:13px;color:var(--accent)}
+.az{position:sticky;top:-4px;z-index:1;display:flex;flex-wrap:wrap;gap:2px;margin:0 -10px;padding:10px 10px 8px;background:var(--white);border-radius:14px 14px 0 0;border-bottom:1px solid var(--rule)}
+.az button{font:500 12px/1 var(--label);width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--accent);cursor:pointer}
+.az button:hover:not(:disabled){background:var(--pink)}
+.az button:disabled{color:rgba(44,36,40,.22);cursor:default}
+.sheet .g,.sheet .gh{scroll-margin-top:100px}
 .sheet .g{grid-template-columns:38% 1fr;gap:2px 14px;padding:9px 0}
 .sheet .g dt,.sheet .g dd{font-size:14px}
 .sheet .g:last-child{border-bottom:0}
@@ -65,17 +72,12 @@ body{padding-bottom:100px}
       <div class="lab">On this page</div>
       <a href="#format">Format and tips</a>
       <a href="#scripts">Answer scripts</a>
-      <a href="#glossary">Glossary</a>
       <a href="#curriculum">Curriculum map</a>
       <a href="#resume">Resume at a glance</a>
       <a href="#ask">Questions to ask</a>
       <a href="#program">Program facts</a>
     </nav>
     <hr class="rule">
-    <div class="blk">
-      <div class="lab">Shortcuts</div>
-      <p class="now">Bar at the bottom. <b>/</b> search · <b>V</b> vocab · <b>Esc</b> close. Tap a Q in the vocab to jump to that script.</p>
-    </div>
     <div class="blk">
       <div class="lab">My one-line pattern</div>
       <p class="now">Start from the real process, ship small, test, and scope on purpose.</p>
@@ -94,7 +96,7 @@ body{padding-bottom:100px}
         <p>The admissions page lists a <b>video essay with one random question</b> as the only interview-style step. If CMU also sets a live call, the same scripts work. Read the 3 beats, then say it in your own words. Aim for 60 to 90 seconds.</p>
         <p class="gh">The 30 seconds before each answer</p>
         <ol class="pts">
-          <li><b>0–5 s:</b> type one word of the question in the bottom bar (or press <b>/</b>).</li>
+          <li><b>0–5 s:</b> type one word of the question in the bottom bar (or press <b>/</b>). It jumps to the answer; <b>Enter</b> goes to the next match.</li>
           <li><b>5–20 s:</b> read the 3 beats. Pick <b>one number</b> and <b>one bold keyword</b> from the script.</li>
           <li><b>20–30 s:</b> say your first sentence in your head. Look at the camera, smile, start.</li>
           <li>Speaking: turn to the close at about <b>75 s</b>: "That's why MSSM…"</li>
@@ -431,64 +433,103 @@ body{padding-bottom:100px}
     <!-- ================= GLOSSARY ================= -->
     <section class="sec" id="glossary">
       <h2 class="sh"><span class="sq"></span>Glossary · vocab shortcuts</h2>
-      <p class="small" style="padding-top:10px">Term · meaning · Vietnamese · the scripts that use it.</p>
-
-      <h3 class="gh">The program</h3>
+      <p class="small" style="padding-top:10px">With JavaScript on, this list lives in the Vocab button, sorted A–Z.</p>
       <dl>
-        <div class="g" id="g-mssm"><dt>MSSM</dt><dd>Master of Science in Software Management: product, business and engineering management in one degree.<span class="vn">Thạc sĩ Quản lý Phần mềm · <a href="#q-intro">Q1</a> <a href="#q-why-mssm">Q2</a></span></dd></div>
-        <div class="g" id="g-iii"><dt>iii</dt><dd>Integrated Innovation Institute, the CMU institute that runs MSSM. Say "triple-i".<span class="vn">Viện Đổi mới Tích hợp · <a href="#q-why-cmu">Q3</a></span></dd></div>
-        <div class="g" id="g-units"><dt>units</dt><dd>CMU credit. MSSM = 144 units. A 12-unit course runs a full semester, a 6-unit one half.<span class="vn">tín chỉ · <a href="#q-format-12">Q5a</a> <a href="#q-courses">Q18</a></span></dd></div>
-        <div class="g" id="g-concentration"><dt>concentration</dt><dd>A focus area inside the degree: Product Strategy or Product Innovation.<span class="vn">hướng chuyên sâu · <a href="#q-courses">Q18</a></span></dd></div>
-        <div class="g" id="g-applied-learning"><dt>Applied Learning</dt><dd>16-month requirement: one 12-unit project course in the final fall.<span class="vn">học phần dự án thực tế · <a href="#q-format-16">Q5b</a></span></dd></div>
-        <div class="g" id="g-internship"><dt>internship</dt><dd>Required in the 16-month summer (3 units). Students find their own.<span class="vn">thực tập · <a href="#q-format-16">Q5b</a></span></dd></div>
-        <div class="g" id="g-tech-ventures"><dt>Tech Ventures</dt><dd>Technology Ventures concentration: startup courses, ending with a pitch and an MVP.<span class="vn">hướng khởi nghiệp công nghệ · <a href="#q-venture">Q19</a></span></dd></div>
-        <div class="g" id="g-prototype"><dt>prototype</dt><dd>An early working model to test an idea before building it fully.<span class="vn">bản mẫu · <a href="#q-why-cmu">Q3</a> <a href="#q-ai">Q15</a></span></dd></div>
-      </dl>
-
-      <h3 class="gh">Product and growth</h3>
-      <dl>
-        <div class="g" id="g-discovery"><dt>discovery</dt><dd>Finding the real problem before choosing a solution: interviews, data, observation.<span class="vn">khám phá nhu cầu người dùng · <a href="#q-impact">Q7</a></span></dd></div>
-        <div class="g" id="g-funnel"><dt>funnel · drop-off</dt><dd>The steps a user goes through (signup → booking → checkout) and where they leave.<span class="vn">phễu chuyển đổi · điểm rơi · <a href="#q-intro">Q1</a> <a href="#q-impact">Q7</a></span></dd></div>
-        <div class="g" id="g-gmv"><dt>GMV</dt><dd>Gross Merchandise Value: total value of all transactions on the platform.<span class="vn">tổng giá trị giao dịch · <a href="#q-impact">Q7</a></span></dd></div>
-        <div class="g" id="g-ab"><dt>A/B test</dt><dd>Show two versions to random user groups and compare one metric.<span class="vn">thử nghiệm A/B · <a href="#q-ab">Q8</a> <a href="#q-team">Q16</a></span></dd></div>
-        <div class="g" id="g-hypothesis"><dt>hypothesis</dt><dd>"If we change X, metric Y will go up, because Z."<span class="vn">giả thuyết · <a href="#q-ab">Q8</a></span></dd></div>
-        <div class="g" id="g-guardrail"><dt>guardrail metric</dt><dd>A metric that must not get worse while you improve the goal metric.<span class="vn">chỉ số bảo vệ · <a href="#q-ab">Q8</a></span></dd></div>
-        <div class="g" id="g-multi"><dt>multi-service engagement</dt><dd>Users using more than one service in the app (rides + delivery, for example).<span class="vn">mức dùng nhiều dịch vụ · <a href="#q-ab">Q8</a></span></dd></div>
-        <div class="g" id="g-okr"><dt>OKR</dt><dd>Objectives and Key Results: the goal and the numbers that prove it.<span class="vn">mục tiêu và kết quả then chốt · <a href="#q-intro">Q1</a> <a href="#q-prioritize">Q10</a></span></dd></div>
-        <div class="g" id="g-roadmap"><dt>roadmap</dt><dd>The ordered plan of what the team builds next and why.<span class="vn">lộ trình sản phẩm · <a href="#q-prioritize">Q10</a></span></dd></div>
-        <div class="g" id="g-scope"><dt>scope on purpose · out of scope</dt><dd>Choosing what <em>not</em> to build, and saying so clearly.<span class="vn">chủ động giới hạn phạm vi · <a href="#q-prioritize">Q10</a> <a href="#q-close">Q20</a></span></dd></div>
-        <div class="g" id="g-mvp"><dt>MVP</dt><dd>Minimum Viable Product: the smallest version that real users can use and learn from.<span class="vn">sản phẩm khả dụng tối thiểu · <a href="#q-venture">Q19</a></span></dd></div>
-        <div class="g" id="g-unit-economics"><dt>unit economics</dt><dd>Revenue and cost per single unit (per trip, per user).<span class="vn">kinh tế trên mỗi đơn vị · <a href="#q-intro">Q1</a> <a href="#q-courses">Q18</a></span></dd></div>
-        <div class="g" id="g-marketplace"><dt>marketplace · marketplace efficiency</dt><dd>A platform matching two sides (riders and drivers); efficiency = good matches, little waste.<span class="vn">sàn hai phía · hiệu quả sàn · <a href="#q-goals">Q6</a> <a href="#q-prioritize">Q10</a></span></dd></div>
-        <div class="g" id="g-super-app"><dt>super-app</dt><dd>One app with many services: rides, delivery, payments.<span class="vn">siêu ứng dụng · <a href="#q-ab">Q8</a> <a href="#q-contribute">Q17</a></span></dd></div>
-      </dl>
-
-      <h3 class="gh">Tech and platforms</h3>
-      <dl>
-        <div class="g" id="g-dispatch"><dt>dispatch layer</dt><dd>The part of the system that assigns a driver to each trip.<span class="vn">tầng điều phối chuyến · <a href="#q-eng">Q9</a></span></dd></div>
-        <div class="g" id="g-supply"><dt>supply aggregation</dt><dd>Adding other companies' fleets as extra drivers in your app.<span class="vn">gộp nguồn cung đối tác · <a href="#q-eng">Q9</a></span></dd></div>
-        <div class="g" id="g-payment"><dt>payment success rate</dt><dd>Share of payment attempts that go through on the first try.<span class="vn">tỉ lệ thanh toán thành công · <a href="#q-partners">Q11</a></span></dd></div>
-        <div class="g" id="g-ewallet"><dt>e-wallet</dt><dd>A phone wallet like MoMo or Viettel Money.<span class="vn">ví điện tử · <a href="#q-contribute">Q17</a></span></dd></div>
-        <div class="g" id="g-miniapp"><dt>mini-app · embedded booking</dt><dd>A small app that runs inside a bigger one (book a Be ride inside Zalo).<span class="vn">ứng dụng nhúng · <a href="#q-partners">Q11</a></span></dd></div>
-        <div class="g" id="g-architecture"><dt>architecture</dt><dd>How a system's parts are split and talk to each other.<span class="vn">kiến trúc phần mềm · <a href="#q-tech">Q14</a></span></dd></div>
-        <div class="g" id="g-eng-mgmt"><dt>engineering management</dt><dd>Leading engineers: planning, estimates, quality, team health.<span class="vn">quản lý kỹ thuật · <a href="#q-why-mssm">Q2</a></span></dd></div>
-        <div class="g" id="g-unit-test"><dt>unit test</dt><dd>A small automatic check that one rule gives the right answer.<span class="vn">kiểm thử đơn vị · <a href="#q-failure">Q12</a> <a href="#q-tech">Q14</a></span></dd></div>
-        <div class="g" id="g-edge"><dt>edge case</dt><dd>A rare situation where a rule can break (a split shift, a waiver).<span class="vn">trường hợp biên · <a href="#q-failure">Q12</a></span></dd></div>
-        <div class="g" id="g-acceptance"><dt>acceptance criteria</dt><dd>The written conditions that say a feature is done and correct.<span class="vn">tiêu chí nghiệm thu · <a href="#q-failure">Q12</a></span></dd></div>
-        <div class="g" id="g-ai-assisted"><dt>AI-assisted coding</dt><dd>Writing code with an AI tool that drafts it; you review and test.<span class="vn">lập trình có AI hỗ trợ · <a href="#q-why-now">Q4</a> <a href="#q-ai">Q15</a></span></dd></div>
-        <div class="g" id="g-human"><dt>human review · human in the loop</dt><dd>The system flags; a person makes the final call.<span class="vn">con người duyệt cuối · <a href="#q-current">Q13</a> <a href="#q-ai">Q15</a></span></dd></div>
-      </dl>
-
-      <h3 class="gh">Teamwork and phrases</h3>
-      <dl>
-        <div class="g" id="g-trade-off"><dt>trade-off</dt><dd>"The trade-off was speed versus accuracy."<span class="vn">sự đánh đổi · <a href="#q-why-mssm">Q2</a> <a href="#q-eng">Q9</a></span></dd></div>
-        <div class="g" id="g-cross"><dt>cross-functional</dt><dd>A team mixing product, engineering, data and business people.<span class="vn">liên phòng ban · <a href="#q-team">Q16</a></span></dd></div>
-        <div class="g" id="g-stakeholder"><dt>stakeholder alignment</dt><dd>Getting everyone with a say to agree on the same goal.<span class="vn">thống nhất các bên liên quan · <a href="#q-partners">Q11</a> <a href="#q-team">Q16</a></span></dd></div>
-        <div class="g" id="g-commit"><dt>disagree and commit</dt><dd>"I disagreed, we decided, and I committed fully."<span class="vn">không đồng ý nhưng vẫn cam kết · <a href="#q-team">Q16</a></span></dd></div>
-        <div class="g" id="g-gap"><dt>"That's a gap, and here's my plan."</dt><dd>Honest answer to a weakness question. Name it, then the action.<span class="vn">thừa nhận điểm yếu + kế hoạch · <a href="#q-tech">Q14</a></span></dd></div>
-        <div class="g" id="g-example"><dt>"Let me give you a concrete example."</dt><dd>Use it right after a general claim.<span class="vn">để tôi đưa ví dụ cụ thể · <a href="#q-impact">Q7</a></span></dd></div>
-        <div class="g" id="g-differently"><dt>"What I'd do differently is…"</dt><dd>Shows learning after a mistake.<span class="vn">điều tôi sẽ làm khác đi · <a href="#q-failure">Q12</a></span></dd></div>
-        <div class="g" id="g-moment"><dt>"Let me take a moment to think."</dt><dd>Safe pause when a question surprises you.<span class="vn">cho tôi vài giây suy nghĩ · any question</span></dd></div>
+        <div class="g" id="g-mssm"><dt>MSSM</dt><dd>Master of Science in Software Management: product, business and engineering management in one degree.<span class="vn">Thạc sĩ Quản lý Phần mềm</span></dd></div>
+        <div class="g" id="g-iii"><dt>iii</dt><dd>Integrated Innovation Institute, the CMU institute that runs MSSM. Say "triple-i".<span class="vn">Viện Đổi mới Tích hợp</span></dd></div>
+        <div class="g" id="g-units" data-k="units|12-unit"><dt>units</dt><dd>CMU credit. MSSM = 144 units. A 12-unit course runs a full semester, a 6-unit one half.<span class="vn">tín chỉ</span></dd></div>
+        <div class="g" id="g-concentration"><dt>concentration</dt><dd>A focus area inside the degree: Product Strategy or Product Innovation.<span class="vn">hướng chuyên sâu</span></dd></div>
+        <div class="g" id="g-applied-learning"><dt>Applied Learning</dt><dd>16-month requirement: one 12-unit project course in the final fall.<span class="vn">học phần dự án thực tế</span></dd></div>
+        <div class="g" id="g-internship"><dt>internship</dt><dd>Required in the 16-month summer (3 units). Students find their own.<span class="vn">thực tập</span></dd></div>
+        <div class="g" id="g-tech-ventures" data-k="tech ventures|technology ventures"><dt>Tech Ventures</dt><dd>Technology Ventures concentration: startup courses, ending with a pitch and an MVP.<span class="vn">hướng khởi nghiệp công nghệ</span></dd></div>
+        <div class="g" id="g-cohort"><dt>cohort</dt><dd>The group of students who start the program together.<span class="vn">khoá học viên</span></dd></div>
+        <div class="g" id="g-prereq"><dt>prerequisite</dt><dd>A course you must finish before another one.<span class="vn">môn tiên quyết</span></dd></div>
+        <div class="g" id="g-career-changer" data-k="career-changer|career changer"><dt>career changer</dt><dd>Someone moving into a new field or market.<span class="vn">người chuyển ngành</span></dd></div>
+        <div class="g" id="g-network"><dt>network</dt><dd>The people you know professionally who can help your career.<span class="vn">mạng lưới quan hệ</span></dd></div>
+        <div class="g" id="g-discovery"><dt>discovery</dt><dd>Finding the real problem before choosing a solution: interviews, data, observation.<span class="vn">khám phá nhu cầu người dùng</span></dd></div>
+        <div class="g" id="g-user-interview" data-k="interview"><dt>user interview</dt><dd>Talking one-on-one with users to learn how and why they act.<span class="vn">phỏng vấn người dùng</span></dd></div>
+        <div class="g" id="g-behavioral"><dt>behavioral data</dt><dd>What users actually do in the app: taps, steps, drop-offs.<span class="vn">dữ liệu hành vi</span></dd></div>
+        <div class="g" id="g-funnel" data-k="funnel|drop"><dt>funnel</dt><dd>The steps a user goes through (signup → booking → checkout) and where they drop off.<span class="vn">phễu chuyển đổi · điểm rơi</span></dd></div>
+        <div class="g" id="g-booking" data-k="booking completion"><dt>booking completion rate</dt><dd>Share of started bookings that finish.<span class="vn">tỉ lệ đặt chuyến hoàn tất</span></dd></div>
+        <div class="g" id="g-checkout"><dt>checkout</dt><dd>The last step, where the user pays.<span class="vn">bước thanh toán</span></dd></div>
+        <div class="g" id="g-gmv"><dt>GMV</dt><dd>Gross Merchandise Value: total value of all transactions on the platform.<span class="vn">tổng giá trị giao dịch</span></dd></div>
+        <div class="g" id="g-revenue"><dt>revenue drivers</dt><dd>The things that make revenue go up or down.<span class="vn">yếu tố tạo doanh thu</span></dd></div>
+        <div class="g" id="g-unit-economics"><dt>unit economics</dt><dd>Revenue and cost per single unit (per trip, per user).<span class="vn">kinh tế trên mỗi đơn vị</span></dd></div>
+        <div class="g" id="g-churn"><dt>churn</dt><dd>Users who stop using the product.<span class="vn">tỉ lệ rời bỏ</span></dd></div>
+        <div class="g" id="g-retention"><dt>retention</dt><dd>Keeping users coming back.<span class="vn">giữ chân người dùng</span></dd></div>
+        <div class="g" id="g-cross-sell"><dt>cross-sell</dt><dd>Getting a user of one service to try another.<span class="vn">bán chéo</span></dd></div>
+        <div class="g" id="g-campaign" data-k="growth campaign|promotion"><dt>growth campaign</dt><dd>A planned push (promotions, offers) to win or keep users.<span class="vn">chiến dịch tăng trưởng</span></dd></div>
+        <div class="g" id="g-dynamic-pricing"><dt>dynamic pricing</dt><dd>Prices that change with demand and supply.<span class="vn">định giá động</span></dd></div>
+        <div class="g" id="g-ab" data-k="a/b test"><dt>A/B test</dt><dd>Show two versions to random user groups and compare one metric.<span class="vn">thử nghiệm A/B</span></dd></div>
+        <div class="g" id="g-hypothesis"><dt>hypothesis</dt><dd>"If we change X, metric Y will go up, because Z."<span class="vn">giả thuyết</span></dd></div>
+        <div class="g" id="g-metric"><dt>metric</dt><dd>A number you track to know if something works.<span class="vn">chỉ số</span></dd></div>
+        <div class="g" id="g-guardrail" data-k="guardrail"><dt>guardrail metric</dt><dd>A metric that must not get worse while you improve the goal metric.<span class="vn">chỉ số bảo vệ</span></dd></div>
+        <div class="g" id="g-multi"><dt>multi-service engagement</dt><dd>Users using more than one service in the app.<span class="vn">mức dùng nhiều dịch vụ</span></dd></div>
+        <div class="g" id="g-personalization"><dt>personalization</dt><dd>Showing each user content that fits them.<span class="vn">cá nhân hoá</span></dd></div>
+        <div class="g" id="g-exp-infra"><dt>experimentation infrastructure</dt><dd>Shared tools that let any team run A/B tests the same way.<span class="vn">hạ tầng thử nghiệm</span></dd></div>
+        <div class="g" id="g-okr" data-k="okr"><dt>OKR</dt><dd>Objectives and Key Results: the goal and the numbers that prove it.<span class="vn">mục tiêu và kết quả then chốt</span></dd></div>
+        <div class="g" id="g-roadmap"><dt>roadmap</dt><dd>The ordered plan of what the team builds next and why.<span class="vn">lộ trình sản phẩm</span></dd></div>
+        <div class="g" id="g-prioritize" data-k="prioriti"><dt>prioritize</dt><dd>Decide what comes first, and what waits.<span class="vn">ưu tiên</span></dd></div>
+        <div class="g" id="g-scope" data-k="scope"><dt>out of scope</dt><dd>Choosing what not to build, and saying so clearly.<span class="vn">ngoài phạm vi · chủ động giới hạn</span></dd></div>
+        <div class="g" id="g-requirements" data-k="requirement"><dt>requirements</dt><dd>What the product must do, written for the team.<span class="vn">yêu cầu</span></dd></div>
+        <div class="g" id="g-prd" data-k="prd"><dt>PRD</dt><dd>Product Requirements Document.<span class="vn">tài liệu yêu cầu sản phẩm</span></dd></div>
+        <div class="g" id="g-mvp" data-k="mvp"><dt>MVP</dt><dd>Minimum Viable Product: the smallest version real users can use and learn from.<span class="vn">sản phẩm khả dụng tối thiểu</span></dd></div>
+        <div class="g" id="g-prototype"><dt>prototype</dt><dd>An early working model to test an idea before building it fully.<span class="vn">bản mẫu</span></dd></div>
+        <div class="g" id="g-business-case"><dt>business case</dt><dd>The argument, with numbers, for why something is worth doing.<span class="vn">luận chứng kinh doanh</span></dd></div>
+        <div class="g" id="g-path"><dt>path to market</dt><dd>How a product reaches its customers.<span class="vn">con đường ra thị trường</span></dd></div>
+        <div class="g" id="g-business-model"><dt>business model</dt><dd>How a company makes money.<span class="vn">mô hình kinh doanh</span></dd></div>
+        <div class="g" id="g-licensing"><dt>licensing</dt><dd>Charging for the right to use software.<span class="vn">cấp phép bản quyền</span></dd></div>
+        <div class="g" id="g-marketplace" data-k="marketplace"><dt>marketplace</dt><dd>A platform matching two sides (riders and drivers); efficiency = good matches, little waste.<span class="vn">sàn hai phía · hiệu quả sàn</span></dd></div>
+        <div class="g" id="g-super-app"><dt>super-app</dt><dd>One app with many services: rides, delivery, payments.<span class="vn">siêu ứng dụng</span></dd></div>
+        <div class="g" id="g-outcome"><dt>outcome</dt><dd>The real result for users or the business, not just the feature shipped.<span class="vn">kết quả thực</span></dd></div>
+        <div class="g" id="g-ship" data-k="ship"><dt>ship</dt><dd>Release something to real users.<span class="vn">phát hành</span></dd></div>
+        <div class="g" id="g-launch"><dt>launch</dt><dd>Start a new product or service publicly.<span class="vn">ra mắt</span></dd></div>
+        <div class="g" id="g-at-scale" data-k="scale"><dt>at scale</dt><dd>With very many users.<span class="vn">ở quy mô lớn</span></dd></div>
+        <div class="g" id="g-venture"><dt>venture</dt><dd>A new business, a startup.<span class="vn">dự án khởi nghiệp</span></dd></div>
+        <div class="g" id="g-pitch"><dt>pitch</dt><dd>A short talk to sell an idea to investors or judges.<span class="vn">bài thuyết trình gọi vốn</span></dd></div>
+        <div class="g" id="g-dispatch" data-k="dispatch"><dt>dispatch layer</dt><dd>The part of the system that assigns a driver to each trip.<span class="vn">tầng điều phối chuyến</span></dd></div>
+        <div class="g" id="g-matching"><dt>matching</dt><dd>Pairing a rider with a driver.<span class="vn">ghép chuyến</span></dd></div>
+        <div class="g" id="g-cancellation" data-k="cancellation"><dt>cancellation flow</dt><dd>The steps when a rider or driver cancels a trip.<span class="vn">luồng huỷ chuyến</span></dd></div>
+        <div class="g" id="g-failed-trip" data-k="failed trip"><dt>failed trip</dt><dd>A booking that never becomes a finished ride.<span class="vn">chuyến thất bại</span></dd></div>
+        <div class="g" id="g-fleet"><dt>fleet</dt><dd>A company's group of cars and drivers.<span class="vn">đội xe</span></dd></div>
+        <div class="g" id="g-supply" data-k="supply"><dt>supply aggregation</dt><dd>Adding other companies' fleets as extra drivers in your app.<span class="vn">gộp nguồn cung đối tác</span></dd></div>
+        <div class="g" id="g-integration" data-k="integrat"><dt>integration</dt><dd>Connecting your product with another company's system.<span class="vn">tích hợp</span></dd></div>
+        <div class="g" id="g-payment"><dt>payment success rate</dt><dd>Share of payment attempts that go through.<span class="vn">tỉ lệ thanh toán thành công</span></dd></div>
+        <div class="g" id="g-ewallet"><dt>e-wallet</dt><dd>A phone wallet like MoMo or Viettel Money.<span class="vn">ví điện tử</span></dd></div>
+        <div class="g" id="g-miniapp" data-k="mini-app|embedded booking"><dt>mini-app</dt><dd>A small app that runs inside a bigger one (book a Be ride inside Zalo).<span class="vn">ứng dụng nhúng</span></dd></div>
+        <div class="g" id="g-architecture"><dt>architecture</dt><dd>How a system's parts are split and talk to each other.<span class="vn">kiến trúc phần mềm</span></dd></div>
+        <div class="g" id="g-eng-mgmt" data-k="engineering management|engineering-management"><dt>engineering management</dt><dd>Leading engineers: planning, estimates, quality, team health.<span class="vn">quản lý kỹ thuật</span></dd></div>
+        <div class="g" id="g-estimate"><dt>estimate</dt><dd>A best guess of how long work will take.<span class="vn">ước lượng</span></dd></div>
+        <div class="g" id="g-unit-test"><dt>unit test</dt><dd>A small automatic check that one rule gives the right answer.<span class="vn">kiểm thử đơn vị</span></dd></div>
+        <div class="g" id="g-testability"><dt>testability</dt><dd>How easy it is to prove something works.<span class="vn">khả năng kiểm thử</span></dd></div>
+        <div class="g" id="g-edge"><dt>edge case</dt><dd>A rare situation where a rule can break (a split shift, a waiver).<span class="vn">trường hợp biên</span></dd></div>
+        <div class="g" id="g-acceptance"><dt>acceptance criteria</dt><dd>The written conditions that say a feature is done and correct.<span class="vn">tiêu chí nghiệm thu</span></dd></div>
+        <div class="g" id="g-dashboard"><dt>dashboard</dt><dd>A screen of charts that tracks key numbers.<span class="vn">bảng theo dõi số liệu</span></dd></div>
+        <div class="g" id="g-workflow"><dt>workflow</dt><dd>The steps people follow to get a job done.<span class="vn">quy trình làm việc</span></dd></div>
+        <div class="g" id="g-automate" data-k="automat"><dt>automate</dt><dd>Let software do a repeated manual task.<span class="vn">tự động hoá</span></dd></div>
+        <div class="g" id="g-macro" data-k="vba"><dt>VBA macro</dt><dd>A small program inside Excel.<span class="vn">macro trong Excel</span></dd></div>
+        <div class="g" id="g-timecard"><dt>timecard</dt><dd>A worker's record of hours for the week.<span class="vn">bảng chấm công</span></dd></div>
+        <div class="g" id="g-payroll"><dt>payroll</dt><dd>Paying workers, and the team that does it.<span class="vn">bảng lương · bộ phận tính lương</span></dd></div>
+        <div class="g" id="g-meal" data-k="meal-period|meal-break|meal break"><dt>meal-period check</dt><dd>California rule check: did the worker get a meal break on time?<span class="vn">kiểm tra giờ nghỉ ăn</span></dd></div>
+        <div class="g" id="g-billing-pivot"><dt>billing pivot</dt><dd>A summary table of hours and billing per client and per worker.<span class="vn">bảng tổng hợp giờ và hoá đơn</span></dd></div>
+        <div class="g" id="g-flag" data-k="flag"><dt>flag</dt><dd>Mark something so a person checks it.<span class="vn">đánh dấu để xem lại</span></dd></div>
+        <div class="g" id="g-ai-assisted"><dt>AI-assisted coding</dt><dd>Writing code with an AI tool that drafts it; you review and test.<span class="vn">lập trình có AI hỗ trợ</span></dd></div>
+        <div class="g" id="g-research-synthesis" data-k="synthesize research|research synthesis"><dt>research synthesis</dt><dd>Turning many notes and interviews into a few clear findings.<span class="vn">tổng hợp nghiên cứu</span></dd></div>
+        <div class="g" id="g-human" data-k="human review|human in the loop|a person"><dt>human review</dt><dd>The system flags; a person makes the final call.<span class="vn">con người duyệt cuối</span></dd></div>
+        <div class="g" id="g-trade-off"><dt>trade-off</dt><dd>"The trade-off was speed versus accuracy."<span class="vn">sự đánh đổi</span></dd></div>
+        <div class="g" id="g-cross"><dt>cross-functional</dt><dd>A team mixing product, engineering, data and business people.<span class="vn">liên phòng ban</span></dd></div>
+        <div class="g" id="g-stakeholder" data-k="stakeholder|alignment"><dt>stakeholder alignment</dt><dd>Getting everyone with a say to agree on the same goal.<span class="vn">thống nhất các bên liên quan</span></dd></div>
+        <div class="g" id="g-commit" data-k="commit"><dt>disagree and commit</dt><dd>"I disagreed, we decided, and I committed fully."<span class="vn">không đồng ý nhưng vẫn cam kết</span></dd></div>
+        <div class="g" id="g-leading-change" data-k="leading change|leading the change"><dt>leading change</dt><dd>Helping a team adopt a new way of working.<span class="vn">dẫn dắt thay đổi</span></dd></div>
+        <div class="g" id="g-team-health" data-k="healthy|health"><dt>engineering health</dt><dd>A team that plans realistically and doesn't burn out.<span class="vn">sức khoẻ đội kỹ thuật</span></dd></div>
+        <div class="g" id="g-builder" data-k="builder"><dt>builder habit</dt><dd>Fixing problems by building small tools yourself.<span class="vn">thói quen tự tay xây</span></dd></div>
+        <div class="g" id="g-star" data-k="situation"><dt>STAR</dt><dd>Answer shape: Situation, Task, Action, Result.<span class="vn">cấu trúc trả lời STAR</span></dd></div>
+        <div class="g" id="g-gap" data-k="my gap|a gap"><dt>"That's a gap, and here's my plan."</dt><dd>Honest answer to a weakness question. Name it, then the action.<span class="vn">thừa nhận điểm yếu + kế hoạch</span></dd></div>
+        <div class="g" id="g-example" data-k="concrete example"><dt>"Let me give you a concrete example."</dt><dd>Use it right after a general claim.<span class="vn">để tôi đưa ví dụ cụ thể</span></dd></div>
+        <div class="g" id="g-differently" data-k="do differently"><dt>"What I'd do differently is…"</dt><dd>Shows learning after a mistake.<span class="vn">điều tôi sẽ làm khác đi</span></dd></div>
+        <div class="g" id="g-three" data-k="three reasons|three things|three ways"><dt>"Three reasons." / "Three things."</dt><dd>Say the count first, then list. Easy to follow.<span class="vn">nêu số ý trước rồi liệt kê</span></dd></div>
+        <div class="g" id="g-honest" data-k="to be honest"><dt>"To be honest, …"</dt><dd>Signals a frank answer, often about a weakness.<span class="vn">thành thật mà nói</span></dd></div>
+        <div class="g" id="g-moment" data-k="take a moment"><dt>"Let me take a moment to think."</dt><dd>Safe pause when a question surprises you.<span class="vn">cho tôi vài giây suy nghĩ</span></dd></div>
       </dl>
     </section>
 
@@ -598,30 +639,90 @@ body{padding-bottom:100px}
   </main>
 </div>
 <div class="dock" role="search">
-  <input id="q" type="search" placeholder="Search (OKR, payments, why now)" aria-label="Search questions and glossary" autocomplete="off">
+  <input id="q" type="search" placeholder="Find in page · Enter = next" aria-label="Find in page" autocomplete="off" enterkeyhint="next">
   <span class="cnt" id="count" aria-live="polite"></span>
+  <button id="prev" type="button" aria-label="Previous match" hidden>↑</button>
+  <button id="next" type="button" aria-label="Next match" hidden>↓</button>
   <button id="vocabBtn" type="button" aria-expanded="false" aria-controls="vocab">Vocab</button>
   <button id="all" type="button" aria-pressed="false" title="Open or close every full script">All</button>
 </div>
 <div class="sheet" id="vocab" role="dialog" aria-label="Vocabulary" hidden></div>
 <script>
-// Vocab sheet: a copy of the glossary (ids removed so anchors stay unique).
+// Vocab sheet: the glossary moves out of the page into the sheet (the static section stays as the no-JS fallback).
 const sheet = document.getElementById('vocab'), vocabBtn = document.getElementById('vocabBtn');
-document.querySelectorAll('#glossary .gh, #glossary dl').forEach(n => sheet.append(n.cloneNode(true)));
-sheet.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+const terms = [...document.querySelectorAll('#glossary .g')];
+// Q links: every script whose text contains one of the term's keys (data-k, else the term itself).
+const qs = [...document.querySelectorAll('.q')].map(q => [q.id, q.querySelector('.m').textContent.split(' · ')[0], q.textContent.toLowerCase()]);
+const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+for (const g of terms) {
+  const res = (g.dataset.k || g.querySelector('dt').textContent).toLowerCase().split('|').map(k => new RegExp('(^|[^a-z0-9])' + esc(k)));
+  const vn = g.querySelector('.vn');
+  qs.filter(q => res.some(r => r.test(q[2]))).forEach(([id, label], i) => {
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = label;
+    vn.append(i ? ' ' : ' · ', a);
+  });
+}
+// A–Z: sort, group by first letter, letter bar on top of the sheet.
+const sortKey = g => g.querySelector('dt').textContent.replace(/^[^A-Za-z]+/, '').toLowerCase();
+terms.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+const groups = {};
+for (const g of terms) (groups[sortKey(g)[0].toUpperCase()] ||= []).push(g);
+const az = document.createElement('nav'); az.className = 'az'; az.setAttribute('aria-label', 'Jump to letter');
+sheet.append(az);
+for (const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = L; b.disabled = !groups[L];
+  az.append(b);
+  if (!groups[L]) continue;
+  const h = document.createElement('h3'); h.className = 'gh'; h.id = 'az-' + L; h.textContent = L;
+  const dl = document.createElement('dl'); dl.append(...groups[L]);
+  sheet.append(h, dl);
+  b.addEventListener('click', () => sheet.scrollTo({ top: h.offsetTop - az.offsetHeight - 4, behavior: 'smooth' }));
+}
+document.getElementById('glossary').remove();
 const setVocab = open => { sheet.hidden = !open; vocabBtn.setAttribute('aria-expanded', open); };
 vocabBtn.addEventListener('click', () => setVocab(sheet.hidden));
 sheet.addEventListener('click', e => { if (e.target.closest('a')) setVocab(false); });
-// Search filter, "/" to focus, open-all toggle, and open the script when a link jumps to a question.
+// Find in page: highlight every match (answer scripts first), jump to it and open its script.
+// Enter / ↓ = next, Shift+Enter / ↑ = previous. The vocab sheet filters to matching words.
 const input = document.getElementById('q'), count = document.getElementById('count'), all = document.getElementById('all');
-const items = [...document.querySelectorAll('.q, .g, .lens tbody tr')];
-input.addEventListener('input', () => {
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+const main = document.getElementById('main'), scripts = document.getElementById('scripts');
+const hl = window.CSS && CSS.highlights; // older browsers: still jumps, just no highlight
+let hits = [], cur = -1;
+function find() {
   const t = input.value.trim().toLowerCase();
-  let n = 0;
-  for (const el of items) { const hit = !t || el.textContent.toLowerCase().includes(t); el.hidden = !hit; n += hit; }
-  count.textContent = t ? n : '';
-  document.querySelectorAll('.gh + dl').forEach(dl => dl.previousElementSibling.hidden = !!t && !dl.querySelector('.g:not([hidden])'));
-});
+  hits = []; cur = -1;
+  if (t.length >= 2) {
+    const first = [], rest = [], w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      const s = n.nodeValue.toLowerCase();
+      for (let i = s.indexOf(t); i > -1; i = s.indexOf(t, i + t.length)) {
+        const r = new Range(); r.setStart(n, i); r.setEnd(n, i + t.length);
+        (scripts.contains(n) ? first : rest).push(r);
+      }
+    }
+    hits = first.concat(rest);
+  }
+  if (hl) { hl.set('find', new Highlight(...hits)); hl.delete('find-cur'); }
+  prev.hidden = next.hidden = hits.length < 2;
+  for (const g of sheet.querySelectorAll('.g')) g.hidden = !!t && !g.textContent.toLowerCase().includes(t);
+  sheet.querySelectorAll('.gh + dl').forEach(dl => dl.previousElementSibling.hidden = !!t && !dl.querySelector('.g:not([hidden])'));
+  for (const b of az.children) { const h = document.getElementById('az-' + b.textContent); b.disabled = !h || h.hidden; }
+  if (hits.length) go(0); else count.textContent = t.length >= 2 ? '0' : '';
+}
+function go(i) {
+  cur = (i + hits.length) % hits.length;
+  const r = hits[cur], d = r.startContainer.parentElement.closest('details');
+  if (d) d.open = true;
+  if (hl) hl.set('find-cur', new Highlight(r));
+  count.textContent = (cur + 1) + '/' + hits.length;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({ top: scrollY + r.getBoundingClientRect().top - innerHeight / 3, behavior: smooth ? 'smooth' : 'auto' });
+}
+input.addEventListener('input', find);
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && hits.length) { e.preventDefault(); go(cur + (e.shiftKey ? -1 : 1)); } });
+prev.addEventListener('click', () => go(cur - 1));
+next.addEventListener('click', () => go(cur + 1));
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
   if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.metaKey && document.activeElement !== input) setVocab(sheet.hidden);
@@ -635,7 +736,7 @@ all.addEventListener('click', () => {
 function openTarget() {
   const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (!el) return;
-  if (el.hidden) { input.value = ''; input.dispatchEvent(new Event('input')); el.scrollIntoView(); }
+  if (sheet.contains(el)) { setVocab(true); sheet.scrollTo({ top: el.offsetTop - az.offsetHeight - 4 }); return; }
   const d = el.querySelector('details.more'); if (d) d.open = true;
 }
 addEventListener('hashchange', openTarget); openTarget();
