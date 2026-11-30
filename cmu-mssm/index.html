@@ -12,10 +12,6 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
 /* Page-only additions. Everything else comes from ../assets/css/style.css */
-.find{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:14px 0;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.find input{flex:1;min-width:0;font:400 15px/1.4 var(--label);padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--white);color:var(--ink)}
-.find button{font:500 12px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--white);color:var(--accent);cursor:pointer;white-space:nowrap}
-.find .small{white-space:nowrap}
 .q h3.t{font-size:clamp(19px,1.6vw,21px)}
 .q .pts li{font-size:16px}
 .refs{margin-top:10px;font:400 12.5px/1.8 var(--label);color:var(--muted)}
@@ -31,12 +27,31 @@
 .facts li{font:400 13px/1.55 var(--label);padding:3px 0}
 .facts b{font-weight:500}
 .lens td{font-size:15.5px}
-:target{scroll-margin-top:80px}
 .row:target,.g:target{background:linear-gradient(90deg,var(--pink) 0%,transparent 90%);margin-left:-12px;padding-left:12px}
 [hidden]{display:none!important}
-#timer{min-width:9.5em}
-@media(max-width:560px){.g{grid-template-columns:1fr}.find{flex-wrap:wrap}.find input{flex-basis:100%}}
-@media print{.find,.side{display:none}.doc{display:block}details.more>.more-body{display:block}}
+/* Bottom dock: liquid-glass search bar + vocab sheet */
+.dock,.sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 20px));
+  border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.3),0 12px 32px rgba(44,36,40,.16),0 1px 3px rgba(44,36,40,.08)}
+.dock{z-index:30;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;padding:7px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.25))}
+.dock input{flex:1;min-width:0;font:400 15px/1.4 var(--label);padding:10px 16px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink)}
+.dock button{font:500 12px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,255,255,.35);color:var(--accent);cursor:pointer;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease)}
+.dock button:hover{background:rgba(255,255,255,.7)}
+.dock button[aria-expanded=true],.dock button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--white)}
+#timer{min-width:5.6em;font-variant-numeric:tabular-nums}
+.cnt{font:500 12px/1 var(--label);color:var(--muted);white-space:nowrap;padding:0 4px}
+.cnt:empty{display:none}
+.sheet{z-index:29;bottom:calc(82px + env(safe-area-inset-bottom));max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:4px 22px 16px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.62))}
+.sheet .gh{margin:16px 0 2px}
+.sheet .g{grid-template-columns:38% 1fr;gap:2px 14px;padding:9px 0}
+.sheet .g dt,.sheet .g dd{font-size:14px}
+.sheet .g:last-child{border-bottom:0}
+body{padding-bottom:100px}
+:target{scroll-margin:24px 0 110px}
+@media(max-width:560px){.g{grid-template-columns:1fr}.dock button{padding:11px 11px}.dock input{padding:10px 12px}}
+@media print{.dock,.sheet,.side{display:none}.doc{display:block}details.more>.more-body{display:block}}
 </style>
 </head>
 <body>
@@ -60,7 +75,7 @@
     <hr class="rule">
     <div class="blk">
       <div class="lab">Shortcuts</div>
-      <p class="now"><b>/</b> search · <b>Esc</b> clear · click a glossary word to jump to the script that uses it.</p>
+      <p class="now">Bar at the bottom. <b>/</b> search · <b>V</b> vocab · <b>Esc</b> close. Tap a Q in the vocab to jump to that script.</p>
     </div>
     <div class="blk">
       <div class="lab">My one-line pattern</div>
@@ -69,13 +84,6 @@
   </aside>
 
   <main id="main">
-    <div class="find" role="search">
-      <input id="q" type="search" placeholder="Search questions and words (e.g. OKR, payments, why now)" aria-label="Search questions and glossary" autocomplete="off">
-      <button id="timer" type="button" title="30 s to prepare, then counts your answer time. Click again to stop.">30s prep</button>
-      <button id="all" type="button" aria-pressed="false">Open all</button>
-      <span class="small" id="count" aria-live="polite"></span>
-    </div>
-
     <section class="statement" id="top">
       <p>CMU Silicon Valley · Master of Science in Software Management.</p>
     </section>
@@ -87,7 +95,7 @@
         <p>The admissions page lists a <b>video essay with one random question</b> as the only interview-style step. If CMU also sets a live call, the same scripts work. Read the 3 beats, then say it in your own words. Aim for 60 to 90 seconds.</p>
         <p class="gh">The 30 seconds before each answer</p>
         <ol class="pts">
-          <li><b>0–5 s:</b> type one word of the question in search (or press <b>/</b>). Click <b>30s prep</b>.</li>
+          <li><b>0–5 s:</b> type one word of the question in the bottom bar (or press <b>/</b>). Tap <b>30s</b>.</li>
           <li><b>5–20 s:</b> read the 3 beats. Pick <b>one number</b> and <b>one bold keyword</b> from the script.</li>
           <li><b>20–30 s:</b> say your first sentence in your head. Look at the camera, smile, start.</li>
           <li>Speaking: the timer turns into a count-up. Turn to the close at about <b>75 s</b>: "That's why MSSM…"</li>
@@ -590,7 +598,22 @@
     <footer><p class="small">Private prep page. Not linked from the portfolio and marked noindex.</p></footer>
   </main>
 </div>
+<div class="dock" role="search">
+  <input id="q" type="search" placeholder="Search (OKR, payments, why now)" aria-label="Search questions and glossary" autocomplete="off">
+  <span class="cnt" id="count" aria-live="polite"></span>
+  <button id="vocabBtn" type="button" aria-expanded="false" aria-controls="vocab">Vocab</button>
+  <button id="timer" type="button" title="30 s to prepare, then counts your answer time. Click again to stop.">30s</button>
+  <button id="all" type="button" aria-pressed="false" title="Open or close every full script">All</button>
+</div>
+<div class="sheet" id="vocab" role="dialog" aria-label="Vocabulary" hidden></div>
 <script>
+// Vocab sheet: a copy of the glossary (ids removed so anchors stay unique).
+const sheet = document.getElementById('vocab'), vocabBtn = document.getElementById('vocabBtn');
+document.querySelectorAll('#glossary .gh, #glossary dl').forEach(n => sheet.append(n.cloneNode(true)));
+sheet.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+const setVocab = open => { sheet.hidden = !open; vocabBtn.setAttribute('aria-expanded', open); };
+vocabBtn.addEventListener('click', () => setVocab(sheet.hidden));
+sheet.addEventListener('click', e => { if (e.target.closest('a')) setVocab(false); });
 // Search filter, "/" to focus, open-all toggle, and open the script when a link jumps to a question.
 const input = document.getElementById('q'), count = document.getElementById('count'), all = document.getElementById('all');
 const items = [...document.querySelectorAll('.q, .g, .lens tbody tr')];
@@ -598,16 +621,18 @@ input.addEventListener('input', () => {
   const t = input.value.trim().toLowerCase();
   let n = 0;
   for (const el of items) { const hit = !t || el.textContent.toLowerCase().includes(t); el.hidden = !hit; n += hit; }
-  count.textContent = t ? n + ' found' : '';
+  count.textContent = t ? n : '';
+  document.querySelectorAll('.gh + dl').forEach(dl => dl.previousElementSibling.hidden = !!t && !dl.querySelector('.g:not([hidden])'));
 });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
-  if (e.key === 'Escape' && input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+  if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.metaKey && document.activeElement !== input) setVocab(sheet.hidden);
+  if (e.key === 'Escape') { setVocab(false); if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); } }
 });
 all.addEventListener('click', () => {
   const open = all.getAttribute('aria-pressed') !== 'true';
   document.querySelectorAll('details.more').forEach(d => d.open = open);
-  all.setAttribute('aria-pressed', open); all.textContent = open ? 'Close all' : 'Open all';
+  all.setAttribute('aria-pressed', open); 
 });
 function openTarget() {
   const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -622,13 +647,13 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 const timer = document.getElementById('timer');
 let tick = null;
 timer.addEventListener('click', () => {
-  if (tick) { clearInterval(tick); tick = null; timer.textContent = '30s prep'; timer.style.color = ''; return; }
+  if (tick) { clearInterval(tick); tick = null; timer.textContent = '30s'; timer.style.color = ''; return; }
   const start = Date.now();
   const draw = () => {
     const s = Math.floor((Date.now() - start) / 1000);
-    if (s < 30) { timer.textContent = 'Prep ' + (30 - s) + 's'; timer.style.color = ''; return; }
+    if (s < 30) { timer.textContent = 'Prep ' + (30 - s); timer.style.color = ''; return; }
     const t = s - 30;
-    timer.textContent = 'Speak ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    timer.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
     timer.style.color = t >= 90 ? '#B3261E' : t >= 75 ? '#8A5A00' : 'var(--ink)';
   };
   draw(); tick = setInterval(draw, 250);
