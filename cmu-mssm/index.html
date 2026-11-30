@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>CMU MSSM · interview notes</title>
+<link rel="icon" href="../assets/img/avatar-notion.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+/* Page-only additions. Everything else comes from ../assets/css/style.css */
+.find{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:14px 0;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.find input{flex:1;min-width:0;font:400 15px/1.4 var(--label);padding:10px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--white);color:var(--ink)}
+.find button{font:500 12px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:11px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--white);color:var(--accent);cursor:pointer;white-space:nowrap}
+.find .small{white-space:nowrap}
+.q h3.t{font-size:clamp(19px,1.6vw,21px)}
+.q .pts li{font-size:16px}
+.refs{margin-top:10px;font:400 12.5px/1.8 var(--label);color:var(--muted)}
+.refs a,.g a,.lens a,.prose a{color:var(--accent)}
+.refs b{font-weight:500;color:var(--ink)}
+.more-body p{margin-bottom:.8em}
+.fill{background:var(--pink);border-bottom:1px dashed var(--accent);padding:0 3px;font-style:italic}
+.g{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.g dt{font:500 15px/1.4 var(--label)}
+.g dd{margin:0;font-size:15.5px;line-height:1.55}
+.g .vn{display:block;font:400 12.5px/1.5 var(--label);color:var(--muted);margin-top:2px}
+.gh{font:500 11px/1.4 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
+.facts li{font:400 13px/1.55 var(--label);padding:3px 0}
+.facts b{font-weight:500}
+.lens td{font-size:15.5px}
+:target{scroll-margin-top:80px}
+.row:target,.g:target{background:linear-gradient(90deg,var(--pink) 0%,transparent 90%);margin-left:-12px;padding-left:12px}
+[hidden]{display:none!important}
+#timer{min-width:9.5em}
+@media(max-width:560px){.g{grid-template-columns:1fr}.find{flex-wrap:wrap}.find input{flex-basis:100%}}
+@media print{.find,.side{display:none}.doc{display:block}details.more>.more-body{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="doc">
+  <aside class="side" aria-label="Page tools">
+    <div class="who">
+      <img class="av" src="../assets/img/avatar-notion.png" alt="" width="56" height="56">
+      <div><div class="name">Nickie Tran</div><div class="lab role">CMU MSSM · interview notes</div></div>
+    </div>
+    <nav class="blk outline" aria-label="On this page">
+      <div class="lab">On this page</div>
+      <a href="#format">Format and tips</a>
+      <a href="#scripts">Answer scripts</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#curriculum">Curriculum map</a>
+      <a href="#resume">Resume at a glance</a>
+      <a href="#ask">Questions to ask</a>
+      <a href="#program">Program facts</a>
+    </nav>
+    <hr class="rule">
+    <div class="blk">
+      <div class="lab">Shortcuts</div>
+      <p class="now"><b>/</b> search · <b>Esc</b> clear · click a glossary word to jump to the script that uses it.</p>
+    </div>
+    <div class="blk">
+      <div class="lab">My one-line pattern</div>
+      <p class="now">Start from the real process, ship small, test, and scope on purpose.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="find" role="search">
+      <input id="q" type="search" placeholder="Search questions and words (e.g. OKR, payments, why now)" aria-label="Search questions and glossary" autocomplete="off">
+      <button id="timer" type="button" title="30 s to prepare, then counts your answer time. Click again to stop.">30s prep</button>
+      <button id="all" type="button" aria-pressed="false">Open all</button>
+      <span class="small" id="count" aria-live="polite"></span>
+    </div>
+
+    <section class="statement" id="top">
+      <p>CMU Silicon Valley · Master of Science in Software Management.</p>
+    </section>
+
+    <!-- ================= FORMAT ================= -->
+    <section class="sec" id="format">
+      <h2 class="sh"><span class="sq"></span>Format and tips</h2>
+      <div class="prose">
+        <p>The admissions page lists a <b>video essay with one random question</b> as the only interview-style step. If CMU also sets a live call, the same scripts work. Read the 3 beats, then say it in your own words. Aim for 60 to 90 seconds.</p>
+        <p class="gh">The 30 seconds before each answer</p>
+        <ol class="pts">
+          <li><b>0–5 s:</b> type one word of the question in search (or press <b>/</b>). Click <b>30s prep</b>.</li>
+          <li><b>5–20 s:</b> read the 3 beats. Pick <b>one number</b> and <b>one bold keyword</b> from the script.</li>
+          <li><b>20–30 s:</b> say your first sentence in your head. Look at the camera, smile, start.</li>
+          <li>Speaking: the timer turns into a count-up. Turn to the close at about <b>75 s</b>: "That's why MSSM…"</li>
+        </ol>
+        <ul class="pts">
+          <li><b>Shape:</b> answer in one sentence, give one example with a number, then say what it means for MSSM.</li>
+          <li><b>Numbers to say:</b> 7+ years · 2M+ monthly users · booking completion +12% · engagement +9.5% · 5+ payment platforms · 27 unit tests.</li>
+          <li><b>Their words:</b> they look for people who are <em>curious</em>, <em>adaptive learners</em> and <em>collaborative</em>. Their five domains: Business, Product, Leadership, Software, AI.</li>
+          <li><b>Pink boxes</b> like <span class="fill">[this]</span> mark a detail only you know. Fill it in before the call.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SCRIPTS ================= -->
+    <section class="sec" id="scripts">
+      <h2 class="sh"><span class="sq"></span>Answer scripts</h2>
+
+      <article class="row q" id="q-intro">
+        <div class="rt"><h3 class="t">Tell me about yourself.</h3><span class="m">Q1 · Opener · 90s</span></div>
+        <ul class="pts">
+          <li>7+ years in product and growth at Be Group, Vietnam's #2 ride-hailing super-app, 2M+ monthly users.</li>
+          <li>Analyst → growth → product owner → product manager. Booking completion +12%.</li>
+          <li>Now in San Jose: built automation tools in my current job. Next: MSSM.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">Be Group roles</a> · <a href="#r-now">Slingshot</a> · <b>Words:</b> <a href="#g-unit-economics">unit economics</a> · <a href="#g-funnel">funnel</a> · <a href="#g-okr">OKR</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>I'm Nickie Tran. I have <b>7+ years</b> in product and growth at Be Group, Vietnam's number-two ride-hailing super-app, with <b>over two million monthly active users</b>.</p>
+          <p>I started in 2019 as a business analyst, working on revenue drivers, <b>unit economics</b> and churn with SQL and BigQuery. Then I moved into growth, and then into product. As Senior Product Owner I owned the Customer App roadmap against marketplace and growth <b>OKRs</b>. As Associate Product Manager I ran discovery across the signup-to-checkout funnel, and <b>booking completion went up 12%</b>.</p>
+          <p>Now I live in San Jose. I work as an Accounting Associate at a staffing agency, and I still act like a product person: I built VBA and Python tools that automate our timecard and meal-break checks.</p>
+          <p>My pattern is always the same: <b>start from the real process, ship small, test, and scope on purpose</b>. MSSM is my next step. I want the software and engineering-management depth to lead product in a US tech company.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-why-mssm">
+        <div class="rt"><h3 class="t">Why MSSM? Why not an MBA or a CS master's?</h3><span class="m">Q2 · Motivation</span></div>
+        <ul class="pts">
+          <li>My work sits between business and engineering. MSSM is built for exactly that.</li>
+          <li>MBA: business tools I already used at Be Group. CS: code, but not how to run a product or a team.</li>
+          <li>My gap: architecture and engineering management, so I make better calls <em>with</em> engineers.</li>
+        </ul>
+        <p class="refs"><b>Course:</b> <a href="#c-sem">Software Engineering Management</a> · <a href="#c-arch">Architecture Principles for PMs</a> · <b>Words:</b> <a href="#g-trade-off">trade-off</a> · <a href="#g-eng-mgmt">engineering management</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>I looked at three paths. An MBA would teach me business tools I already used at Be Group: pricing, <b>unit economics</b>, growth campaigns. A CS master's would go deep into code, but not into how to run a product or lead a team.</p>
+          <p>MSSM sits exactly where my work is, <b>between business and engineering</b>. Some of my most important projects were technical: redesigning the matching and cancellation flow with Engineering, and integrating <b>more than five payment platforms</b> into checkout. I could define <b>the problem and the metric</b>. Now I want to understand <b>architecture and engineering management</b> well enough to make the <b>trade-offs</b> <em>with</em> engineers, not only hand them requirements.</p>
+          <p>The program covers business, product, leadership, software and AI together, and it is taught through <b>team projects</b>. <b>That is how I learn best: by building</b>.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-why-cmu">
+        <div class="rt"><h3 class="t">Why CMU, and why the Silicon Valley campus?</h3><span class="m">Q3 · Fit</span></div>
+        <ul class="pts">
+          <li>Applied team projects: concept → prototype → business case → path to market.</li>
+          <li>I already live in San Jose: faculty, speakers and companies from day one.</li>
+          <li>Outcomes: roles like PM and engineering manager; employers like Intuit, PayPal, Google.</li>
+        </ul>
+        <p class="refs"><b>Fact:</b> <a href="#program">program facts</a> · <b>Words:</b> <a href="#g-iii">iii</a> · <a href="#g-prototype">prototype</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Three reasons. First, the way the Integrated Innovation Institute, the <b>iii</b>, teaches. Courses are <b>team projects</b> that go from <b>concept to prototype, business case and path to market</b>. <b>I learn by doing</b>: Timecard Automation started as a real problem on my desk, not a class exercise.</p>
+          <p>Second, the place. I already live in San Jose. At the Mountain View campus I can learn from <b>Silicon Valley faculty and guest speakers</b> and build my network here from the first week.</p>
+          <p>Third, the outcomes. Graduates go into roles like product manager, senior product manager and engineering manager, at employers like Intuit, PayPal and Google. That is the path I want. And CMU's name in software means the "software" in software management is real.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-why-now">
+        <div class="rt"><h3 class="t">Why now?</h3><span class="m">Q4 · Timing</span></div>
+        <ul class="pts">
+          <li>I moved to San Jose and want to keep building a product career here.</li>
+          <li>AI is changing who can build software; I used AI-assisted coding to ship tools at work.</li>
+          <li>I want to learn to lead that work properly while the rules are still being written.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-now">Slingshot VBA tools</a> · <b>Words:</b> <a href="#g-ai-assisted">AI-assisted coding</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Two things changed. First, I moved to San Jose <span class="fill">[when]</span>. I want to keep working in product here, and a US degree and network close that gap faster than starting over one job at a time.</p>
+          <p>Second, AI is changing how products get built. In my current job I used <b>AI-assisted coding</b> to build VBA tools for timecard checks. I saw how fast a non-engineer can now ship something useful, and also how easy it is to ship something nobody can verify. I want to learn to lead that kind of work with real architecture, testing and <b>engineering management</b> behind it. Now is the right time, because those practices are being defined right now.</p>
+          <p class="fill">[Optional: add your own personal reason for applying now.]</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-format-12">
+        <div class="rt"><h3 class="t">Why the 12-month program?</h3><span class="m">Q5a · Format</span></div>
+        <ul class="pts">
+          <li>It is designed for 4+ years of experience; I have 7+.</li>
+          <li>I don't need an internship to learn how product works. I need software, AI and leadership depth.</li>
+          <li>Three intense semesters, then back into a product role.</li>
+        </ul>
+        <p class="refs"><b>Source:</b> <a href="https://www.cmu.edu/iii/graduate-programs/mssm/12month.html">12-month page</a> · <b>Words:</b> <a href="#g-units">units</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>The 12-month format is designed for people with four or more years of experience, and I have 7+ years. That's 144 <b>units</b> in three semesters. I already know how product work runs day to day: roadmaps, experiments, partner launches. What I need is <b>depth in software, AI and leadership</b>, in a short and focused time.</p>
+          <p>Three semesters, August to August, lets me do that and go back into a product role quickly. The summer term also has the courses I want most, like <b>AI Product Strategy and Prototyping</b>.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-format-16">
+        <div class="rt"><h3 class="t">Why the 16-month program? (You have 7+ years.)</h3><span class="m">Q5b · Format</span></div>
+        <ul class="pts">
+          <li>My 7 years are in Vietnam. A US internship gives me a US product reference and network.</li>
+          <li>I'm changing markets, so I'm close to the career-changer profile.</li>
+          <li>The extra fall gives me an Applied Learning project, e.g. Start-Up Creation in Practice.</li>
+        </ul>
+        <p class="refs"><b>Source:</b> <a href="https://www.cmu.edu/iii/graduate-programs/mssm/16month.html">16-month page</a> · <b>Words:</b> <a href="#g-applied-learning">Applied Learning</a> · <a href="#g-internship">internship</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>You're right that the 16-month format usually fits people with less experience. My case is a market change. All of my <b>7+ years</b> of product work were in Vietnam. US hiring managers want to see US experience, and the <b>required summer internship</b> gives me exactly that, plus a network in Silicon Valley.</p>
+          <p>The extra fall semester also matters. I can finish with an <b>Applied Learning project</b>, for example <b>Start-Up Creation in Practice</b>, and build on the small-business software I already made for a nail salon and a bánh mì chain.</p>
+          <p class="fill">[Use Q5a or Q5b, whichever format you applied to. Delete the other.]</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-goals">
+        <div class="rt"><h3 class="t">What are your short-term and long-term goals?</h3><span class="m">Q6 · Goals</span></div>
+        <ul class="pts">
+          <li>Short term: Product Manager at a US tech company: consumer growth, payments or marketplace.</li>
+          <li>Long term: lead a product group, owning both the business result and engineering health.</li>
+          <li>Option: software for small businesses (my salon and bánh mì projects).</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">Be Group</a> · <a href="#r-side">side projects</a> · <b>Words:</b> <a href="#g-marketplace">marketplace</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Right after MSSM, I want a Product Manager role at a US tech company, in the areas I know best: consumer growth, payments, or marketplace and platform products. That builds directly on my Be Group work.</p>
+          <p>Longer term, I want to <b>lead a product group</b>: own the business outcome and also keep the engineering side healthy, with realistic plans, good architecture choices and a team that trusts the roadmap. That is why I want management training on the software side, not only the business side.</p>
+          <p>I also keep one option open: software for <b>small businesses</b>. I've built tools for a nail salon, which still uses its app, and for a bánh mì chain, which paid for its system. That could become a venture one day.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-impact">
+        <div class="rt"><h3 class="t">Tell me about the product work you're proudest of.</h3><span class="m">Q7 · Impact (STAR)</span></div>
+        <ul class="pts">
+          <li><b>S/T:</b> users dropped off between signup and checkout; I owned that funnel.</li>
+          <li><b>A:</b> discovery: user interviews + behavioral data to find where and why.</li>
+          <li><b>R:</b> booking completion +12%, contributing to GMV growth.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">APM, Customer App</a> · <b>Course:</b> <a href="#c-discovery">Problem Discovery &amp; Definition</a> · <b>Words:</b> <a href="#g-discovery">discovery</a> · <a href="#g-funnel">funnel</a> · <a href="#g-gmv">GMV</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p><b>Let me give you a concrete example.</b> <b>Situation.</b> At Be Group, many users started a booking in the Customer App but never finished it. As Associate Product Manager, I owned the <b>signup-to-checkout funnel</b>.</p>
+          <p><b>Action.</b> I started with <b>discovery</b>, not solutions. I combined <b>user interviews with behavioral data</b> to see exactly where people dropped off and why. <span class="fill">[Name 1 or 2 fixes you shipped and how you chose them.]</span></p>
+          <p><b>Result.</b> <b>Booking completion rate went up 12%</b>, which contributed to <b>GMV growth</b>.</p>
+          <p><b>Lesson.</b> The data told me <em>where</em> users left; only talking to them told me <em>why</em>. I need both before I write a requirement.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-ab">
+        <div class="rt"><h3 class="t">Walk me through an experiment you ran.</h3><span class="m">Q8 · Metrics</span></div>
+        <ul class="pts">
+          <li>Homepage and personalization A/B tests, with Data Science.</li>
+          <li>Result: multi-service engagement +9.5%.</li>
+          <li>Ran on shared experimentation infrastructure that the whole product org adopted.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">APM, Customer App</a> · <b>Course:</b> <a href="#c-metrics">Metrics for Technology Products</a> · <b>Words:</b> <a href="#g-ab">A/B test</a> · <a href="#g-hypothesis">hypothesis</a> · <a href="#g-guardrail">guardrail metric</a> · <a href="#g-multi">multi-service engagement</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Be is a super-app: many services in one app. The goal was <b>multi-service engagement</b>: more users using more than one service. <span class="fill">[Say why this mattered for Be.]</span></p>
+          <p>With our Data Science team I led homepage and personalization A/B tests. <span class="fill">[Say your <b>hypothesis</b> and one <b>guardrail metric</b> you watched, if you had one.]</span></p>
+          <p>The tests lifted <b>multi-service engagement by 9.5%</b>. The bigger win was the setup: the experimentation infrastructure we used became <b>shared across the product org</b>, so other teams could test the same way.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-eng">
+        <div class="rt"><h3 class="t">How do you work with engineers?</h3><span class="m">Q9 · Collaboration</span></div>
+        <ul class="pts">
+          <li>Redesigned the matching and cancellation flow with Engineering: fewer failed trips, more completed trips.</li>
+          <li>Brought third-party fleets (GSM, VinFast EV, EMDDI) into the dispatch layer.</li>
+          <li>I bring the problem and the metric; we decide the trade-offs together.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">Senior PO</a> · <b>Course:</b> <a href="#c-sem">Software Engineering Management</a> · <b>Words:</b> <a href="#g-dispatch">dispatch layer</a> · <a href="#g-supply">supply aggregation</a> · <a href="#g-trade-off">trade-off</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>As Senior Product Owner, I redesigned the matching and cancellation flow together with Engineering. In ride-hailing, a failed trip hurts both sides: the rider waits and the driver loses time. My job was to bring <b>the problem and the metric</b>, failed trips and completed trips, and to work with engineers on how the system could match and handle cancellations better.</p>
+          <p>We also aggregated third-party fleet supply, GSM, VinFast EV and EMDDI, into our <b>dispatch layer</b>. That meant other companies' cars had to behave like our own inside the system.</p>
+          <p>What I learned: engineers do their best work when they understand the <em>why</em> and help shape the <em>how</em>. I want MSSM to make me stronger on the how, so my <b>trade-off calls</b> are better informed.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-prioritize">
+        <div class="rt"><h3 class="t">How do you prioritize? Tell me about saying no.</h3><span class="m">Q10 · Prioritization</span></div>
+        <ul class="pts">
+          <li>Owned the roadmap against marketplace-efficiency and growth OKRs.</li>
+          <li>The OKRs decided what we built first.</li>
+          <li>Timecard: left waivers, overtime, rest breaks and multi-shift days out of scope on purpose.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">Senior PO</a> · <a href="#r-timecard">Timecard</a> · <b>Course:</b> <a href="#c-pm">Product Management</a> · <b>Words:</b> <a href="#g-okr">OKR</a> · <a href="#g-roadmap">roadmap</a> · <a href="#g-scope">out of scope</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>At Be Group I owned the Customer App roadmap against two sets of <b>OKRs</b>: marketplace efficiency and growth. I used them to decide what to build first. <span class="fill">[One example of a request you said no to, and why.]</span></p>
+          <p>A recent example is smaller but clear. In Timecard Automation I <b>simplified the rules on purpose</b>. Waivers, overtime, rest breaks and multiple shifts per day are <b>out of scope</b>. Covering them all would have delayed the tool. With the core checks, <b>the whole payroll team uses it in live work</b>.</p>
+          <p>Saying no is easier when the goal is written down and agreed before the requests arrive.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-partners">
+        <div class="rt"><h3 class="t">Tell me about working with outside partners.</h3><span class="m">Q11 · Platforms</span></div>
+        <ul class="pts">
+          <li>Integrated 5+ payment platforms (VNPay, Viettel Money, VPBank) into checkout.</li>
+          <li>Payment success rate went up across 2M+ users.</li>
+          <li>Partner channels: Zalo, MoMo, VNPay, with embedded booking and mini-apps.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">APM and Senior PO</a> · <b>Course:</b> <a href="#c-arch">Architecture Principles for PMs</a> · <b>Words:</b> <a href="#g-payment">payment success rate</a> · <a href="#g-miniapp">mini-app</a> · <a href="#g-stakeholder">stakeholder alignment</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Payments is where a ride-hailing app wins or loses at the last step. I integrated <b>more than five payment platforms</b>, including VNPay, Viettel Money and VPBank, into checkout. That raised the <b>payment success rate</b> across <b>more than two million users</b>.</p>
+          <p>I also led partner integrations with Zalo, MoMo and VNPay, so people could book a ride inside those apps through embedded booking and mini-apps.</p>
+          <p>The lesson: a partner has its own roadmap and its own priorities. <span class="fill">[Add one real partner challenge, and how you got <b>stakeholder alignment</b>.]</span></p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-failure">
+        <div class="rt"><h3 class="t">Tell me about a mistake or something you'd do differently.</h3><span class="m">Q12 · Learning</span></div>
+        <ul class="pts">
+          <li>Timecard v1 (VBA) worked, but each rule was hard to prove correct.</li>
+          <li>Rebuilt in Python with 27 unit tests.</li>
+          <li>Lesson: testability matters more than the first working version.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-timecard">Timecard Automation</a> · <b>Course:</b> <a href="#c-process">Process &amp; Project Management</a> · <b>Words:</b> <a href="#g-unit-test">unit test</a> · <a href="#g-edge">edge case</a> · <a href="#g-acceptance">acceptance criteria</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>My first version of Timecard Automation was an Excel VBA macro. It was the right first step: no new install, no new workflow, and the whole payroll team uses it in live work.</p>
+          <p>But I learned something. The macro worked, yet it was hard to prove that each rule, like the California meal-period check, was correct in every <b>edge case</b>. <b>If a rule is wrong, people's pay is wrong</b>.</p>
+          <p>So I rebuilt the same workflow in Python with pandas and openpyxl, and wrote <b>27 unit tests</b>. Now each rule can be checked again every time it changes. <b>What I'd do differently is</b> write the <b>acceptance criteria</b> and test cases first, even for a quick tool. <b>Testability matters more than the first working version</b>.</p>
+          <p class="fill">[Optional: have one Be Group mistake ready too, in case they ask for a team setting.]</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-current">
+        <div class="rt"><h3 class="t">Why are you in an accounting role now?</h3><span class="m">Q13 · Current job</span></div>
+        <ul class="pts">
+          <li>After moving, I took an Accounting Associate role at a staffing agency.</li>
+          <li>I treated it like product work: found 3 manual, error-prone payroll tasks and automated them.</li>
+          <li>Also built a nail salon app (still in use) and a paid ops system for a bánh mì chain.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-now">Slingshot</a> · <a href="#r-side">side projects</a> · <b>Words:</b> <a href="#g-human">human review</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>After I moved to San Jose, I took an Accounting Associate role at a staffing agency. It's not product by title, but I work the way a product person does.</p>
+          <p>I verify weekly timecards against California meal-break and overtime rules. I saw three tasks that were manual and error-prone: the billing pivot, the per-client Excel files, and the meal-period check. So I built a VBA macro that <b>the whole payroll team now uses</b>, and then a tested Python version. The tool flags shifts for <b>human review</b>; <b>a person still makes every pay decision</b>.</p>
+          <p>Outside work I built an internal app for a nail salon where I worked as a receptionist, and the salon still uses it. I also built a paid inventory and transfer system for a Vietnamese bánh mì chain. Wherever I am, I <b>find the broken process and fix it with software</b>.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-tech">
+        <div class="rt"><h3 class="t">Your degree is in business. Are you ready for the technical courses?</h3><span class="m">Q14 · Readiness</span></div>
+        <ul class="pts">
+          <li>SQL and BigQuery since 2019; Python, pandas, pytest; VBA.</li>
+          <li>Worked inside technical projects: dispatch, payment integrations.</li>
+          <li>Honest gap: architecture. Plan: Architecture &amp; Programming Principles in fall + prep now.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-edu">UEH degree</a> · <a href="#r-timecard">Timecard</a> · <b>Course:</b> <a href="#c-app">Architecture &amp; Programming Principles</a> · <b>Words:</b> <a href="#g-architecture">architecture</a> · <a href="#g-gap">"that's a gap, and here's my plan"</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>My bachelor's degree is in International Business from UEH, so I won't pretend I have a CS background. But I've worked close to the technical side <b>since 2019</b>.</p>
+          <p>Since 2019 I've used <b>SQL and BigQuery</b> for dashboards and analysis. I write Python with pandas and test it with pytest. My Timecard tool has <b>27 unit tests</b>. At Be Group I worked inside technical projects like the <b>dispatch layer</b> and payment integrations.</p>
+          <p>To be honest, <b>software architecture is my gap, and here's my plan</b>. The program offers <b>Architecture and Programming Principles</b> in the first fall for students like me, and I'm preparing now with <span class="fill">[course or book you are doing]</span>. The program says it's not a CS degree, but students <b>write code and build prototypes</b>. I'm ready for that.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-ai">
+        <div class="rt"><h3 class="t">How do you use AI in product work?</h3><span class="m">Q15 · AI</span></div>
+        <ul class="pts">
+          <li>I use AI for research synthesis, PRD drafting, workflow automation and AI-assisted coding (VBA).</li>
+          <li>Rule: AI drafts, a person decides. My timecard tool flags; it never decides pay.</li>
+          <li>Want from MSSM: building AI products, not only using AI tools.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-now">Slingshot VBA tools</a> · <b>Course:</b> <a href="#c-ai">AI Product Strategy &amp; Prototyping</a> · <b>Words:</b> <a href="#g-human">human review</a> · <a href="#g-ai-assisted">AI-assisted coding</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>I use AI in three ways: to synthesize research, to draft PRDs, and to automate workflows. My VBA tools at work were built with <b>AI-assisted coding</b>.</p>
+          <p>My rule is simple: <b>AI drafts, a person decides</b>. In Timecard Automation the tool flags shifts that might break the meal-period rule, but it never decides anyone's pay. <b>A person reviews every flagged case</b>: that's <b>human review</b> by design. For anything that touches money or people, that's the right design.</p>
+          <p>What I want from MSSM is the next level: not just using AI tools, but deciding when AI belongs inside a product, <b>prototyping it, and leading the change</b> in a team. Courses like AI Engineering Fundamentals and <b>AI Product Strategy and Prototyping</b> are why the program fits me.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-team">
+        <div class="rt"><h3 class="t">Tell me about a disagreement in a team.</h3><span class="m">Q16 · Teamwork</span></div>
+        <ul class="pts">
+          <li>Shared goal first: agree on the metric before arguing about the solution.</li>
+          <li>Let data decide when it can; when it can't, decide, then commit together.</li>
+          <li>Story: <span class="fill">[one real disagreement with Engineering, Data Science or a partner]</span></li>
+        </ul>
+        <p class="refs"><b>Course:</b> <a href="#c-lead">Leadership and Teams · The Future-Ready Leader</a> · <b>Words:</b> <a href="#g-cross">cross-functional</a> · <a href="#g-stakeholder">stakeholder alignment</a> · <a href="#g-commit">disagree and commit</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Most of my work at Be Group was <b>cross-functional</b>: Engineering, Data Science, marketing and outside partners. Disagreements are normal. My approach has three steps.</p>
+          <p>First, get <b>stakeholder alignment</b>: <b>agree on the goal and the metric</b> before we argue about the solution. Second, if data can settle it, test it; that's why I like A/B tests. Third, if data can't settle it, we decide, write down why, and <b>everyone commits</b>.</p>
+          <p class="fill">[Tell one real story in this order: who disagreed, about what, what you did, the result.]</p>
+          <p>MSSM is taught in <b>team projects</b>, so I expect this every week. I'm looking forward to it.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-contribute">
+        <div class="rt"><h3 class="t">What will you bring to the cohort?</h3><span class="m">Q17 · Contribution</span></div>
+        <ul class="pts">
+          <li>Real super-app experience at 2M+ users: marketplace, payments, partner platforms.</li>
+          <li>A Southeast Asia view: super-apps and e-wallets work differently there.</li>
+          <li>A builder habit: I ship small tools that people use.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-be">Be Group</a> · <a href="#r-side">side projects</a> · <b>Words:</b> <a href="#g-super-app">super-app</a> · <a href="#g-ewallet">e-wallet</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Three things. First, <b>real experience at scale</b>: 7+ years in a super-app with more than two million monthly users, on marketplace, payments and partner products. In <b>team projects</b> I can bring how a real funnel, a real experiment or a real partner launch works.</p>
+          <p>Second, <b>a different market view</b>. In Southeast Asia, super-apps like Zalo and <b>e-wallets</b> like MoMo work very differently from the US. That's useful when a team designs for global users.</p>
+          <p>Third, <b>a builder habit</b>. I don't wait for a big project. I find a broken process and ship a small tool, then test it. I'll bring that energy to my team.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-courses">
+        <div class="rt"><h3 class="t">Which courses are you most excited about?</h3><span class="m">Q18 · Curriculum</span></div>
+        <ul class="pts">
+          <li>Software Engineering Management: my biggest gap.</li>
+          <li>AI Product Strategy &amp; Prototyping (summer, 12 units): where product is going.</li>
+          <li>The Business of Software: from app metrics to how a software business makes money.</li>
+        </ul>
+        <p class="refs"><b>Map:</b> <a href="#curriculum">curriculum map</a> · <b>Words:</b> <a href="#g-concentration">concentration</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Three. First, <b>Software Engineering Management</b>, because it closes my biggest gap: understanding how engineering teams plan, estimate and stay healthy.</p>
+          <p>Second, <b>AI Product Strategy and Prototyping</b> in the summer. It's a full 12-unit course, and it's where product work is going: deciding where AI fits and proving it with a prototype.</p>
+          <p>Third, <b>The Business of Software</b>. At Be Group I worked on <b>unit economics</b> for a marketplace. I want to understand software business models: pricing, licensing, platforms.</p>
+          <p>I'm also interested in the <b>Product Strategy concentration</b>, since roadmaps and <b>OKRs</b> are what I've done the most.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-venture">
+        <div class="rt"><h3 class="t">Are you interested in starting a company?</h3><span class="m">Q19 · Tech Ventures</span></div>
+        <ul class="pts">
+          <li>Plan A is a PM role. A venture is a real option, not a dream.</li>
+          <li>I already built software small businesses use (salon, bánh mì chain).</li>
+          <li>Tech Ventures courses: Start-Up Creation in Practice, Legal Issues, Venture Governance.</li>
+        </ul>
+        <p class="refs"><b>Proof:</b> <a href="#r-side">side projects</a> · <b>Words:</b> <a href="#g-tech-ventures">Tech Ventures</a> · <a href="#g-mvp">MVP</a></p>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>My plan A is a product manager role. But a venture is a real option. I've already built software for <b>small businesses</b>: an internal app that a nail salon still uses, and a paid inventory and transfer system for a bánh mì chain. Small businesses have the same problems again and again, and few tools are made for them.</p>
+          <p>The Technology Ventures courses would help me test that idea properly. <b>Start-Up Creation in Practice</b> ends with a <b>pitch and an MVP</b>. Legal Issues in New Venture Creation and Venture Governance are the prerequisites, and they cover the parts I know least.</p>
+        </div></details>
+      </article>
+
+      <article class="row q" id="q-close">
+        <div class="rt"><h3 class="t">Anything else? (closing)</h3><span class="m">Q20 · Close · 30s</span></div>
+        <ul class="pts">
+          <li>One line: I start from the real process, ship small, test, and scope on purpose.</li>
+          <li>MSSM gives me the software and leadership side to do it at a bigger scale.</li>
+          <li>Thank them; ask your question (see <a href="#ask">Questions to ask</a>).</li>
+        </ul>
+        <details class="more"><summary>Full script</summary><div class="more-body">
+          <p>Thank you for your time. If I had to sum myself up: I <b>start from the real process, ship small, test, and scope on purpose</b>. I've done that for <b>seven years</b> in product at Be Group, and I still do it in my current job. MSSM gives me the <b>software, AI and leadership</b> side so I can do it at a bigger scale, in Silicon Valley. I'd love to learn and build with this cohort.</p>
+        </div></details>
+      </article>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section class="sec" id="glossary">
+      <h2 class="sh"><span class="sq"></span>Glossary · vocab shortcuts</h2>
+      <p class="small" style="padding-top:10px">Term · meaning · Vietnamese · the scripts that use it.</p>
+
+      <h3 class="gh">The program</h3>
+      <dl>
+        <div class="g" id="g-mssm"><dt>MSSM</dt><dd>Master of Science in Software Management: product, business and engineering management in one degree.<span class="vn">Thạc sĩ Quản lý Phần mềm · <a href="#q-intro">Q1</a> <a href="#q-why-mssm">Q2</a></span></dd></div>
+        <div class="g" id="g-iii"><dt>iii</dt><dd>Integrated Innovation Institute, the CMU institute that runs MSSM. Say "triple-i".<span class="vn">Viện Đổi mới Tích hợp · <a href="#q-why-cmu">Q3</a></span></dd></div>
+        <div class="g" id="g-units"><dt>units</dt><dd>CMU credit. MSSM = 144 units. A 12-unit course runs a full semester, a 6-unit one half.<span class="vn">tín chỉ · <a href="#q-format-12">Q5a</a> <a href="#q-courses">Q18</a></span></dd></div>
+        <div class="g" id="g-concentration"><dt>concentration</dt><dd>A focus area inside the degree: Product Strategy or Product Innovation.<span class="vn">hướng chuyên sâu · <a href="#q-courses">Q18</a></span></dd></div>
+        <div class="g" id="g-applied-learning"><dt>Applied Learning</dt><dd>16-month requirement: one 12-unit project course in the final fall.<span class="vn">học phần dự án thực tế · <a href="#q-format-16">Q5b</a></span></dd></div>
+        <div class="g" id="g-internship"><dt>internship</dt><dd>Required in the 16-month summer (3 units). Students find their own.<span class="vn">thực tập · <a href="#q-format-16">Q5b</a></span></dd></div>
+        <div class="g" id="g-tech-ventures"><dt>Tech Ventures</dt><dd>Technology Ventures concentration: startup courses, ending with a pitch and an MVP.<span class="vn">hướng khởi nghiệp công nghệ · <a href="#q-venture">Q19</a></span></dd></div>
+        <div class="g" id="g-prototype"><dt>prototype</dt><dd>An early working model to test an idea before building it fully.<span class="vn">bản mẫu · <a href="#q-why-cmu">Q3</a> <a href="#q-ai">Q15</a></span></dd></div>
+      </dl>
+
+      <h3 class="gh">Product and growth</h3>
+      <dl>
+        <div class="g" id="g-discovery"><dt>discovery</dt><dd>Finding the real problem before choosing a solution: interviews, data, observation.<span class="vn">khám phá nhu cầu người dùng · <a href="#q-impact">Q7</a></span></dd></div>
+        <div class="g" id="g-funnel"><dt>funnel · drop-off</dt><dd>The steps a user goes through (signup → booking → checkout) and where they leave.<span class="vn">phễu chuyển đổi · điểm rơi · <a href="#q-intro">Q1</a> <a href="#q-impact">Q7</a></span></dd></div>
+        <div class="g" id="g-gmv"><dt>GMV</dt><dd>Gross Merchandise Value: total value of all transactions on the platform.<span class="vn">tổng giá trị giao dịch · <a href="#q-impact">Q7</a></span></dd></div>
+        <div class="g" id="g-ab"><dt>A/B test</dt><dd>Show two versions to random user groups and compare one metric.<span class="vn">thử nghiệm A/B · <a href="#q-ab">Q8</a> <a href="#q-team">Q16</a></span></dd></div>
+        <div class="g" id="g-hypothesis"><dt>hypothesis</dt><dd>"If we change X, metric Y will go up, because Z."<span class="vn">giả thuyết · <a href="#q-ab">Q8</a></span></dd></div>
+        <div class="g" id="g-guardrail"><dt>guardrail metric</dt><dd>A metric that must not get worse while you improve the goal metric.<span class="vn">chỉ số bảo vệ · <a href="#q-ab">Q8</a></span></dd></div>
+        <div class="g" id="g-multi"><dt>multi-service engagement</dt><dd>Users using more than one service in the app (rides + delivery, for example).<span class="vn">mức dùng nhiều dịch vụ · <a href="#q-ab">Q8</a></span></dd></div>
+        <div class="g" id="g-okr"><dt>OKR</dt><dd>Objectives and Key Results: the goal and the numbers that prove it.<span class="vn">mục tiêu và kết quả then chốt · <a href="#q-intro">Q1</a> <a href="#q-prioritize">Q10</a></span></dd></div>
+        <div class="g" id="g-roadmap"><dt>roadmap</dt><dd>The ordered plan of what the team builds next and why.<span class="vn">lộ trình sản phẩm · <a href="#q-prioritize">Q10</a></span></dd></div>
+        <div class="g" id="g-scope"><dt>scope on purpose · out of scope</dt><dd>Choosing what <em>not</em> to build, and saying so clearly.<span class="vn">chủ động giới hạn phạm vi · <a href="#q-prioritize">Q10</a> <a href="#q-close">Q20</a></span></dd></div>
+        <div class="g" id="g-mvp"><dt>MVP</dt><dd>Minimum Viable Product: the smallest version that real users can use and learn from.<span class="vn">sản phẩm khả dụng tối thiểu · <a href="#q-venture">Q19</a></span></dd></div>
+        <div class="g" id="g-unit-economics"><dt>unit economics</dt><dd>Revenue and cost per single unit (per trip, per user).<span class="vn">kinh tế trên mỗi đơn vị · <a href="#q-intro">Q1</a> <a href="#q-courses">Q18</a></span></dd></div>
+        <div class="g" id="g-marketplace"><dt>marketplace · marketplace efficiency</dt><dd>A platform matching two sides (riders and drivers); efficiency = good matches, little waste.<span class="vn">sàn hai phía · hiệu quả sàn · <a href="#q-goals">Q6</a> <a href="#q-prioritize">Q10</a></span></dd></div>
+        <div class="g" id="g-super-app"><dt>super-app</dt><dd>One app with many services: rides, delivery, payments.<span class="vn">siêu ứng dụng · <a href="#q-ab">Q8</a> <a href="#q-contribute">Q17</a></span></dd></div>
+      </dl>
+
+      <h3 class="gh">Tech and platforms</h3>
+      <dl>
+        <div class="g" id="g-dispatch"><dt>dispatch layer</dt><dd>The part of the system that assigns a driver to each trip.<span class="vn">tầng điều phối chuyến · <a href="#q-eng">Q9</a></span></dd></div>
+        <div class="g" id="g-supply"><dt>supply aggregation</dt><dd>Adding other companies' fleets as extra drivers in your app.<span class="vn">gộp nguồn cung đối tác · <a href="#q-eng">Q9</a></span></dd></div>
+        <div class="g" id="g-payment"><dt>payment success rate</dt><dd>Share of payment attempts that go through on the first try.<span class="vn">tỉ lệ thanh toán thành công · <a href="#q-partners">Q11</a></span></dd></div>
+        <div class="g" id="g-ewallet"><dt>e-wallet</dt><dd>A phone wallet like MoMo or Viettel Money.<span class="vn">ví điện tử · <a href="#q-contribute">Q17</a></span></dd></div>
+        <div class="g" id="g-miniapp"><dt>mini-app · embedded booking</dt><dd>A small app that runs inside a bigger one (book a Be ride inside Zalo).<span class="vn">ứng dụng nhúng · <a href="#q-partners">Q11</a></span></dd></div>
+        <div class="g" id="g-architecture"><dt>architecture</dt><dd>How a system's parts are split and talk to each other.<span class="vn">kiến trúc phần mềm · <a href="#q-tech">Q14</a></span></dd></div>
+        <div class="g" id="g-eng-mgmt"><dt>engineering management</dt><dd>Leading engineers: planning, estimates, quality, team health.<span class="vn">quản lý kỹ thuật · <a href="#q-why-mssm">Q2</a></span></dd></div>
+        <div class="g" id="g-unit-test"><dt>unit test</dt><dd>A small automatic check that one rule gives the right answer.<span class="vn">kiểm thử đơn vị · <a href="#q-failure">Q12</a> <a href="#q-tech">Q14</a></span></dd></div>
+        <div class="g" id="g-edge"><dt>edge case</dt><dd>A rare situation where a rule can break (a split shift, a waiver).<span class="vn">trường hợp biên · <a href="#q-failure">Q12</a></span></dd></div>
+        <div class="g" id="g-acceptance"><dt>acceptance criteria</dt><dd>The written conditions that say a feature is done and correct.<span class="vn">tiêu chí nghiệm thu · <a href="#q-failure">Q12</a></span></dd></div>
+        <div class="g" id="g-ai-assisted"><dt>AI-assisted coding</dt><dd>Writing code with an AI tool that drafts it; you review and test.<span class="vn">lập trình có AI hỗ trợ · <a href="#q-why-now">Q4</a> <a href="#q-ai">Q15</a></span></dd></div>
+        <div class="g" id="g-human"><dt>human review · human in the loop</dt><dd>The system flags; a person makes the final call.<span class="vn">con người duyệt cuối · <a href="#q-current">Q13</a> <a href="#q-ai">Q15</a></span></dd></div>
+      </dl>
+
+      <h3 class="gh">Teamwork and phrases</h3>
+      <dl>
+        <div class="g" id="g-trade-off"><dt>trade-off</dt><dd>"The trade-off was speed versus accuracy."<span class="vn">sự đánh đổi · <a href="#q-why-mssm">Q2</a> <a href="#q-eng">Q9</a></span></dd></div>
+        <div class="g" id="g-cross"><dt>cross-functional</dt><dd>A team mixing product, engineering, data and business people.<span class="vn">liên phòng ban · <a href="#q-team">Q16</a></span></dd></div>
+        <div class="g" id="g-stakeholder"><dt>stakeholder alignment</dt><dd>Getting everyone with a say to agree on the same goal.<span class="vn">thống nhất các bên liên quan · <a href="#q-partners">Q11</a> <a href="#q-team">Q16</a></span></dd></div>
+        <div class="g" id="g-commit"><dt>disagree and commit</dt><dd>"I disagreed, we decided, and I committed fully."<span class="vn">không đồng ý nhưng vẫn cam kết · <a href="#q-team">Q16</a></span></dd></div>
+        <div class="g" id="g-gap"><dt>"That's a gap, and here's my plan."</dt><dd>Honest answer to a weakness question. Name it, then the action.<span class="vn">thừa nhận điểm yếu + kế hoạch · <a href="#q-tech">Q14</a></span></dd></div>
+        <div class="g" id="g-example"><dt>"Let me give you a concrete example."</dt><dd>Use it right after a general claim.<span class="vn">để tôi đưa ví dụ cụ thể · <a href="#q-impact">Q7</a></span></dd></div>
+        <div class="g" id="g-differently"><dt>"What I'd do differently is…"</dt><dd>Shows learning after a mistake.<span class="vn">điều tôi sẽ làm khác đi · <a href="#q-failure">Q12</a></span></dd></div>
+        <div class="g" id="g-moment"><dt>"Let me take a moment to think."</dt><dd>Safe pause when a question surprises you.<span class="vn">cho tôi vài giây suy nghĩ · any question</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- ================= CURRICULUM ================= -->
+    <section class="sec" id="curriculum">
+      <h2 class="sh"><span class="sq"></span>Curriculum map · course → my resume</h2>
+      <table class="lens">
+        <thead><tr><th scope="col">Course (units)</th><th scope="col">What I bring · what I want</th><th scope="col">Script</th></tr></thead>
+        <tbody>
+          <tr id="c-discovery"><th scope="row">Problem Discovery &amp; Definition (6) · core</th><td>User interviews + behavioral data across the funnel; booking completion +12%.</td><td><a href="#q-impact">Q7</a></td></tr>
+          <tr id="c-metrics"><th scope="row">Metrics for Technology Products &amp; Services (6) · core</th><td>A/B tests with Data Science, +9.5%; dashboards in SQL/BigQuery since 2019.</td><td><a href="#q-ab">Q8</a></td></tr>
+          <tr id="c-pm"><th scope="row">Product Management (6) · core</th><td>Owned the Customer App roadmap against OKRs; PRDs, Jira, Figma.</td><td><a href="#q-prioritize">Q10</a></td></tr>
+          <tr id="c-sem"><th scope="row">Software Engineering Management (6) · core</th><td>Matching and cancellation redesign with Engineering. <b>Gap:</b> how engineering teams plan and estimate.</td><td><a href="#q-why-mssm">Q2</a> <a href="#q-eng">Q9</a></td></tr>
+          <tr id="c-process"><th scope="row">Process &amp; Project Management (12) · core</th><td>Agile/Scrum delivery; Timecard: VBA first, Python with 27 tests second.</td><td><a href="#q-failure">Q12</a></td></tr>
+          <tr><th scope="row">Product &amp; Business Modeling (6) · The Business of Software (6) · core</th><td>Revenue drivers, unit economics, pricing; "Rental with Driver" launched with dynamic pricing.</td><td><a href="#q-courses">Q18</a></td></tr>
+          <tr><th scope="row">Solution Strategy &amp; Marketing (6) · core</th><td>Growth campaigns and promotions for retention, cross-sell and marketing ROI.</td><td><a href="#q-contribute">Q17</a></td></tr>
+          <tr id="c-lead"><th scope="row">Leadership and Teams · The Future-Ready Leader (6) · Integrated Thinking for Innovation (6)</th><td>Cross-functional work with Engineering, Data Science and partners.</td><td><a href="#q-team">Q16</a></td></tr>
+          <tr><th scope="row">Foundations of Software Management (12) · core</th><td>The bridge between my business degree and software work.</td><td><a href="#q-why-mssm">Q2</a></td></tr>
+          <tr id="c-app"><th scope="row">Architecture &amp; Programming Principles (12) · fall pathway</th><td>For students without enough technical experience. My plan for the architecture gap.</td><td><a href="#q-tech">Q14</a></td></tr>
+          <tr id="c-arch"><th scope="row">Architecture Principles for Product Managers (6) · summer</th><td>Payment integrations, dispatch layer, partner mini-apps.</td><td><a href="#q-partners">Q11</a></td></tr>
+          <tr id="c-ai"><th scope="row">AI Product Strategy &amp; Prototyping (12) · AI Engineering Fundamentals (6) · Applied AI (6)</th><td>AI for research, PRDs and AI-assisted VBA; human review by design.</td><td><a href="#q-ai">Q15</a> <a href="#q-courses">Q18</a></td></tr>
+          <tr><th scope="row">User-Centered Research Methods for Product Innovation (6) · HCI &amp; UX (6)</th><td>Discovery interviews at Be Group; tools built around how the payroll team really works.</td><td><a href="#q-impact">Q7</a></td></tr>
+          <tr><th scope="row">Start-Up Creation in Practice (12) · Legal Issues in New Venture Creation (6) · Venture Governance (6)</th><td>Salon app and bánh mì ops system: software small businesses use.</td><td><a href="#q-venture">Q19</a></td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:12px">Units and titles from the CMU pages read on 2026-11-29. Electives are subject to change.</p>
+    </section>
+
+    <!-- ================= RESUME ================= -->
+    <section class="sec" id="resume">
+      <h2 class="sh"><span class="sq"></span>Resume at a glance</h2>
+      <div class="row" id="r-now">
+        <div class="rt"><span class="t">Accounting Associate · Slingshot Connections</span><span class="m">Sep 2026 – now</span></div>
+        <ul class="pts">
+          <li>Verify weekly timecards with California meal-break and overtime rules.</li>
+          <li>Built VBA tools (AI-assisted) to replace manual pivoting and lunch-penalty checks.</li>
+          <li>Match invoices and credit memos against payments; follow up on unpaid invoices.</li>
+        </ul>
+      </div>
+      <div class="row" id="r-timecard">
+        <div class="rt"><a class="t ext" href="https://github.com/nickietran/timecard-automation">Timecard Automation</a><span class="m">VBA · Python · pytest</span></div>
+        <ul class="pts">
+          <li>Three manual tasks automated: billing pivot, per-client files, CA meal-period check.</li>
+          <li>VBA first (team uses it live), Python second with 27 unit tests. Flags, never decides pay.</li>
+        </ul>
+      </div>
+      <div class="row" id="r-be">
+        <div class="rt"><span class="t">Be Group · Ho Chi Minh City</span><span class="m">Sep 2019 – Feb 2026</span></div>
+        <ul class="pts">
+          <li><b>APM, Customer App</b> (Jul 2024 – Feb 2026): discovery → booking completion +12%; A/B tests → multi-service engagement +9.5%; 5+ payment platforms; launched "Rental with Driver".</li>
+          <li><b>Senior Product Owner</b> (Apr 2022 – Jul 2024): matching and cancellation redesign; GSM, VinFast EV, EMDDI fleets in dispatch; roadmap vs OKRs; Zalo, MoMo, VNPay integrations.</li>
+          <li><b>Asst. Manager, Marketplace &amp; Payment Growth</b> (Nov 2021 – Apr 2022): growth campaigns, pricing and promotions.</li>
+          <li><b>Senior Business Analyst</b> (Sep 2019 – Nov 2021): revenue drivers, unit economics, segmentation, churn experiments, SQL/BigQuery.</li>
+        </ul>
+      </div>
+      <div class="row" id="r-side">
+        <div class="rt"><span class="t">Independent builds</span><span class="m">2026 · US</span></div>
+        <ul class="pts">
+          <li>Nail salon internal app: profiles, tickets, revenue, loyalty, booking, analytics. Still in use.</li>
+          <li>Bánh mì chain ops system (paid): inventory and inter-store transfers.</li>
+        </ul>
+      </div>
+      <div class="row" id="r-edu">
+        <div class="rt"><span class="t">B.A. International Business · UEH</span><span class="m">2017</span></div>
+      </div>
+      <p class="small" style="margin-top:12px">Full portfolio: <a class="ln" href="../">nickietran.github.io</a></p>
+    </section>
+
+    <!-- ================= ASK ================= -->
+    <section class="sec" id="ask">
+      <h2 class="sh"><span class="sq"></span>Questions to ask them</h2>
+      <ul class="pts">
+        <li>How do team projects choose their problems: from companies, or from students?</li>
+        <li>For students with 7+ years, how do they usually split electives between AI and leadership?</li>
+        <li>What do graduates who moved into PM roles say was the most useful course?</li>
+        <li>How is AI used inside courses: as a tool students must use, or as a topic?</li>
+        <li>How does the program connect students with Silicon Valley companies during the year?</li>
+      </ul>
+    </section>
+
+    <!-- ================= PROGRAM ================= -->
+    <section class="sec" id="program">
+      <h2 class="sh"><span class="sq"></span>Program facts</h2>
+      <ul class="facts" style="padding-top:12px">
+        <li><b>Where:</b> CMU Silicon Valley, Mountain View, CA. Run by the Integrated Innovation Institute (iii).</li>
+        <li><b>Size:</b> 144 units in every format. STEM-designated (CIP 14.0903).</li>
+        <li><b>12-month:</b> Aug to Aug, three semesters, for 4+ years of experience.</li>
+        <li><b>16-month:</b> Aug to Dec of the next year, required summer internship, for 0–3 years or career changers.</li>
+        <li><b>Part-time:</b> for 5+ years; Zoom option.</li>
+        <li><b>Five domains:</b> Business, Product, Leadership, Software, AI. <b>Traits:</b> curious, adaptive learner, collaborative.</li>
+        <li><b>"Not a CS degree or a coding bootcamp"</b>, but students write code and build prototypes.</li>
+        <li><b>Interim Program Director:</b> Jorge Taborga.</li>
+        <li><b>2025 cohort:</b> median base salary $167,000; 100% accepted an offer within six months.</li>
+        <li><b>Roles:</b> PM, Senior PM, Software Engineer, ML Engineer, Engineering Manager, Co-Founder.</li>
+        <li><b>Employers named:</b> PayPal, Goldman Sachs, Oracle, Intuit, Amazon, Google, Microsoft, Meta.</li>
+        <li><b>Full-time deadline, Fall 2027:</b> January 20, 2027.</li>
+      </ul>
+      <p class="refs"><b>Sources:</b>
+        <a href="https://www.cmu.edu/iii/graduate-programs/mssm/index.html">MSSM</a> ·
+        <a href="https://www.cmu.edu/iii/graduate-programs/mssm/12month.html">12-month</a> ·
+        <a href="https://www.cmu.edu/iii/graduate-programs/mssm/16month.html">16-month</a> ·
+        <a href="https://www.cmu.edu/iii/graduate-programs/mssm/parttime.html">part-time</a> ·
+        <a href="https://www.cmu.edu/iii/admissions/mssm.html">admissions</a></p>
+    </section>
+
+    <footer><p class="small">Private prep page. Not linked from the portfolio and marked noindex.</p></footer>
+  </main>
+</div>
+<script>
+// Search filter, "/" to focus, open-all toggle, and open the script when a link jumps to a question.
+const input = document.getElementById('q'), count = document.getElementById('count'), all = document.getElementById('all');
+const items = [...document.querySelectorAll('.q, .g, .lens tbody tr')];
+input.addEventListener('input', () => {
+  const t = input.value.trim().toLowerCase();
+  let n = 0;
+  for (const el of items) { const hit = !t || el.textContent.toLowerCase().includes(t); el.hidden = !hit; n += hit; }
+  count.textContent = t ? n + ' found' : '';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+  if (e.key === 'Escape' && input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
+});
+all.addEventListener('click', () => {
+  const open = all.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('details.more').forEach(d => d.open = open);
+  all.setAttribute('aria-pressed', open); all.textContent = open ? 'Close all' : 'Open all';
+});
+function openTarget() {
+  const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!el) return;
+  if (el.hidden) { input.value = ''; input.dispatchEvent(new Event('input')); el.scrollIntoView(); }
+  const d = el.querySelector('details.more'); if (d) d.open = true;
+}
+addEventListener('hashchange', openTarget); openTarget();
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) openTarget(); });
+
+// 30 s prep countdown, then a count-up while speaking (amber at 75 s, red at 90 s). Click to stop.
+const timer = document.getElementById('timer');
+let tick = null;
+timer.addEventListener('click', () => {
+  if (tick) { clearInterval(tick); tick = null; timer.textContent = '30s prep'; timer.style.color = ''; return; }
+  const start = Date.now();
+  const draw = () => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    if (s < 30) { timer.textContent = 'Prep ' + (30 - s) + 's'; timer.style.color = ''; return; }
+    const t = s - 30;
+    timer.textContent = 'Speak ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    timer.style.color = t >= 90 ? '#B3261E' : t >= 75 ? '#8A5A00' : 'var(--ink)';
+  };
+  draw(); tick = setInterval(draw, 250);
+});
+</script>
+</body>
+</html>
