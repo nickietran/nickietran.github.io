@@ -138,8 +138,9 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
 .cols .d{font-size:clamp(22px,2vw,26px)}
 .cols p{max-width:42ch}
 .cols a{margin-top:auto;padding-top:10px;font-size:14px}
-.logo{height:40px;width:auto;align-self:flex-start;margin-bottom:14px}
-.logo[src$=".svg"]{height:18px;margin:11px 0 25px}
+.logo{height:56px;width:auto;align-self:flex-start;margin-bottom:14px}
+/* CMU official square logo (black on white, file unaltered): sized so its wordmark is 56px tall like UEH; negative margins drop the white padding, multiply lets the white square take the page tint */
+.logo.cmu{height:108px;margin:-26px 0 -12px -12px;mix-blend-mode:multiply}
 
 /* background + work: list rows split by hairlines (years | title, summary, tags | toggle); details stay in a native <details>, no JS */
 .rows{border-top:var(--line)}
@@ -379,7 +380,7 @@ footer a{text-decoration:none}
   <section id="education" aria-labelledby="edu-h">
     <h2 class="head d" id="edu-h"><span>Education</span><span>2013 – 2029</span></h2>
     <ul class="cols two">
-      <li><img class="logo" src="assets/img/cmu.svg" alt="Carnegie Mellon University" width="179" height="16" loading="lazy"><span class="small">Mountain View, CA · 2027 – 2029 (Expected)</span><h3 class="d">Carnegie Mellon University</h3><p>Master of Science in Software Management.</p></li>
+      <li><img class="logo cmu" src="assets/img/cmu.png" alt="Carnegie Mellon University" width="108" height="108" loading="lazy"><span class="small">Mountain View, CA · 2027 – 2029 (Expected)</span><h3 class="d">Carnegie Mellon University</h3><p>Master of Science in Software Management.</p></li>
       <li><img class="logo" src="assets/img/ueh.png" alt="UEH University" width="82" height="48" loading="lazy"><span class="small">Ho Chi Minh City, VN · 2013 – 2017</span><h3 class="d">University of Economics Ho Chi Minh City</h3><p>Bachelor's Degree in International Business.</p></li>
     </ul>
   </section>
