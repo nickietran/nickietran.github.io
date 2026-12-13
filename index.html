@@ -13,20 +13,23 @@
 <meta name="theme-color" content="#F7D9DF">
 <link rel="icon" href="assets/img/avatar-notion.png">
 <link rel="preload" href="assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Bebas Neue, self-hosted, uppercase/digits/punctuation subset (Google Fonts, OFL). Display text is uppercased by CSS. */
 @font-face{font-family:"Bebas Neue";src:url(assets/fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+/* Newsreader, self-hosted variable font (Google Fonts latin subset, OFL): weight + optical size axes, covers á ì – · ’ */
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
   --white:#fff;--pink:#F7D9DF;--pink-2:#F0C4CE;--ink:#2C2428;--muted:#65505A;--accent:#A02D52;
   --line:1px solid var(--ink);--r:16px;--gap:16px;
   --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
-  --body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 }
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{color:var(--ink);font:400 16px/1.55 var(--body);overflow:hidden;background:var(--pink)}
 /* The whole page lives in one fixed rounded frame and scrolls inside it (like the reference). The pink gradient scrolls with the content. */
-.frame{position:fixed;inset:var(--gap) var(--gap) 56px;border:var(--line);border-radius:var(--r);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:96px;
+.frame{position:fixed;inset:var(--gap);border:var(--line);border-radius:var(--r);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:96px;
   background:
     radial-gradient(ellipse 70% 45% at 88% 0%,var(--pink-2) 0%,transparent 70%) 0 0/100% 1000px no-repeat local,
     linear-gradient(180deg,var(--pink) 0%,var(--white) 100%) 0 0/100% 1000px no-repeat local,
@@ -43,63 +46,87 @@ ul{list-style:none;padding:0}
 
 /* hero frame */
 /* top bar: sticky inside the frame, so the home button (left) and Contact me (right) stay put while the page scrolls */
-.top{position:sticky;top:0;z-index:2;padding:8px;background:rgba(251,236,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,2.5vw,32px);border:var(--line);border-radius:12px}
+.top{position:sticky;top:0;z-index:2;padding:8px}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"menu home mail";gap:8px 16px;align-items:center;padding:12px clamp(16px,2.5vw,32px);border-radius:12px}
 .bar>a{text-decoration:none}
-/* at the very top the band is invisible, like the reference; it fills in over the first 120px of scroll (no JS) */
+/* liquid glass: only the pill itself, no tinted band around it. Near-clear white wash, strong blur + saturation, light inner edges */
+.bar{border:var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.10));
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.25),0 8px 24px rgba(44,36,40,.06)}
+/* at the very top the bar is invisible, like the reference; the glass fades in over the first 120px of scroll (no JS) */
 @supports (animation-timeline:scroll()){
-  .top{animation:band linear both;animation-timeline:scroll(nearest);animation-range:0 120px}
-  .bar{animation:line linear both;animation-timeline:scroll(nearest);animation-range:0 120px}
-  @keyframes band{from{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
-  @keyframes line{from{border-color:transparent}}
+  .bar{animation:glass linear both;animation-timeline:scroll(nearest);animation-range:0 120px}
+  @keyframes glass{from{border-color:transparent;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 }
-.hero{min-height:calc(100svh - 160px);display:flex;flex-direction:column}
+.hero{display:flex;flex-direction:column}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* visually hidden, still read by screen readers and search */
 .bar .d{font-size:22px}
-.mail{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:15px}
+.mail{grid-area:mail;justify-self:end;display:flex;align-items:center;gap:14px;text-decoration:none;font-size:15px}
 .dot{width:36px;height:36px;border:var(--line);border-radius:50%;display:grid;place-items:center}
 .dot svg{width:26px;height:26px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .mail:hover .dot svg{transform:rotate(30deg)}
-.home{display:flex;align-items:center;gap:12px}
+.home{grid-area:home;display:flex;align-items:center;gap:12px}
 .home .av{width:40px;height:40px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .home:hover .av{transform:rotate(-8deg)}
 .frame{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.frame{scroll-behavior:auto}.dot svg{transition:none}}
-.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px clamp(0px,4vw,64px) 8px}
-h1{font-size:clamp(72px,15vw,232px)}
-
-/* Name roll (after gsap.com/text): each letter is a clipped slot; a column of shapes slides down and lands on the letter.
-   Pure CSS, plays once on load, staggered per letter. Markup comes from a small generator; the final state is the plain name. */
-.roll .ch{display:inline-block;height:.9em;overflow:hidden;vertical-align:top}
-.roll .sp{display:inline-block;width:.22em}
-.roll .col{display:flex;flex-direction:column;animation:roll 1.6s cubic-bezier(.76,0,.24,1) both;animation-delay:calc(var(--i) * 70ms)}
-.roll .col>*{height:.9em;flex:none;display:flex;align-items:center;justify-content:center}
-@keyframes roll{from{transform:translateY(-6.3em)}} /* 7 items x .9em: starts on the last shape */
-.roll i::before{content:"";display:block;box-sizing:border-box;background:currentColor}
-.roll .s1::before{width:72%;aspect-ratio:1;border-radius:50%}
-.roll .s2{align-items:flex-end}.roll .s2::before{width:100%;aspect-ratio:2;border-radius:999px 999px 0 0}
-.roll .s3::before{width:86%;height:56%;border-radius:.07em}
-.roll .s4::before{width:72%;aspect-ratio:1;border-radius:50%;background:none;border:.08em solid}
-.roll .s5::before{width:52%;aspect-ratio:1;background:none;border-left:.09em solid;border-top:.09em solid;transform:translateY(.12em) rotate(45deg)}
-.roll .cl{transform:translateX(-48%)}
-.roll .c2{color:var(--accent)}.roll .c3{color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.roll .col{animation:none}}
-.intro{margin-top:clamp(28px,5vw,64px);max-width:40ch;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:center;padding:clamp(24px,4vw,56px) clamp(4px,1vw,12px) 8px}
+/* hero art, right of the intro: the paragraph drawn as a line illustration (ride-hailing app, +12% booking completion,
+   +9.5% multi-service, 2M+ users, 5+ payments, analytics -> growth -> product -> timecard tool in San Jose).
+   Thin ink lines, blush fills, rose accents. Gentle motion only; decorative, hidden from screen readers. */
+.art{justify-self:center;width:min(100%,400px)}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.art *{transform-box:fill-box}
+.art text{font-family:var(--body);fill:var(--ink);stroke:none;font-size:10px}
+.art .bb{font-family:var(--display);font-size:22px}
+.art .mu{fill:var(--muted)}
+.art .route{stroke-dasharray:4 5;animation:dash 1.4s linear infinite}
+.art .f1{animation:float 6s ease-in-out infinite alternate}
+.art .f2{animation:float 7s ease-in-out -3s infinite alternate}
+.art .f3{animation:float 6.5s ease-in-out -1.5s infinite alternate}
+.art .grow{transform-origin:left center;animation:grow 1.8s .4s cubic-bezier(.22,1,.36,1) both}
+.art .pulse{transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes grow{from{transform:scaleX(.15)}}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.art .route,.art .f1,.art .f2,.art .f3,.art .grow,.art .pulse{animation:none}}
+.intro{max-width:58ch;font-size:17px}
+.intro+.intro{margin-top:12px}
 .intro b{font-weight:600;display:block;margin-bottom:4px}
-/* chapter-style links under the frame, fixed like the reference's "All chapters" */
-/* centered glass pill (after designbookmark.com/motion); the clicked section's chip is filled, via :target, no JS */
-.jump{position:fixed;left:var(--gap);right:var(--gap);bottom:8px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:12px;
-  border:var(--line);background:rgba(251,236,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)} /* same look as the top bar */
-.jump a{flex:1;height:32px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:8px;font-size:13px;text-decoration:none;color:var(--muted);
-  transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1)}
-.jump a:hover{color:var(--ink);background:rgba(44,36,40,.06)}
-body:has(#experience:target) .jump [href="#experience"],
-body:has(#work:target) .jump [href="#work"],
-body:has(#education:target) .jump [href="#education"],
-body:has(#contact:target) .jump [href="#contact"]{background:var(--ink);color:var(--white)}
+/* menu (left of the logo, after aritzia.com): a round button opens a glass drop-down via the native popover API.
+   Esc / click outside close it natively; one inline handler closes it after a link is picked. */
+.mbtn{grid-area:menu;justify-self:start;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;font-size:15px;color:inherit;cursor:pointer}
+.mbtn .dot{position:relative}
+.mbtn .dot::before,.mbtn .dot::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.2px;background:currentColor;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.mbtn .dot::before{transform:translate(-50%,-4px)}
+.mbtn .dot::after{transform:translate(-50%,3px)}
+body:has(#nav:popover-open) .mbtn .dot::before{transform:translate(-50%,-50%) rotate(45deg)}
+body:has(#nav:popover-open) .mbtn .dot::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.drop{position:fixed;inset:auto;top:calc(var(--gap) + 82px);left:calc(var(--gap) + 8px);margin:0;width:min(380px,calc(100vw - 2 * var(--gap) - 16px));
+  padding:8px;border:var(--line);border-radius:12px;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.6));
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 40px rgba(44,36,40,.12);
+  transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1),overlay .35s allow-discrete,display .35s allow-discrete}
+.drop:not(:popover-open){opacity:0;transform:translateY(-8px)}
+@starting-style{.drop:popover-open{opacity:0;transform:translateY(-8px)}}
+.drop a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 12px 12px;border-radius:8px;text-decoration:none;transition:background-color .15s}
+.drop a+a{border-top:1px solid rgba(44,36,40,.15)}
+.drop a .d{font-size:32px}
+.drop a:hover{background:rgba(44,36,40,.06)}
+body:has(#experience:target) .drop [href="#experience"] .d,
+body:has(#work:target) .drop [href="#work"] .d,
+body:has(#education:target) .drop [href="#education"] .d,
+body:has(#contact:target) .drop [href="#contact"] .d{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.drop,.mbtn .dot::before,.mbtn .dot::after{transition:none}}
 
 /* sections */
-section{padding:clamp(72px,10vw,140px) 0 0}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(40px,7vw,96px);padding:0 clamp(4px,1vw,12px) 28px}
+section{padding:clamp(56px,7vw,96px) 0 0}
+.head{display:flex;align-items:baseline;gap:10px;font-size:clamp(28px,3vw,38px);padding:0 clamp(4px,1vw,12px) 14px}
+/* compact head: title in display type, count and range small and muted; the last one sits on the right */
+.head>span+span{margin-left:auto;font:400 13px/1 var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
 h3{font-size:16px;font-weight:600;line-height:1.35}
 
 /* work: columns split by hairlines, like the reference sources row */
@@ -108,31 +135,90 @@ h3{font-size:16px;font-weight:600;line-height:1.35}
 .cols li:not(:nth-child(3n+1)){border-left:var(--line)}
 .cols li:nth-child(n+4){border-top:var(--line)}
 .cols.two{grid-template-columns:repeat(2,minmax(0,1fr))} /* two items only; rule above still splits them */
-.cols .d{font-size:clamp(28px,3vw,40px)}
+.cols .d{font-size:clamp(22px,2vw,26px)}
 .cols p{max-width:42ch}
 .cols a{margin-top:auto;padding-top:10px;font-size:14px}
 .logo{height:40px;width:auto;align-self:flex-start;margin-bottom:14px}
 .logo[src$=".svg"]{height:18px;margin:11px 0 25px}
 
-/* contact pill */
-.talk{display:block;text-align:center;text-decoration:none;font-size:clamp(48px,9vw,128px);padding:.12em 0 .02em;transition:background .2s}
-.talk:hover{background:rgba(255,255,255,.45)}
-.links{display:flex;justify-content:center;gap:16px;padding-top:24px}
-.links a{width:52px;height:52px;border:var(--line);border-radius:50%;display:grid;place-items:center;transition:background-color .2s,color .2s}
-.links a:hover{background:var(--ink);color:var(--white)}
-.links svg{width:22px;height:22px}
-footer{display:flex;justify-content:space-between;gap:16px;padding:clamp(72px,10vw,120px) clamp(4px,1vw,12px) 8px}
+/* background + work: list rows split by hairlines (years | title, summary, tags | toggle); details stay in a native <details>, no JS */
+.rows{border-top:var(--line)}
+.row{border-bottom:var(--line)}
+.rh{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3.2fr) 36px;gap:0 clamp(16px,3vw,48px);padding:24px clamp(4px,1vw,12px) 26px;list-style:none}
+summary.rh{cursor:pointer;transition:background .2s}
+summary.rh:hover{background:rgba(255,255,255,.45)}
+summary::-webkit-details-marker{display:none}
+.yr{font-size:20px;color:var(--muted)}
+.row h3.d{font-size:clamp(22px,2vw,26px);margin-top:4px}
+.row .sum{max-width:60ch;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags li{border:var(--line);border-radius:999px;padding:1px 10px;font-size:12px;color:var(--muted)}
+/* plus in a circle, turns into a cross when open */
+.pm{width:36px;height:36px;border:var(--line);border-radius:50%;position:relative;transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .2s,color .2s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open]>summary .pm{transform:rotate(45deg);background:var(--ink);color:var(--white)}
+.body{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3.2fr) 36px;gap:0 clamp(16px,3vw,48px);padding:0 clamp(4px,1vw,12px) 30px}
+.body>*{grid-column:2}
+.pts{display:flex;flex-direction:column;gap:10px;max-width:66ch}
+.pts li{position:relative;padding-left:20px}
+.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.lab{font-size:22px;margin:22px 0 8px}
+.lab:first-child{margin-top:0}
+.body p{max-width:66ch}
+.body p+p{margin-top:8px}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ink);border:var(--line);border-radius:12px;overflow:hidden;max-width:66ch}
+.dec>div{background:var(--white);padding:14px 16px}
+.dec dt{font-weight:600}
+.dec dd{margin:0;font-size:15px;color:var(--muted)}
+/* project-in-a-row: visible GitHub link, then a pill that opens "How it was built" */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font-size:14px}
+.more>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;border:var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-size:14px;transition:background-color .2s}
+.more>summary:hover{background:rgba(255,255,255,.6)}
+.more>summary .pm{width:24px;height:24px}
+.more>summary .pm::before,.more>summary .pm::after{width:10px}
+.more[open]{flex-basis:100%}
+.more .in{padding:22px 0 6px;font-size:16px}
+.more .in p{max-width:66ch}
+.more .in p+p{margin-top:8px}
+/* smooth open/close where the browser supports animating to height:auto; elsewhere it just opens */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;transition:height .5s cubic-bezier(.22,1,.36,1),content-visibility .5s allow-discrete}
+  details[open]::details-content{height:auto}
+}
+@media(prefers-reduced-motion:reduce){details::details-content{transition:none}.pm{transition:none}}
+
+/* contact: one row, short line + email left, icons right (the top menu already lists the sections) */
+.ct{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;border-top:var(--line);padding:32px clamp(4px,1vw,12px) 0}
+.ct p{max-width:38ch}
+.ct .em{display:inline-block;margin-top:12px;font-size:15px;text-decoration-color:var(--accent);text-underline-offset:3px}
+.ct .em:hover{text-decoration-thickness:2px}
+.ico{display:flex;gap:20px}
+.ico a{display:block;transition:color .2s}
+.ico a:hover{color:var(--accent)}
+.ico svg{width:20px;height:20px;display:block}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:56px;padding:16px 9px 8px clamp(4px,1vw,12px);border-top:var(--line)}
+footer a{text-decoration:none}
+.up:hover .dot svg{transform:translateY(-3px)}
 
 @media(max-width:760px){
   .cols,.cols.two{grid-template-columns:1fr}
   .cols li:not(:nth-child(3n+1)){border-left:0}
   .cols li+li{border-top:var(--line)}
-  .head{font-size:clamp(28px,9vw,44px);white-space:nowrap}
-  .hero{min-height:0;padding-bottom:24px}
+  .head{font-size:28px}
+  .rh,.body{grid-template-columns:minmax(0,1fr) 36px}
+  .rh>.yr,.rh>div{grid-column:1}
+  .rh .pm{grid-column:2;grid-row:1/span 2;align-self:start}
+  .body>*{grid-column:1/-1}
+  .yr{font-size:20px}
+  .dec{grid-template-columns:1fr}
+  .hero{padding-bottom:8px}
+  .stage{grid-template-columns:1fr}
   :root{--gap:8px}
-  .frame{bottom:48px}
-  .jump{bottom:6px}
-  .jump a{height:30px;padding:0 12px}
+  .bar{padding:10px 12px}
+  .mbtn>span:last-child{display:none}
+  .drop{top:calc(var(--gap) + 78px)}
 }
 </style>
 </head>
@@ -140,61 +226,182 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:clamp(72px,10
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame">
 <header class="top"><div class="bar">
+  <button class="mbtn" type="button" popovertarget="nav" aria-label="Menu"><span class="dot" aria-hidden="true"></span><span>Menu</span></button>
   <a class="home" href="#top" aria-label="Nickie Tran, back to top"><img class="av" src="assets/img/avatar-notion.png" alt="" width="40" height="40" fetchpriority="high"><span class="d">Nickie Tran</span></a>
   <a class="mail" href="#contact" aria-label="Contact" title="Contact"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"><g fill="none"><path id="sp" d="M12 8C10 6.4 10.4 3.4 12 1.4c1.6 2 2 5 0 6.6z"/><use href="#sp" transform="rotate(36 12 12)"/><use href="#sp" transform="rotate(72 12 12)"/><use href="#sp" transform="rotate(108 12 12)"/><use href="#sp" transform="rotate(144 12 12)"/><use href="#sp" transform="rotate(180 12 12)"/><use href="#sp" transform="rotate(216 12 12)"/><use href="#sp" transform="rotate(252 12 12)"/><use href="#sp" transform="rotate(288 12 12)"/><use href="#sp" transform="rotate(324 12 12)"/></g><circle cx="12" cy="12" r="4" fill="none"/><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r=".6"/><circle cx="10.3" cy="11" r=".5"/><circle cx="13.7" cy="11" r=".5"/><circle cx="10.3" cy="13" r=".5"/><circle cx="13.7" cy="13" r=".5"/><circle cx="12" cy="10" r=".5"/><circle cx="12" cy="14" r=".5"/></g></svg></span></a>
 </div></header>
+<nav class="drop" id="nav" popover aria-label="On this page" onclick="if(event.target.closest('a'))this.hidePopover()">
+  <a href="#experience"><span class="d">Background</span><span class="small">2019 – now</span></a>
+  <a href="#work"><span class="d">Selected work</span><span class="small">2026</span></a>
+  <a href="#education"><span class="d">Education</span><span class="small">2013 – 2029</span></a>
+  <a href="#contact"><span class="d">Contact</span><span class="small">Email · LinkedIn · GitHub</span></a>
+</nav>
 <div class="wrap">
 <div class="hero" id="top">
   <div class="stage">
     <div>
-      <h1 class="d roll" aria-label="Nickie Tran"><span aria-hidden="true"><span class="ch" style="--i:0"><span class="col"><span>N</span><i class="s3"></i><i class="s5 c3"></i><i class="s1"></i><span class="cl">N</span><i class="s3 c3"></i><i class="s1 c3"></i><i class="s3"></i></span></span><span class="ch" style="--i:1"><span class="col"><span>i</span><i class="s1 c2"></i><i class="s5"></i><i class="s2"></i><span class="cl c2">i</span><i class="s1 c3"></i><i class="s2"></i><span class="cl">i</span></span></span><span class="ch" style="--i:2"><span class="col"><span>c</span><i class="s5 c3"></i><i class="s4"></i><i class="s2"></i><span class="cl">c</span><i class="s3 c2"></i><i class="s2 c3"></i><i class="s1 c3"></i></span></span><span class="ch" style="--i:3"><span class="col"><span>k</span><i class="s3 c3"></i><i class="s2"></i><span class="cl c3">k</span><i class="s2 c2"></i><i class="s1 c3"></i><i class="s2 c3"></i><i class="s1 c3"></i></span></span><span class="ch" style="--i:4"><span class="col"><span>i</span><i class="s2 c2"></i><span class="cl c2">i</span><i class="s3 c2"></i><span class="cl c2">i</span><i class="s3 c2"></i><i class="s2"></i><i class="s3"></i></span></span><span class="ch" style="--i:5"><span class="col"><span>e</span><i class="s5 c2"></i><span class="cl c2">e</span><i class="s3 c3"></i><i class="s5 c2"></i><span class="cl">e</span><i class="s1 c3"></i><i class="s5"></i></span></span><span class="sp"> </span><span class="ch" style="--i:6"><span class="col"><span>T</span><i class="s3"></i><i class="s5 c2"></i><i class="s1 c3"></i><i class="s2 c3"></i><span class="cl c2">T</span><i class="s3 c3"></i><i class="s4 c3"></i></span></span><span class="ch" style="--i:7"><span class="col"><span>r</span><i class="s4 c3"></i><i class="s5"></i><i class="s1 c2"></i><i class="s5 c3"></i><i class="s1"></i><i class="s4 c3"></i><span class="cl c3">r</span></span></span><span class="ch" style="--i:8"><span class="col"><span>a</span><i class="s4 c2"></i><i class="s5 c3"></i><i class="s3"></i><i class="s5 c2"></i><i class="s2 c3"></i><i class="s1 c2"></i><i class="s2"></i></span></span><span class="ch" style="--i:9"><span class="col"><span>n</span><i class="s3"></i><i class="s2 c2"></i><i class="s5 c2"></i><i class="s1"></i><i class="s5 c2"></i><span class="cl c2">n</span><i class="s2 c2"></i></span></span></span></h1>
-      <p class="intro"><b>Growth, funnels and platform integrations.</b>7+ years at Be Group, Vietnam's #2 ride-hailing super-app. Now in San Jose, CA, open to Product Owner roles.</p>
+      <h1 class="vh">Nickie Tran</h1>
+      <p class="intro"><b>Growth, funnels and platform integrations.</b>Seven years at Be Group, Vietnam's #2 ride-hailing super-app, moving from analytics to growth to product on a Customer App used by 2M+ people a month. I raised booking completion 12%, lifted multi-service engagement 9.5% through A/B tests, and brought 5+ payment platforms into checkout.</p>
+      <p class="intro">Now in San Jose, CA, I still start from how people actually work: a timecard tool I built runs in live payroll today. Open to Product Owner roles.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 440" fill="none" stroke="#2C2428" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- phone: the Customer App -->
+        <rect x="130" y="40" width="150" height="300" rx="26" fill="#fff" stroke-width="1.2"/>
+        <rect x="186" y="52" width="38" height="6" rx="3" fill="#2C2428" stroke="none"/>
+        <rect x="142" y="68" width="126" height="172" rx="12" fill="#FBECF0" stroke="none"/>
+        <path d="M142 122H268M142 182H268M188 68V240M236 68V240" stroke-opacity=".14"/>
+        <path class="route" d="M166 214C172 172 214 190 214 150S244 122 248 104" stroke="#A02D52" stroke-width="2.2"/>
+        <circle cx="166" cy="214" r="5" fill="#fff"/>
+        <circle class="pulse" cx="248" cy="104" r="4" stroke="#A02D52"/>
+        <path d="M248 74a10 10 0 0 1 10 10c0 8-10 18-10 18s-10-10-10-18a10 10 0 0 1 10-10z" fill="#A02D52" stroke="none"/>
+        <circle cx="248" cy="84" r="3.5" fill="#fff" stroke="none"/>
+        <rect x="142" y="250" width="126" height="76" rx="12" fill="#fff" stroke-opacity=".7"/>
+        <text x="154" y="270">Booking completed</text>
+        <rect x="154" y="280" width="102" height="6" rx="3" fill="#F0C4CE" stroke="none"/>
+        <rect class="grow" x="154" y="280" width="88" height="6" rx="3" fill="#A02D52" stroke="none"/>
+        <text class="bb" x="154" y="314">+12%</text>
+        <circle cx="246" cy="307" r="9" fill="#2C2428" stroke="none"/>
+        <path d="M241.5 307l3 3 6-6" stroke="#fff" stroke-width="1.5"/>
+        <!-- +9.5% multi-service -->
+        <g class="f1">
+          <rect x="266" y="62" width="132" height="62" rx="14" fill="#fff"/>
+          <text class="bb" x="280" y="92">+9.5%</text>
+          <text class="mu" x="280" y="110">multi-service</text>
+          <rect x="356" y="84" width="7" height="14" rx="2" fill="#F0C4CE" stroke="none"/>
+          <rect x="367" y="77" width="7" height="21" rx="2" fill="#F0C4CE" stroke="none"/>
+          <rect x="378" y="68" width="7" height="30" rx="2" fill="#A02D52" stroke="none"/>
+        </g>
+        <!-- 2M+ monthly users -->
+        <g class="f2">
+          <rect x="8" y="150" width="146" height="62" rx="14" fill="#fff"/>
+          <circle cx="34" cy="181" r="11" fill="#F0C4CE"/>
+          <circle cx="49" cy="181" r="11" fill="#fff"/>
+          <circle cx="64" cy="181" r="11" fill="#A02D52" stroke="#2C2428"/>
+          <text class="bb" x="84" y="185">2M+</text>
+          <text class="mu" x="84" y="200">monthly users</text>
+        </g>
+        <!-- 5+ payment platforms -->
+        <g class="f3">
+          <rect x="298" y="168" width="100" height="62" rx="10" fill="#F0C4CE" transform="rotate(7)"/>
+          <rect x="288" y="178" width="100" height="62" rx="10" fill="#fff"/>
+          <rect x="300" y="190" width="18" height="13" rx="3" fill="#F0C4CE" stroke-opacity=".7"/>
+          <path d="M300 214H376" stroke-opacity=".2"/>
+          <text class="bb" x="300" y="232">5+</text>
+          <text class="mu" x="324" y="231">payments</text>
+        </g>
+        <!-- journey: analytics -> growth -> product -> timecard tool -->
+        <rect x="12" y="362" width="70" height="24" rx="12" fill="#fff"/>
+        <text x="47" y="378" text-anchor="middle">Analytics</text>
+        <path d="M86 374h8m-3-3 3 3-3 3"/>
+        <rect x="98" y="362" width="58" height="24" rx="12" fill="#fff"/>
+        <text x="127" y="378" text-anchor="middle">Growth</text>
+        <path d="M160 374h8m-3-3 3 3-3 3"/>
+        <rect x="172" y="362" width="64" height="24" rx="12" fill="#2C2428"/>
+        <text x="204" y="378" text-anchor="middle" style="fill:#fff">Product</text>
+        <path class="route" d="M238 374C260 374 266 392 290 392" stroke="#A02D52" stroke-width="1.4"/>
+        <text class="mu" x="12" y="412" font-style="italic">Ho Chi Minh City 2019 → San Jose 2026</text>
+        <text class="mu" x="292" y="344">timecard tool</text>
+        <rect x="290" y="352" width="118" height="78" rx="12" fill="#fff"/>
+        <rect x="300" y="362" width="98" height="10" rx="3" fill="#F0C4CE" stroke="none"/>
+        <path d="M300 384H398M300 400H398M300 416H398M330 362V420M364 362V420" stroke-opacity=".18"/>
+        <rect x="298" y="393" width="102" height="14" rx="4" stroke="#A02D52" stroke-width="1.2"/>
+        <circle cx="404" cy="400" r="3" fill="#A02D52" stroke="none"/>
+      </svg>
     </div>
   </div>
 </div>
 
 <main id="main">
   <section id="experience" aria-labelledby="exp-h">
-    <h2 class="head d" id="exp-h"><span>Background</span><span>(5)</span><span>2019—now</span></h2>
-    <ul class="cols">
-      <li><span class="small">Slingshot Connections · 2026 – now</span><h3 class="d">Accounting Associate</h3><p>Weekly timecards and open payment items. Built VBA tools to replace manual pivoting.</p></li>
-      <li><span class="small">Be Group · 2024 – 2026</span><h3 class="d">Associate Product Manager, Customer App</h3><p>Booking completion up 12%, multi-service engagement up 9.5%, 5+ payment platforms integrated.</p></li>
-      <li><span class="small">Be Group · 2022 – 2024</span><h3 class="d">Senior Product Owner, Customer App</h3><p>Matching and cancellation redesign, third-party fleet supply, partner integrations.</p></li>
-      <li><span class="small">Be Group · 2021 – 2022</span><h3 class="d">Assistant Manager, Marketplace &amp; Payment Growth</h3><p>Growth campaigns and promotions for retention and cross-sell.</p></li>
-      <li><span class="small">Be Group · 2019 – 2021</span><h3 class="d">Senior Business Analyst, Marketplace &amp; Customer Engagement</h3><p>Revenue drivers, segmentation, funnel and churn experiments.</p></li>
-    </ul>
+    <h2 class="head d" id="exp-h"><span>Background</span><span>2019 – now</span></h2>
+    <div class="rows">
+      <details class="row"><summary class="rh"><span class="yr d">Sep 2026 – now</span><div><span class="small">Slingshot Connections · San Jose, CA</span><h3 class="d">Accounting Associate</h3><p class="sum">Verify weekly timecards and clear open payment items; built VBA tools to replace manual timecard pivoting.</p><ul class="tags"><li>Excel VBA</li><li>California meal-break rules</li><li>Timecards</li><li>Invoices</li></ul></div><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body"><ul class="pts">
+          <li>Verify weekly timecards against approved hours and system records, applying California meal-break and overtime rules and flagging mismatches for correction before payroll submission.</li>
+          <li>Built VBA tools (AI-assisted coding) to replace manual timecard pivoting and lunch-penalty checks: split weekly hours into per-house files, summarize regular, overtime and double-time hours by Order ID, batch-flag meal-break penalty cases.</li>
+          <li>Track and clear open payment items for client accounts: match invoice and credit memo lines against payments, flag unmatched lines, follow up on unpaid invoices.</li>
+        </ul></div></details>
+      <details class="row"><summary class="rh"><span class="yr d">Jul 2024 – Feb 2026</span><div><span class="small">Be Group · Ho Chi Minh City</span><h3 class="d">Associate Product Manager, Customer App</h3><p class="sum">Customer App: booking completion up 12%, multi-service engagement up 9.5%, 5+ payment platforms integrated.</p><ul class="tags"><li>Funnel optimization</li><li>A/B testing</li><li>Payments</li><li>User research</li></ul></div><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body"><ul class="pts">
+          <li>Ran user discovery (interviews, behavioral data) across the signup-to-checkout funnel; improved booking completion rate 12%, contributing to GMV growth.</li>
+          <li>Led homepage and personalization A/B tests that lifted multi-service engagement 9.5%, with Data Science, on shared experimentation infrastructure adopted across the product org.</li>
+          <li>Integrated 5+ payment platforms (VNPay, Viettel Money, VPBank) into checkout, raising payment success rate across 2M+ users.</li>
+          <li>Launched a new "Rental with Driver" service line with dynamic pricing and new supply.</li>
+        </ul></div></details>
+      <details class="row"><summary class="rh"><span class="yr d">Apr 2022 – Jul 2024</span><div><span class="small">Be Group · Ho Chi Minh City</span><h3 class="d">Senior Product Owner, Customer App</h3><p class="sum">Redesigned matching and cancellation, aggregated third-party fleet supply and led partner integrations.</p><ul class="tags"><li>Roadmap</li><li>OKRs</li><li>Partner integrations</li><li>Dispatch</li></ul></div><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body"><ul class="pts">
+          <li>Redesigned the matching and cancellation flow with Engineering, cutting failed trips and increasing completed trips.</li>
+          <li>Aggregated third-party fleet supply (GSM, VinFast EV, EMDDI) into the dispatch layer.</li>
+          <li>Owned roadmap and prioritization against marketplace-efficiency and growth OKRs.</li>
+          <li>Led partner integrations (Zalo, MoMo, VNPay): embedded booking and mini-app channels.</li>
+        </ul></div></details>
+      <details class="row"><summary class="rh"><span class="yr d">Nov 2021 – Apr 2022</span><div><span class="small">Be Group · Ho Chi Minh City</span><h3 class="d">Assistant Manager, Marketplace &amp; Payment Growth</h3><p class="sum">Growth campaigns and promotions to improve retention and cross-sell.</p><ul class="tags"><li>Growth campaigns</li><li>Pricing</li><li>Promotions</li><li>Retention</li></ul></div><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body"><ul class="pts">
+          <li>Designed and ran growth campaigns and promotions to improve retention and cross-sell; optimized pricing and promotions for conversion and marketing ROI.</li>
+        </ul></div></details>
+      <details class="row"><summary class="rh"><span class="yr d">Sep 2019 – Nov 2021</span><div><span class="small">Be Group · Ho Chi Minh City</span><h3 class="d">Senior Business Analyst, Marketplace &amp; Customer Engagement</h3><p class="sum">Revenue drivers, unit economics, segmentation, funnel and churn experiments.</p><ul class="tags"><li>SQL</li><li>BigQuery</li><li>Dashboards</li><li>Segmentation</li></ul></div><span class="pm" aria-hidden="true"></span></summary>
+        <div class="body"><ul class="pts">
+          <li>Analyzed revenue drivers, unit economics and segmentation; led funnel optimization and churn-reduction through structured experimentation; built dashboards and predictive analyses (SQL/BigQuery).</li>
+        </ul></div></details>
+    </div>
   </section>
 
   <section id="work" aria-labelledby="work-h">
-    <h2 class="head d" id="work-h"><span>Selected</span><span>(3)</span><span>Work</span></h2>
-    <ul class="cols">
-      <li><span class="small">Payroll · Excel VBA, Python</span><h3 class="d">Timecard Automation</h3><p>Billing pivot, per-client files and a California meal-period check, automated. The payroll team uses it in live work; a person reviews every flagged case.</p><a href="https://github.com/nickietran/timecard-automation" rel="noopener">View on GitHub</a></li>
-      <li><span class="small">2026 · US</span><h3 class="d">Nail salon app</h3><p>An internal app for a nail salon where I worked as a receptionist. The salon still uses it.</p></li>
-      <li><span class="small">2026 · US · paid</span><h3 class="d">Store operations</h3><p>Inventory tracking and inter-store transfers for a Vietnamese bánh mì chain.</p></li>
-    </ul>
+    <h2 class="head d" id="work-h"><span>Selected work</span></h2>
+    <div class="rows">
+      <div class="row"><div class="rh"><span class="yr d">2026</span><div><span class="small">Payroll · used in live work</span><h3 class="d">Timecard Automation</h3><p class="sum">Three manual, error-prone payroll tasks, automated: the billing pivot, per-client Excel files, and a California meal-period check.</p><ul class="tags"><li>Excel VBA</li><li>Python</li><li>pandas</li><li>openpyxl</li><li>pytest</li></ul>
+        <div class="acts"><a href="https://github.com/nickietran/timecard-automation" rel="noopener">View on GitHub ↗&#xFE0E;</a>
+        <details class="more"><summary>How it was built <span class="pm" aria-hidden="true"></span></summary><div class="in">
+          <h4 class="lab d">The problem</h4>
+          <p>Three payroll tasks were manual and error-prone: the billing pivot (hours and billing per client and per worker), the per-client Excel files, and the California meal-period check that decides which shifts need review before payroll runs.</p>
+          <h4 class="lab d">What I built</h4>
+          <p>An Excel VBA macro. It needs no new install and no new workflow, so the whole payroll team uses it in live work.</p>
+          <p>The same workflow rebuilt in Python with pandas, openpyxl and pytest. 27 unit tests make each rule repeatable to check.</p>
+          <h4 class="lab d">Decisions</h4>
+          <dl class="dec">
+            <div><dt>VBA first</dt><dd>No new install or workflow for the team.</dd></div>
+            <div><dt>Python second</dt><dd>Repeatable tests.</dd></div>
+            <div><dt>Flag, do not decide pay</dt><dd>A person reviews every flagged case.</dd></div>
+            <div><dt>Simplified rules on purpose</dt><dd>Waivers, overtime, rest breaks and multiple shifts per day are out of scope.</dd></div>
+          </dl>
+          <h4 class="lab d">What I learned</h4>
+          <p>Testability matters more than the first working version.</p>
+          <h4 class="lab d">What is next</h4>
+          <ul class="tags"><li>Overtime rules</li><li>Waiver handling</li><li>Multiple shifts per day</li><li>CI on every push</li></ul>
+        </div></details></div>
+      </div></div></div>
+      <div class="row"><div class="rh"><span class="yr d">2026</span><div><span class="small">US · in use</span><h3 class="d">Nail salon internal app</h3><p class="sum">An internal app for a nail salon where I worked as a receptionist. The salon still uses it.</p><ul class="tags"><li>Customer profiles and spending</li><li>Tickets and staff</li><li>Daily revenue</li><li>Loyalty</li><li>Online booking</li><li>Service &amp; staff analytics</li></ul></div></div></div>
+      <div class="row"><div class="rh"><span class="yr d">2026</span><div><span class="small">US · paid</span><h3 class="d">Store operations system</h3><p class="sum">For a Vietnamese bánh mì chain: ingredient and inventory tracking, plus inter-store transfers so one store can cover another's shortage.</p><ul class="tags"><li>Inventory</li><li>Inter-store transfers</li></ul></div></div></div>
+    </div>
   </section>
 
   <section id="education" aria-labelledby="edu-h">
-    <h2 class="head d" id="edu-h"><span>Education</span><span>(2)</span><span>2013—2028</span></h2>
+    <h2 class="head d" id="edu-h"><span>Education</span><span>2013 – 2029</span></h2>
     <ul class="cols two">
-      <li><img class="logo" src="assets/img/cmu.svg" alt="Carnegie Mellon University" width="179" height="16" loading="lazy"><span class="small">Mountain View, CA · 2026 – 2028 (Expected)</span><h3 class="d">Carnegie Mellon University</h3><p>Master of Science in Software Management.</p></li>
+      <li><img class="logo" src="assets/img/cmu.svg" alt="Carnegie Mellon University" width="179" height="16" loading="lazy"><span class="small">Mountain View, CA · 2027 – 2029 (Expected)</span><h3 class="d">Carnegie Mellon University</h3><p>Master of Science in Software Management.</p></li>
       <li><img class="logo" src="assets/img/ueh.png" alt="UEH University" width="82" height="48" loading="lazy"><span class="small">Ho Chi Minh City, VN · 2013 – 2017</span><h3 class="d">University of Economics Ho Chi Minh City</h3><p>Bachelor's Degree in International Business.</p></li>
     </ul>
   </section>
 
-  <section id="contact" aria-label="Contact">
-    <a class="talk box d" href="mailto:khaquyen1511@gmail.com">Contact me</a>
-    <p class="links">
+  <section id="contact" aria-labelledby="ct-h">
+    <h2 class="head d" id="ct-h"><span>Let's get in touch</span></h2>
+    <div class="ct">
+      <div>
+        <p>Open to Product Owner roles.</p>
+        <a class="em" href="mailto:khaquyen1511@gmail.com">khaquyen1511@gmail.com</a>
+      </div>
+        <p class="ico">
       <a href="mailto:khaquyen1511@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.8 6.2 12 13l9.2-6.8"/></svg></a>
       <a href="https://www.linkedin.com/in/quyentran1511/" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
       <a href="https://github.com/nickietran" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
     </p>
+    </div>
   </section>
 </main>
 
-<footer class="small"><span>© 2026 Nickie Tran</span><span>San Jose, CA</span></footer>
+<footer class="small"><span>© 2026 Nickie Tran · San Jose, CA</span><a class="up" href="#top" aria-label="Back to top" title="Back to top"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span></a></footer>
 </div>
 </div>
-<nav class="jump" aria-label="On this page"><a href="#experience">Background</a><a href="#work">Work</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 </body>
 </html>
