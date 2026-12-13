@@ -1,39 +1,23 @@
 # nickietran.github.io
 
-Nickie Tran's portfolio. All the words live in one file: `content.json`.
+Nickie Tran's portfolio. One static page, no JavaScript, no build step.
 
 ## Edit the content
 
-On github.com: open `content.json`, click the pencil, change the text, then commit. The site updates in about a minute.
+All the words are in `index.html`. On github.com: open it, click the pencil, change the text between the tags, then commit. The site updates in about a minute.
 
-Locally: edit `content.json` in any editor.
-
-- Leave a value empty (`""` or `[]`) and that item or section disappears from the page. No placeholders ever show.
-- To add a project, copy the object inside `projects` (or `independent` for a small one) and fill it in.
-- To add a job, copy an entry in `experience` (title, org, start, end, a one-line summary, tags, and the bullets that open when you click the row).
-- The two big sentences at the top are `hero.statement`; the "Now" note is `hero.now`.
-- To change the small picture, put the new file in `assets/img/` and change `hero.avatar` to its path.
+- A job or degree is one `<li class="card">` in the Background section: copy one and change it. Keep the count in the heading, e.g. `(6)`, in step.
+- A project is one `<li>` in the Selected Work section.
+- Colors, fonts and sizes are at the top of the `<style>` block in `index.html`.
 
 ## Preview
 
-```
-python -m http.server 8000
-```
-
-Open http://localhost:8000 (a plain double-click on `index.html` will not load `content.json`).
-
-## Check before you commit
-
-```
-python tools/check_content.py
-```
-
-It prints `OK` or lists what to fix (missing fields, or a link that is not https, mailto or #).
+Double-click `index.html`, or run `python -m http.server 8000` and open http://localhost:8000.
 
 ## Where things are
 
-- `index.html`: page shell and the pinned GSAP version.
-- `assets/css/style.css`: colors and sizes are at the top.
-- `assets/js/render.js`: turns `content.json` into the page.
-- `assets/js/motion.js`: all animation.
+- `index.html`: the whole page, styles inline so it loads in one request.
+- `assets/fonts/bebas-neue.woff2`: display font, self-hosted (uppercase subset, 7 KB).
+- `assets/img/avatar-notion.png`: avatar and favicon.
+- `assets/css/style.css`: used only by `cmu-mssm/`.
 - `SPEC.md`: what the site must do.

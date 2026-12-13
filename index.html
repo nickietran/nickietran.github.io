@@ -3,46 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nickie Tran | Product professional: growth, funnels and platform integrations</title>
-<meta name="description" content="Nickie Tran: product professional with 7+ years in consumer growth, funnel optimization and platform integrations. Featured project: Timecard Automation.">
+<title>Nickie Tran | Product Owner</title>
+<meta name="description" content="Nickie Tran: product professional with 7+ years in consumer growth, funnel optimization and platform integrations. Based in San Jose, CA.">
 <link rel="canonical" href="https://nickietran.github.io">
-<meta property="og:title" content="Nickie Tran | Product professional: growth, funnels and platform integrations">
+<meta property="og:title" content="Nickie Tran | Product Owner">
 <meta property="og:description" content="Product professional with 7+ years in consumer growth, funnel optimization and platform integrations.">
 <meta property="og:url" content="https://nickietran.github.io">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F7D9DF">
 <link rel="icon" href="assets/img/avatar-notion.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts: Outfit (display and labels), Newsreader (body). Tokens --display / --body / --label in style.css + this one link. -->
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Bebas Neue, self-hosted, uppercase/digits/punctuation subset (Google Fonts, OFL). Display text is uppercased by CSS. */
+@font-face{font-family:"Bebas Neue";src:url(assets/fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+:root{
+  --white:#fff;--pink:#F7D9DF;--pink-2:#F0C4CE;--ink:#2C2428;--muted:#65505A;--accent:#A02D52;
+  --line:1px solid var(--ink);--r:16px;--gap:16px;
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{color:var(--ink);font:400 16px/1.55 var(--body);overflow:hidden;background:var(--pink)}
+/* The whole page lives in one fixed rounded frame and scrolls inside it (like the reference). The pink gradient scrolls with the content. */
+.frame{position:fixed;inset:var(--gap) var(--gap) 56px;border:var(--line);border-radius:var(--r);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-top:96px;
+  background:
+    radial-gradient(ellipse 70% 45% at 88% 0%,var(--pink-2) 0%,transparent 70%) 0 0/100% 1000px no-repeat local,
+    linear-gradient(180deg,var(--pink) 0%,var(--white) 100%) 0 0/100% 1000px no-repeat local,
+    linear-gradient(180deg,var(--white) 0%,var(--pink) 100%) 0 100%/100% 700px no-repeat local,
+    var(--white)}
+.wrap{padding:0 clamp(16px,2.5vw,32px)}
+a{color:inherit}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:24px;top:24px;background:var(--white);padding:8px 14px;border:var(--line);border-radius:999px}
+.d{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+.box{border:var(--line);border-radius:var(--r)}
+.small{font-size:13px;color:var(--muted)}
+
+/* hero frame */
+/* top bar: sticky inside the frame, so the home button (left) and Contact me (right) stay put while the page scrolls */
+.top{position:sticky;top:0;z-index:2;padding:8px;background:rgba(251,236,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,2.5vw,32px);border:var(--line);border-radius:12px}
+.bar>a{text-decoration:none}
+/* at the very top the band is invisible, like the reference; it fills in over the first 120px of scroll (no JS) */
+@supports (animation-timeline:scroll()){
+  .top{animation:band linear both;animation-timeline:scroll(nearest);animation-range:0 120px}
+  .bar{animation:line linear both;animation-timeline:scroll(nearest);animation-range:0 120px}
+  @keyframes band{from{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+  @keyframes line{from{border-color:transparent}}
+}
+.hero{min-height:calc(100svh - 160px);display:flex;flex-direction:column}
+.bar .d{font-size:22px}
+.mail{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:15px}
+.dot{width:36px;height:36px;border:var(--line);border-radius:50%;display:grid;place-items:center}
+.dot svg{width:26px;height:26px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.mail:hover .dot svg{transform:rotate(30deg)}
+.home{display:flex;align-items:center;gap:12px}
+.home .av{width:40px;height:40px;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.home:hover .av{transform:rotate(-8deg)}
+.frame{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){.frame{scroll-behavior:auto}.dot svg{transition:none}}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px clamp(0px,4vw,64px) 8px}
+h1{font-size:clamp(72px,15vw,232px)}
+
+/* Name roll (after gsap.com/text): each letter is a clipped slot; a column of shapes slides down and lands on the letter.
+   Pure CSS, plays once on load, staggered per letter. Markup comes from a small generator; the final state is the plain name. */
+.roll .ch{display:inline-block;height:.9em;overflow:hidden;vertical-align:top}
+.roll .sp{display:inline-block;width:.22em}
+.roll .col{display:flex;flex-direction:column;animation:roll 1.6s cubic-bezier(.76,0,.24,1) both;animation-delay:calc(var(--i) * 70ms)}
+.roll .col>*{height:.9em;flex:none;display:flex;align-items:center;justify-content:center}
+@keyframes roll{from{transform:translateY(-6.3em)}} /* 7 items x .9em: starts on the last shape */
+.roll i::before{content:"";display:block;box-sizing:border-box;background:currentColor}
+.roll .s1::before{width:72%;aspect-ratio:1;border-radius:50%}
+.roll .s2{align-items:flex-end}.roll .s2::before{width:100%;aspect-ratio:2;border-radius:999px 999px 0 0}
+.roll .s3::before{width:86%;height:56%;border-radius:.07em}
+.roll .s4::before{width:72%;aspect-ratio:1;border-radius:50%;background:none;border:.08em solid}
+.roll .s5::before{width:52%;aspect-ratio:1;background:none;border-left:.09em solid;border-top:.09em solid;transform:translateY(.12em) rotate(45deg)}
+.roll .cl{transform:translateX(-48%)}
+.roll .c2{color:var(--accent)}.roll .c3{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.roll .col{animation:none}}
+.intro{margin-top:clamp(28px,5vw,64px);max-width:40ch;font-size:17px}
+.intro b{font-weight:600;display:block;margin-bottom:4px}
+/* chapter-style links under the frame, fixed like the reference's "All chapters" */
+/* centered glass pill (after designbookmark.com/motion); the clicked section's chip is filled, via :target, no JS */
+.jump{position:fixed;left:var(--gap);right:var(--gap);bottom:8px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:12px;
+  border:var(--line);background:rgba(251,236,240,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)} /* same look as the top bar */
+.jump a{flex:1;height:32px;display:flex;align-items:center;justify-content:center;padding:0 14px;border-radius:8px;font-size:13px;text-decoration:none;color:var(--muted);
+  transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1)}
+.jump a:hover{color:var(--ink);background:rgba(44,36,40,.06)}
+body:has(#experience:target) .jump [href="#experience"],
+body:has(#work:target) .jump [href="#work"],
+body:has(#education:target) .jump [href="#education"],
+body:has(#contact:target) .jump [href="#contact"]{background:var(--ink);color:var(--white)}
+
+/* sections */
+section{padding:clamp(72px,10vw,140px) 0 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:clamp(40px,7vw,96px);padding:0 clamp(4px,1vw,12px) 28px}
+h3{font-size:16px;font-weight:600;line-height:1.35}
+
+/* work: columns split by hairlines, like the reference sources row */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--line)}
+.cols li{padding:22px clamp(14px,2vw,28px) 26px;display:flex;flex-direction:column;gap:8px}
+.cols li:not(:nth-child(3n+1)){border-left:var(--line)}
+.cols li:nth-child(n+4){border-top:var(--line)}
+.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))} /* two items only; rule above still splits them */
+.cols .d{font-size:clamp(28px,3vw,40px)}
+.cols p{max-width:42ch}
+.cols a{margin-top:auto;padding-top:10px;font-size:14px}
+.logo{height:40px;width:auto;align-self:flex-start;margin-bottom:14px}
+.logo[src$=".svg"]{height:18px;margin:11px 0 25px}
+
+/* contact pill */
+.talk{display:block;text-align:center;text-decoration:none;font-size:clamp(48px,9vw,128px);padding:.12em 0 .02em;transition:background .2s}
+.talk:hover{background:rgba(255,255,255,.45)}
+.links{display:flex;justify-content:center;gap:16px;padding-top:24px}
+.links a{width:52px;height:52px;border:var(--line);border-radius:50%;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.links a:hover{background:var(--ink);color:var(--white)}
+.links svg{width:22px;height:22px}
+footer{display:flex;justify-content:space-between;gap:16px;padding:clamp(72px,10vw,120px) clamp(4px,1vw,12px) 8px}
+
+@media(max-width:760px){
+  .cols,.cols.two{grid-template-columns:1fr}
+  .cols li:not(:nth-child(3n+1)){border-left:0}
+  .cols li+li{border-top:var(--line)}
+  .head{font-size:clamp(28px,9vw,44px);white-space:nowrap}
+  .hero{min-height:0;padding-bottom:24px}
+  :root{--gap:8px}
+  .frame{bottom:48px}
+  .jump{bottom:6px}
+  .jump a{height:30px;padding:0 12px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="doc">
-  <aside class="side" data-section="side" aria-label="Profile"></aside>
-  <main id="main">
-    <section id="top" class="statement" data-section="statement"></section>
-    <section class="sec" id="about" data-section="about"></section>
-    <section class="sec" id="experience" data-section="experience"></section>
-    <section class="sec" id="work" data-section="work"></section>
-    <section class="sec" id="lens" data-section="lens"></section>
-    <section class="sec" id="skills" data-section="skills"></section>
-    <section class="sec" id="education" data-section="education"></section>
-    <section class="sec" id="goals" data-section="goals"></section>
-    <section class="sec" id="reach" data-section="reach"></section>
-    <footer data-section="footer"></footer>
-  </main>
+<div class="frame">
+<header class="top"><div class="bar">
+  <a class="home" href="#top" aria-label="Nickie Tran, back to top"><img class="av" src="assets/img/avatar-notion.png" alt="" width="40" height="40" fetchpriority="high"><span class="d">Nickie Tran</span></a>
+  <a class="mail" href="#contact" aria-label="Contact" title="Contact"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"><g fill="none"><path id="sp" d="M12 8C10 6.4 10.4 3.4 12 1.4c1.6 2 2 5 0 6.6z"/><use href="#sp" transform="rotate(36 12 12)"/><use href="#sp" transform="rotate(72 12 12)"/><use href="#sp" transform="rotate(108 12 12)"/><use href="#sp" transform="rotate(144 12 12)"/><use href="#sp" transform="rotate(180 12 12)"/><use href="#sp" transform="rotate(216 12 12)"/><use href="#sp" transform="rotate(252 12 12)"/><use href="#sp" transform="rotate(288 12 12)"/><use href="#sp" transform="rotate(324 12 12)"/></g><circle cx="12" cy="12" r="4" fill="none"/><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r=".6"/><circle cx="10.3" cy="11" r=".5"/><circle cx="13.7" cy="11" r=".5"/><circle cx="10.3" cy="13" r=".5"/><circle cx="13.7" cy="13" r=".5"/><circle cx="12" cy="10" r=".5"/><circle cx="12" cy="14" r=".5"/></g></svg></span></a>
+</div></header>
+<div class="wrap">
+<div class="hero" id="top">
+  <div class="stage">
+    <div>
+      <h1 class="d roll" aria-label="Nickie Tran"><span aria-hidden="true"><span class="ch" style="--i:0"><span class="col"><span>N</span><i class="s3"></i><i class="s5 c3"></i><i class="s1"></i><span class="cl">N</span><i class="s3 c3"></i><i class="s1 c3"></i><i class="s3"></i></span></span><span class="ch" style="--i:1"><span class="col"><span>i</span><i class="s1 c2"></i><i class="s5"></i><i class="s2"></i><span class="cl c2">i</span><i class="s1 c3"></i><i class="s2"></i><span class="cl">i</span></span></span><span class="ch" style="--i:2"><span class="col"><span>c</span><i class="s5 c3"></i><i class="s4"></i><i class="s2"></i><span class="cl">c</span><i class="s3 c2"></i><i class="s2 c3"></i><i class="s1 c3"></i></span></span><span class="ch" style="--i:3"><span class="col"><span>k</span><i class="s3 c3"></i><i class="s2"></i><span class="cl c3">k</span><i class="s2 c2"></i><i class="s1 c3"></i><i class="s2 c3"></i><i class="s1 c3"></i></span></span><span class="ch" style="--i:4"><span class="col"><span>i</span><i class="s2 c2"></i><span class="cl c2">i</span><i class="s3 c2"></i><span class="cl c2">i</span><i class="s3 c2"></i><i class="s2"></i><i class="s3"></i></span></span><span class="ch" style="--i:5"><span class="col"><span>e</span><i class="s5 c2"></i><span class="cl c2">e</span><i class="s3 c3"></i><i class="s5 c2"></i><span class="cl">e</span><i class="s1 c3"></i><i class="s5"></i></span></span><span class="sp"> </span><span class="ch" style="--i:6"><span class="col"><span>T</span><i class="s3"></i><i class="s5 c2"></i><i class="s1 c3"></i><i class="s2 c3"></i><span class="cl c2">T</span><i class="s3 c3"></i><i class="s4 c3"></i></span></span><span class="ch" style="--i:7"><span class="col"><span>r</span><i class="s4 c3"></i><i class="s5"></i><i class="s1 c2"></i><i class="s5 c3"></i><i class="s1"></i><i class="s4 c3"></i><span class="cl c3">r</span></span></span><span class="ch" style="--i:8"><span class="col"><span>a</span><i class="s4 c2"></i><i class="s5 c3"></i><i class="s3"></i><i class="s5 c2"></i><i class="s2 c3"></i><i class="s1 c2"></i><i class="s2"></i></span></span><span class="ch" style="--i:9"><span class="col"><span>n</span><i class="s3"></i><i class="s2 c2"></i><i class="s5 c2"></i><i class="s1"></i><i class="s5 c2"></i><span class="cl c2">n</span><i class="s2 c2"></i></span></span></span></h1>
+      <p class="intro"><b>Growth, funnels and platform integrations.</b>7+ years at Be Group, Vietnam's #2 ride-hailing super-app. Now in San Jose, CA, open to Product Owner roles.</p>
+    </div>
+  </div>
 </div>
-<noscript><p class="ns">This page needs JavaScript to show its content. Email khaquyen1511@gmail.com or find Nickie Tran on <a href="https://www.linkedin.com/in/quyentran1511/">LinkedIn</a>.</p></noscript>
-<!-- GSAP: one pinned version. To upgrade, change GSAP below, then rerun the QA checklist in SPEC.md. -->
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
-<script defer src="assets/js/motion.js"></script>
-<script defer src="assets/js/render.js"></script>
+
+<main id="main">
+  <section id="experience" aria-labelledby="exp-h">
+    <h2 class="head d" id="exp-h"><span>Background</span><span>(5)</span><span>2019—now</span></h2>
+    <ul class="cols">
+      <li><span class="small">Slingshot Connections · 2026 – now</span><h3 class="d">Accounting Associate</h3><p>Weekly timecards and open payment items. Built VBA tools to replace manual pivoting.</p></li>
+      <li><span class="small">Be Group · 2024 – 2026</span><h3 class="d">Associate Product Manager, Customer App</h3><p>Booking completion up 12%, multi-service engagement up 9.5%, 5+ payment platforms integrated.</p></li>
+      <li><span class="small">Be Group · 2022 – 2024</span><h3 class="d">Senior Product Owner, Customer App</h3><p>Matching and cancellation redesign, third-party fleet supply, partner integrations.</p></li>
+      <li><span class="small">Be Group · 2021 – 2022</span><h3 class="d">Assistant Manager, Marketplace &amp; Payment Growth</h3><p>Growth campaigns and promotions for retention and cross-sell.</p></li>
+      <li><span class="small">Be Group · 2019 – 2021</span><h3 class="d">Senior Business Analyst, Marketplace &amp; Customer Engagement</h3><p>Revenue drivers, segmentation, funnel and churn experiments.</p></li>
+    </ul>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="head d" id="work-h"><span>Selected</span><span>(3)</span><span>Work</span></h2>
+    <ul class="cols">
+      <li><span class="small">Payroll · Excel VBA, Python</span><h3 class="d">Timecard Automation</h3><p>Billing pivot, per-client files and a California meal-period check, automated. The payroll team uses it in live work; a person reviews every flagged case.</p><a href="https://github.com/nickietran/timecard-automation" rel="noopener">View on GitHub</a></li>
+      <li><span class="small">2026 · US</span><h3 class="d">Nail salon app</h3><p>An internal app for a nail salon where I worked as a receptionist. The salon still uses it.</p></li>
+      <li><span class="small">2026 · US · paid</span><h3 class="d">Store operations</h3><p>Inventory tracking and inter-store transfers for a Vietnamese bánh mì chain.</p></li>
+    </ul>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <h2 class="head d" id="edu-h"><span>Education</span><span>(2)</span><span>2013—2028</span></h2>
+    <ul class="cols two">
+      <li><img class="logo" src="assets/img/cmu.svg" alt="Carnegie Mellon University" width="179" height="16" loading="lazy"><span class="small">Mountain View, CA · 2026 – 2028 (Expected)</span><h3 class="d">Carnegie Mellon University</h3><p>Master of Science in Software Management.</p></li>
+      <li><img class="logo" src="assets/img/ueh.png" alt="UEH University" width="82" height="48" loading="lazy"><span class="small">Ho Chi Minh City, VN · 2013 – 2017</span><h3 class="d">University of Economics Ho Chi Minh City</h3><p>Bachelor's Degree in International Business.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact" aria-label="Contact">
+    <a class="talk box d" href="mailto:khaquyen1511@gmail.com">Contact me</a>
+    <p class="links">
+      <a href="mailto:khaquyen1511@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M2.8 6.2 12 13l9.2-6.8"/></svg></a>
+      <a href="https://www.linkedin.com/in/quyentran1511/" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/nickietran" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+    </p>
+  </section>
+</main>
+
+<footer class="small"><span>© 2026 Nickie Tran</span><span>San Jose, CA</span></footer>
+</div>
+</div>
+<nav class="jump" aria-label="On this page"><a href="#experience">Background</a><a href="#work">Work</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 </body>
 </html>
