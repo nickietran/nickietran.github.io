@@ -23,7 +23,8 @@ All visible text lives in `content.json`. Nothing visible is hard-coded in HTML 
 - Experience (CV, v1.5), exactly as in `content.json` `experience` (no extra claims):
   - Current role: Accounting Associate, Slingshot Connections (staffing agency), Sep 2026 to Present (confirmed by the owner). Based in San Jose, CA. Looking for Product Owner roles (hero status line and About say so). Three points: weekly timecard verification with California meal-break and overtime rules; VBA tools (AI-assisted coding) replacing manual pivoting and lunch-penalty checks; tracking and clearing open payment items.
   - Be Group, Ho Chi Minh City: Associate Product Manager, Customer App (Jul 2024 to Feb 2026; 12% booking completion, 9.5% multi-service engagement, 5+ payment platforms, "Rental with Driver"); Senior Product Owner, Customer App (Apr 2022 to Jul 2024); Assistant Manager, Marketplace & Payment Growth (Nov 2021 to Apr 2022); Senior Business Analyst, Marketplace & Customer Engagement (Sep 2019 to Nov 2021).
-- Independent projects (US, 2026; no links, no business names): a nail salon internal app (she worked there as receptionist; the salon still uses it) and a paid operations system for a Vietnamese bánh mì chain (inventory, inter-store transfers).
+- Independent projects (US, 2026; no links, no business names): a paid operations system for a Vietnamese bánh mì chain (inventory, inter-store transfers).
+- Nail salon internal app: removed from the main site 2026-12-17 (owner's request). Do not add it back.
 - Skills groups: Growth and funnel; Product and delivery; Data and analytics; Platform and integrations; Automation and systems; AI tooling (as listed in `content.json`).
 - Personal details beyond email, LinkedIn, GitHub and location stay off the site (owner's choice). Location: San Jose, CA (Contact and hero status).
 - Old fact kept: the current role is also where the Timecard Automation project is used.
